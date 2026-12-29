@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-21</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-21</h1>
+
+<section>
+  <h2 class="ja"><ruby>年賀状<rt>ねんがじょう</rt></ruby>を書く夜</h2>
+  <p class="sub">寫賀年卡的夜晚 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">12月も<ruby>後半<rt>こうはん</rt></ruby>になると、日本の<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>は<ruby>一年<rt>いちねん</rt></ruby>でいちばん<ruby>忙<rt>いそが</rt></ruby>しい<ruby>季節<rt>きせつ</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>えます。年賀状があるからです。年賀状は、<ruby>新年<rt>しんねん</rt></ruby>のあいさつを書いたはがきです。<ruby>元日<rt>がんじつ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>けてもらうためには、12月25日ごろまでに出すのがいいと言われています。</p><details class="tr"><summary>中文</summary><p>到了 12 月下半，日本的郵局就迎來一年當中最忙的季節，因為有賀年卡。賀年卡是寫上新年問候的明信片。據說想讓它在元旦當天送到，最好在 12 月 25 日左右以前寄出。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>最近<rt>さいきん</rt></ruby>は、スマホでメッセージを<ruby>送<rt>おく</rt></ruby>る人が<ruby>増<rt>ふ</rt></ruby>えました。年賀状を出すのをやめる「年賀状じまい」という<ruby>言葉<rt>ことば</rt></ruby>もよく聞くようになりました。それでも、<ruby>紙<rt>かみ</rt></ruby>のはがきをもらうとうれしい、という人は少なくありません。</p><details class="tr"><summary>中文</summary><p>最近用手機傳訊息的人變多了，也常聽到「年賀状じまい」這個詞，意思是決定不再寄賀年卡。即使如此，收到紙本明信片會很開心的人還是不少。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">私も<ruby>今年<rt>ことし</rt></ruby>は、<ruby>久<rt>ひさ</rt></ruby>しぶりに手で書いてみることにしました。<ruby>机<rt>つくえ</rt></ruby>の上に、はがきとペンと、<ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>します。<ruby>来年<rt>らいねん</rt></ruby>はひつじ年なので、小さい<ruby>羊<rt>ひつじ</rt></ruby>の<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>か</rt></ruby>きました。でも、できあがった羊は、どう見ても<ruby>白<rt>しろ</rt></ruby>い<ruby>雲<rt>くも</rt></ruby>でした (´・ω・｀)</p><details class="tr"><summary>中文</summary><p>我今年也決定久違地親手寫寫看。在桌上準備好明信片、筆和一杯熱茶。明年是羊年，所以我畫了一隻小羊。不過畫出來的羊，怎麼看都是一朵白雲 (´・ω・｀)</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja"><ruby>一番<rt>いちばん</rt></ruby>時間がかかるのは、絵ではなくて、<ruby>短<rt>みじか</rt></ruby>いひとことです。「お<ruby>元気<rt>げんき</rt></ruby>ですか」だけでは、ちょっとさびしい<ruby>気<rt>き</rt></ruby>がします。<ruby>相手<rt>あいて</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>を思い出しながら、<ruby>一緒<rt>いっしょ</rt></ruby>に食べたラーメンのことや、<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>した町のことを書きました。</p><details class="tr"><summary>中文</summary><p>最花時間的不是畫圖，而是那短短的一句話。只寫「你好嗎」，總覺得有點冷清。我一邊回想對方的臉，一邊寫下一起吃過的拉麵、對方搬去的城鎮之類的事。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">気がつくと、もう<ruby>夜中<rt>よなか</rt></ruby>でした。書けたのは、たった8<ruby>枚<rt>まい</rt></ruby>です。それでも、8人の友達とゆっくり話したような、あたたかい<ruby>気持<rt>きも</rt></ruby>ちになりました。<ruby>忘<rt>わす</rt></ruby>れないうちに、明日の朝、ポストに入れるつもりです。</p><details class="tr"><summary>中文</summary><p>回過神來已經是半夜了，寫好的只有 8 張。即使如此，心裡卻暖暖的，好像跟 8 位朋友好好聊過天一樣。趁還沒忘記，我打算明天早上就投進郵筒。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">迎える</td><td>むかえる</td><td>迎接、迎來</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">届ける</td><td>とどける</td><td>送達、遞送</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">久しぶり</td><td>ひさしぶり</td><td>隔了好久、久違</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">用意する</td><td>よういする</td><td>準備</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">相手</td><td>あいて</td><td>對方</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">引っ越す</td><td>ひっこす</td><td>搬家</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">気がつく</td><td>きがつく</td><td>回過神來、發覺</td></tr></table>
+  <h3>文法：<span class="ja">〜ないうちに</span></h3>
+  <div class="card"><p>表示「趁還沒〜的時候」，在某件不希望發生的事發生之前，先把事情做好。前面接動詞的ない形。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">雨が<ruby>降<rt>ふ</rt></ruby>らないうちに、<ruby>帰<rt>かえ</rt></ruby>りましょう。</span><br><small>趁還沒下雨，我們回家吧。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>冷<rt>さ</rt></ruby>めないうちに、食べてください。</span><br><small>請趁熱吃（趁還沒涼掉）。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Bread Goes Stale</h2>
+  <p class="sub">麵包為什麼會變硬變乾？ &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">You buy a beautiful loaf of bread in the afternoon. The crust cracks when you press it, and the inside is soft and springy. Two days later, the same loaf could be used to stop a door. Most of us assume we know what happened: the bread simply dried out. It is a reasonable guess, and water does play a part. However, it is only a small piece of a much more interesting story, one that takes place inside tiny grains of starch.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">In the middle of the nineteenth century, a French scientist named Jean-Baptiste Boussingault tested the drying theory. He sealed bread so that moisture could not escape, and then he waited. The bread still became firm and stale, even though it had lost almost no water. He also noticed that warming it could make it soft again. Clearly, something was changing inside the loaf itself. Water was not leaving the bread, but it might be moving from one place to another.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">To understand this, we need to look at flour, which is mostly starch. In raw flour, starch molecules are packed into small, orderly grains. When dough is baked, the heat and water force these grains to swell, and their neat structure falls apart. The molecules become loose and messy, holding water between them. This is what gives fresh bread its pleasant, tender texture. You could say that baking turns a tidy room into a comfortable, chaotic one.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">The trouble is that starch does not like to stay messy forever. As the bread cools and sits on the counter, the molecules slowly begin to line up again and form crystals. Scientists call this process retrogradation. As the structure tightens, water is pushed out of the starch and drifts into other parts of the loaf. The crumb, which is the soft inside, starts to feel hard and crumbly, even though much of the water is still somewhere in the bread.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Here is the surprising part. Many people put bread in the refrigerator to keep it fresh, but this usually makes things worse. Starch crystals form faster at cool temperatures, just above freezing, than they do in a warm kitchen. The cold does slow down mold, so there is a trade-off. If you care most about texture, the fridge is one of the worst places for your loaf. The freezer is a different story, because freezing almost stops the process.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">The crust follows its own rules. When bread comes out of the oven, the outside is dry and crisp, while the inside is moist. Over time, water travels from the center toward the surface. If you keep the loaf in a plastic bag, that moisture gets trapped, and the crust turns soft and chewy. A paper bag lets the crust stay crisp for longer, but the whole loaf will dry out more quickly. No bag can give you everything.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">So what should you do? Eat what you can within a day or two, and slice the rest before freezing it, so you can take out only what you need. If your bread is already stale but shows no mold, heat it in the oven for a few minutes. The warmth breaks up some of the starch crystals and brings back the softness. Enjoy it right away, though, because the effect does not last. And if all else fails, make French toast. (^_^)</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>stale</b></td><td>不新鮮的、變乾硬的</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>The crackers went stale because someone left the box open.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>springy</b></td><td>有彈性的</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>A good sponge cake should feel light and springy.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>play a part</b></td><td>起一部分作用</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Sleep plays a part in how well we remember things.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>fall apart</b></td><td>瓦解、散掉</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The old book began to fall apart when I opened it.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>line up</b></td><td>排列整齊、排隊</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>The students lined up outside the classroom.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>trade-off</b></td><td>取捨、權衡</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>There is often a trade-off between speed and accuracy.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>trap</b></td><td>困住、封住</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Thick curtains help trap heat inside the room.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">麵包變硬不只是因為水分蒸發，主要是澱粉分子在冷卻後重新排列結晶，把水擠了出去。冷藏反而會加快這個過程，想保存久一點，最好切片後冷凍。已經變硬但沒發霉的麵包，用烤箱加熱一下就能暫時回軟。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

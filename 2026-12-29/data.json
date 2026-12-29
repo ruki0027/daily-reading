@@ -1,0 +1,125 @@
+{
+ "ja": {
+  "title": "{古|ふる}い{鍵|かぎ}の{音|おと}",
+  "title_zh": "老鑰匙的聲音",
+  "paragraphs": [
+   "{祖父|そふ}の{家|いえ}の{引|ひ}き{出|だ}しから、{小|ちい}さな{古|ふる}い{鍵|かぎ}が{出|で}てきました。{茶色|ちゃいろ}くなった{鉄|てつ}の{鍵|かぎ}で、{先|さき}が{少|すこ}しまがっています。{私|わたし}は「これは{何|なん}の{鍵|かぎ}だろう」と{思|おも}って、{祖母|そぼ}に{聞|き}いてみました。",
+   "{祖母|そぼ}は{笑|わら}って、「{昔|むかし}、{玄関|げんかん}で{使|つか}っていた{鍵|かぎ}よ」と{教|おし}えてくれました。{今|いま}の{家|いえ}は{カード|かーど}ではなく、{丸|まる}い{形|かたち}のボタンで{開|あ}けます。{でも|でも}{昔|むかし}は、{家|いえ}を{出|で}るとき、{必|かなら}ず{鍵|かぎ}を{持|も}っていくことが{大切|たいせつ}でした。",
+   "{祖母|そぼ}は{子|こ}どものころの{話|はなし}をしてくれました。{学校|がっこう}から{帰|かえ}ると、{家|いえ}の{人|ひと}が{まだ|まだ}{帰|かえ}っていないことがよくありました。そんなとき、{首|くび}にかけた{鍵|かぎ}で、{自分|じぶん}でドアを{開|あ}けたそうです。{鍵|かぎ}を{回|まわ}す{音|おと}を{聞|き}くと、「{家|いえ}に{着|つ}いた」と{安心|あんしん}したと{言|い}います。",
+   "{私|わたし}はその{鍵|かぎ}を{玄関|げんかん}の{ドア|どあ}に{入|い}れてみました。{でも|でも}、{鍵穴|かぎあな}は{新|あたら}しくなっていて、{入|はい}りません。{祖父|そふ}は{横|よこ}で{見|み}ていて、「{ドア|どあ}は{変|か}わっても、{思|おも}い{出|で}は{変|か}わらないよ」と{言|い}いました。{私|わたし}は、{その|その}{言葉|ことば}が{なんだか|なんだか}うれしかったです。",
+   "{その|その}{日|ひ}の{夜|よる}、{私|わたし}は{鍵|かぎ}をきれいにみがきました。{布|ぬの}で{ゆっくり|ゆっくり}こすると、{茶色|ちゃいろ}い{色|いろ}が{少|すこ}しずつ{消|き}えて、{鉄|てつ}の{色|いろ}が{見|み}えてきました。{小|ちい}さな{鍵|かぎ}ですが、{長|なが}い{時間|じかん}の{重|おも}みがあるように{感|かん}じました。",
+   "{今|いま}、その{鍵|かぎ}は{私|わたし}の{机|つくえ}の{上|うえ}にあります。{何|なに}かを{開|あ}ける{ためではなく|ためではなく}、{家族|かぞく}の{話|はなし}を{思|おも}い{出|だ}す{ため|ため}の{鍵|かぎ}です。{ときどき|ときどき}{手|て}に{持|も}つと、{小|ちい}さくて{冷|つめ}たい{感|かん}じが{して|して}、{祖母|そぼ}の{笑顔|えがお}が{うかんできます|うかんできます}。"
+  ],
+  "translation": [
+   "我在爺爺家的抽屜裡，找到了一把小小的舊鑰匙。那是一把變成茶色的鐵鑰匙，前端有一點彎曲。我心想「這是什麼的鑰匙呢」，於是去問奶奶。",
+   "奶奶笑著告訴我：「那是以前玄關用的鑰匙喔。」現在的家不是用鑰匙，而是用圓形的按鈕來開門。不過以前出門的時候，一定要帶著鑰匙，這是很重要的事。",
+   "奶奶也跟我說了小時候的事。從學校回來時，家裡的人常常還沒回來。這種時候，她就用掛在脖子上的鑰匙自己開門。她說，一聽到轉動鑰匙的聲音，就會覺得「到家了」而感到安心。",
+   "我試著把那把鑰匙插進玄關的門。可是鑰匙孔已經換新了，插不進去。爺爺在旁邊看著說：「門會變，回憶是不會變的喔。」我覺得這句話不知為何讓人很開心。",
+   "那天晚上，我把鑰匙擦得乾乾淨淨。用布慢慢地擦，茶色一點一點地消失，露出了鐵原本的顏色。雖然是一把小小的鑰匙，卻讓我覺得它帶著漫長時間的重量。",
+   "現在，那把鑰匙放在我的書桌上。它不是為了打開什麼，而是為了想起家人的故事。偶爾拿在手上，會有一種小小又冰涼的感覺，奶奶的笑臉也會浮現在腦海裡。"
+  ],
+  "vocab": [
+   {
+    "word": "引き出し",
+    "reading": "ひきだし",
+    "meaning": "抽屜"
+   },
+   {
+    "word": "玄関",
+    "reading": "げんかん",
+    "meaning": "玄關、大門口"
+   },
+   {
+    "word": "鍵穴",
+    "reading": "かぎあな",
+    "meaning": "鑰匙孔"
+   },
+   {
+    "word": "安心",
+    "reading": "あんしん",
+    "meaning": "安心、放心"
+   },
+   {
+    "word": "思い出",
+    "reading": "おもいで",
+    "meaning": "回憶"
+   },
+   {
+    "word": "みがく",
+    "reading": "みがく",
+    "meaning": "擦亮、刷亮"
+   },
+   {
+    "word": "重み",
+    "reading": "おもみ",
+    "meaning": "重量、分量"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ように感じる／〜そうです",
+   "explain": "「〜そうです」接在動詞普通形後面，表示轉述從別人那裡聽來的事（傳聞），例如奶奶說過的往事。「〜ように感じる」則表示『覺得好像……』，用來說出自己的感受。兩個句型在這篇文章裡都有出現。",
+   "examples": [
+    {
+     "ja": "{祖母|そぼ}は{毎日|まいにち}{歩|ある}いているそうです。",
+     "zh": "聽說奶奶每天都會走路。"
+    },
+    {
+     "ja": "{この|この}{部屋|へや}は{少|すこ}し{広|ひろ}いように{感|かん}じます。",
+     "zh": "我覺得這個房間好像有一點寬敞。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Small Joy of a Well-Organized Toolbox",
+  "title_zh": "整理好的工具箱帶來的小確幸",
+  "paragraphs": [
+   "Last weekend, I finally did something I had been putting off for almost two years: I cleaned out my toolbox. It sat in the corner of my hallway, and every time I needed a screwdriver, I had to dig through a tangled pile of screws, tape, and random cables. Opening the lid felt like opening a small box of frustration. I told myself it was not a big problem, but that was just an excuse.",
+   "I started by emptying everything onto an old blanket. The result was a little embarrassing. I found three tape measures, even though I only remembered buying one. There were also dozens of loose screws in different sizes, a broken flashlight, and a hammer I had apparently lent to myself and never returned to its place. Seeing everything spread out made it clear how much clutter I had been living with.",
+   "Next, I sorted the tools into groups. Things I used often, such as the screwdrivers, pliers, and measuring tape, went into one pile. Items I used only a few times a year went into another. Then I threw away what was broken and set aside what I could donate. This part took longer than I expected, because I kept getting stuck on the question, \"What if I need this someday?\" Eventually, I made a simple rule: if I had not touched something in two years, it could go.",
+   "After sorting, I needed a way to keep things in order. I bought a few small plastic containers and some cheap labels. Screws went into one container by size, and cables went into another. I also drew a rough outline on a piece of cardboard so that each tool had a clear spot in the box. It sounds like a lot of effort for a simple box, but the whole process took less than three hours, and I actually enjoyed it more than I expected.",
+   "What surprised me most was how calm I felt afterward. When I closed the lid, I did not feel the usual worry about what might be inside. A week later, a shelf in my apartment came loose, and I fixed it in about ten minutes. Before, I would have spent half that time just searching for the right screwdriver. It was a tiny victory, but it made me feel capable in a way I had not felt for a while.",
+   "There is a bigger lesson here, I think. Many of us keep small problems around because they seem too minor to deal with. But small problems have a way of draining our energy a little at a time. Each time we avoid them, we spend a bit of mental effort pretending they do not exist. Fixing them once can free up that energy for things that matter more to us.",
+   "Researchers who study habits often say that the best systems are the ones that remove friction. If it is easy to put something back where it belongs, you will probably do it. If it is hard, you will probably leave it on the table. My new toolbox works because every item has a place, and returning it takes only a few seconds. The design does the work, so I do not have to rely on willpower.",
+   "I am not suggesting that everyone should rush to reorganize their garage. But if there is one small, annoying thing in your life that you have been ignoring, maybe this is a good time to look at it. Set aside an afternoon, put on some music, and try it. The result might be small, but the feeling of opening a drawer and finding exactly what you need is surprisingly satisfying."
+  ],
+  "vocab": [
+   {
+    "term": "put off",
+    "meaning": "拖延、延後",
+    "example": "I kept putting off the email because it felt boring."
+   },
+   {
+    "term": "tangled",
+    "meaning": "纏在一起的、雜亂的",
+    "example": "The headphone cables were tangled at the bottom of my bag."
+   },
+   {
+    "term": "clutter",
+    "meaning": "雜亂的東西、凌亂",
+    "example": "She cleared the clutter from her desk before starting work."
+   },
+   {
+    "term": "set aside",
+    "meaning": "留出、擱置一旁",
+    "example": "I set aside an hour each evening to study."
+   },
+   {
+    "term": "drain",
+    "meaning": "消耗、耗盡",
+    "example": "Long meetings can drain your energy quickly."
+   },
+   {
+    "term": "friction",
+    "meaning": "阻力、不順暢（比喻用法）",
+    "example": "Good design reduces friction in everyday tasks."
+   },
+   {
+    "term": "willpower",
+    "meaning": "意志力",
+    "example": "Relying only on willpower rarely works for new habits."
+   }
+  ],
+  "summary": "作者花了一個週末整理拖了將近兩年的工具箱，分類、丟棄、加上收納盒和標示後，修東西變得又快又輕鬆。文章提醒我們，小麻煩會一點一點消耗精力，只要處理一次，就能把心力留給更重要的事，而好的收納設計能降低阻力，不必靠意志力硬撐。"
+ }
+}

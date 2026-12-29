@@ -1,0 +1,128 @@
+{
+ "ja": {
+  "title": "{郵便局|ゆうびんきょく}の{小|ちい}さな{窓|まど}",
+  "title_zh": "郵局的小窗口",
+  "paragraphs": [
+   "{日曜日|にちようび}の{朝|あさ}、{私|わたし}は{近|ちか}くの{郵便局|ゆうびんきょく}へ{行|い}きました。{年末|ねんまつ}なので、{小包|こづつみ}を{送|おく}る{人|ひと}が{多|おお}くて、{窓口|まどぐち}の{前|まえ}には{短|みじか}い{列|れつ}ができていました。{私|わたし}も{列|れつ}に{並|なら}んで、{順番|じゅんばん}を{待|ま}ちました。",
+   "{今日|きょう}送るのは、{大阪|おおさか}に{住|す}んでいる{友達|ともだち}への{小|ちい}さな{箱|はこ}です。{中|なか}には、{台湾|たいわん}で{買|か}ったお{茶|ちゃ}と、{手紙|てがみ}が{入|はい}っています。{手紙|てがみ}は{短|みじか}いですが、{三日|みっか}も{かけて|かけて}{書|か}きました。{字|じ}をていねいに{書|か}くのは、{意外|いがい}と{時間|じかん}がかかります。",
+   "{窓口|まどぐち}の{女|おんな}の{人|ひと}は、{箱|はこ}の{大|おお}きさと{重|おも}さを{調|しら}べて、{料金|りょうきん}を{教|おし}えてくれました。「{千|せん}{二百|にひゃく}{円|えん}です。{五日|いつか}ぐらいで{着|つ}きます」と{言|い}いました。{私|わたし}は{お{金|かね}|おかね}を{払|はら}って、{伝票|でんぴょう}を{受|う}け{取|と}りました。",
+   "{その|その}とき、{隣|となり}の{窓口|まどぐち}で、おばあさんが{困|こま}った{顔|かお}をしていました。{住所|じゅうしょ}を{書|か}いた{紙|かみ}を{見|み}ながら、「この{字|じ}は{合|あ}っていますか」と{聞|き}いています。{局員|きょくいん}の{男|おとこ}の{人|ひと}は、{笑顔|えがお}で{一緒|いっしょ}に{確|たし}かめていました。",
+   "{郵便局|ゆうびんきょく}を{出|で}ると、{空|そら}は{青|あお}くて、{風|かぜ}が{冷|つめ}たかったです。{メール|めーる}なら{一瞬|いっしゅん}で{届|とど}きますが、{箱|はこ}は{何日|なんにち}もかけて{旅|たび}をします。その{時間|じかん}も{悪|わる}くないと{思|おも}いました。{友達|ともだち}が{箱|はこ}を{開|あ}ける{顔|かお}を{想像|そうぞう}しながら、{家|いえ}へ{帰|かえ}りました。"
+  ],
+  "translation": [
+   "星期日的早晨，我去了附近的郵局。因為是年底，寄包裹的人很多，窗口前排起了一小條隊伍。我也排進隊伍，等著輪到我。",
+   "今天要寄的是給住在大阪的朋友的一個小箱子。裡面放了在台灣買的茶，還有一封信。信雖然很短，我卻花了三天才寫完。認真地把字寫工整，意外地很花時間。",
+   "窗口的女士量了箱子的大小和重量，告訴我費用。她說：「一千兩百圓，大約五天會到。」我付了錢，收下了單據。",
+   "這時，隔壁窗口的一位老奶奶一臉困擾。她看著寫了地址的紙，問：「這個字寫對了嗎？」男局員笑著和她一起確認。",
+   "走出郵局，天空很藍，風很冷。電子郵件一瞬間就能送達，但箱子要旅行好幾天。我覺得那段時間也不壞。我一邊想像朋友打開箱子的表情，一邊走回家。"
+  ],
+  "vocab": [
+   {
+    "word": "小包",
+    "reading": "こづつみ",
+    "meaning": "包裹"
+   },
+   {
+    "word": "窓口",
+    "reading": "まどぐち",
+    "meaning": "窗口、櫃檯"
+   },
+   {
+    "word": "順番",
+    "reading": "じゅんばん",
+    "meaning": "順序、輪到的次序"
+   },
+   {
+    "word": "料金",
+    "reading": "りょうきん",
+    "meaning": "費用"
+   },
+   {
+    "word": "伝票",
+    "reading": "でんぴょう",
+    "meaning": "單據、傳票"
+   },
+   {
+    "word": "住所",
+    "reading": "じゅうしょ",
+    "meaning": "地址"
+   },
+   {
+    "word": "想像",
+    "reading": "そうぞう",
+    "meaning": "想像"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ながら",
+   "explain": "表示同時進行兩個動作，前面的動作接動詞ます形去掉ます，主要動作放在後面。",
+   "examples": [
+    {
+     "ja": "{音楽|おんがく}を{聞|き}きながら{歩|ある}きます。",
+     "zh": "一邊聽音樂一邊走路。"
+    },
+    {
+     "ja": "{友達|ともだち}と{話|はな}しながら{ご飯|ごはん}を{食|た}べました。",
+     "zh": "一邊和朋友聊天一邊吃飯。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Lost Art of Reading a Timetable",
+  "title_zh": "讀懂時刻表的小技藝",
+  "paragraphs": [
+   "Most of us now check a phone to find out when the next train leaves. The answer arrives in a second, and we rarely think about how the information was arranged before. But for more than a century, travelers relied on printed timetables, dense grids of numbers that looked like puzzles to anyone who had never learned to read them.",
+   "A traditional timetable lists stations down the left side and trains across the top. To use it, you find your starting station, move along that row until you reach a time you like, and then follow the column down to your destination. It sounds simple, yet the first attempt often ends in confusion, because small symbols and footnotes change the meaning of almost every entry.",
+   "Those symbols were a kind of shorthand. A tiny letter might mean the train runs only on weekdays, while a different mark could warn that it skips certain stations or does not operate during holidays. Experienced commuters learned these codes without effort, much as people learn road signs, and they could scan a page in seconds and pick out exactly the service they needed.",
+   "The design also taught people to plan. Because a missed train could mean waiting an hour, travelers looked ahead, compared options, and often arrived early. Many people remember the small ritual of checking the schedule the night before, circling a departure with a pen, and setting an alarm. The timetable was not only a tool but a habit that shaped the day.",
+   "Today, apps do much of this work for us, and they do it better in many ways. They update in real time, warn us about delays, and suggest connections we would never have found alone. Still, something is lost when the whole system disappears behind a single button. A printed table shows everything at once, which lets you see patterns, such as how service thins out late at night.",
+   "Some designers argue that this overview is exactly what digital tools lack. When an app gives you only the next three trains, you cannot easily tell whether a better option exists an hour later. A grid lets your eyes wander, and wandering is how people often notice things they were not looking for, like a faster route or a quiet off-peak train.",
+   "That is why a few railway companies still publish paper timetables, and why hobbyists collect old editions as historical records. Each book captures a moment: which towns were connected, how fast people could travel, and what the railway considered important enough to print. Reading one feels like reading a map of time rather than of space.",
+   "You do not need to give up your phone, of course. But the next time you visit a station with a posted schedule, take a minute to read it properly. Trace a row, follow a column, and decode a footnote. It is a small exercise in patience and attention, and it might remind you that information is easier to understand when you can see how it fits together."
+  ],
+  "vocab": [
+   {
+    "term": "dense",
+    "meaning": "密集的、資訊量很大的",
+    "example": "The report was dense with numbers and charts."
+   },
+   {
+    "term": "footnote",
+    "meaning": "註腳、附註",
+    "example": "A footnote at the bottom explained the exception."
+   },
+   {
+    "term": "shorthand",
+    "meaning": "速記、簡略的表示法",
+    "example": "Doctors use shorthand when they write notes."
+   },
+   {
+    "term": "commuter",
+    "meaning": "通勤者",
+    "example": "Every commuter on the platform looked sleepy."
+   },
+   {
+    "term": "ritual",
+    "meaning": "固定的小儀式、習慣動作",
+    "example": "Making tea is my morning ritual."
+   },
+   {
+    "term": "off-peak",
+    "meaning": "離峰的",
+    "example": "Off-peak tickets are usually cheaper."
+   },
+   {
+    "term": "thin out",
+    "meaning": "變得稀疏、減少",
+    "example": "The crowd began to thin out after nine o'clock."
+   },
+   {
+    "term": "decode",
+    "meaning": "解讀、解碼",
+    "example": "It took me a while to decode his handwriting."
+   }
+  ],
+  "summary": "以前的人靠紙本時刻表搭車，必須學會看懂符號和註腳，也養成提前規劃的習慣。現在的手機 App 很方便，但紙本一次呈現全貌，能讓人看出規律。偶爾認真讀一次時刻表，是練習耐心和專注的小方法 (｀∀´)。"
+ }
+}

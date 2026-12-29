@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-17</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-17</h1>
+
+<section>
+  <h2 class="ja"><ruby>冬至<rt>とうじ</rt></ruby>のゆず<ruby>湯<rt>ゆ</rt></ruby></h2>
+  <p class="sub">冬至的柚子湯 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>十二月<rt>じゅうにがつ</rt></ruby>になると、夜が長くなって、朝は<ruby>暗<rt>くら</rt></ruby>いままです。日本では、<ruby>一年<rt>いちねん</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby>昼が<ruby>短<rt>みじか</rt></ruby>い日を「冬至」と<ruby>呼<rt>よ</rt></ruby>びます。<ruby>毎年<rt>まいとし</rt></ruby>十二月の二十二日ごろで、この日は<ruby>特別<rt>とくべつ</rt></ruby>な日として<ruby>大切<rt>たいせつ</rt></ruby>にされてきました。</p><details class="tr"><summary>中文</summary><p>進入十二月，夜晚變長，早上也一直是暗的。在日本，一年之中白天最短的那一天叫做「冬至」。大約是每年十二月二十二日前後，這一天一直被當成特別的日子來看重。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">冬至の日には、ゆず湯に入る<ruby>習慣<rt>しゅうかん</rt></ruby>があります。<ruby>お風呂<rt>おふろ</rt></ruby>に<ruby>黄色<rt>きいろ</rt></ruby>いゆずをそのまま<ruby>浮<rt>う</rt></ruby>かべると、家じゅうにいい<ruby>香<rt>かお</rt></ruby>りが<ruby>広<rt>ひろ</rt></ruby>がります。私も子どものころ、<ruby>祖母<rt>そぼ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にゆずをお風呂に入れるのが<ruby>楽<rt>たの</rt></ruby>しみでした。</p><details class="tr"><summary>中文</summary><p>冬至這天有泡柚子湯的習慣。把黃色的柚子直接浮在浴缸裡，整個家就會充滿好聞的香氣。我小時候也很期待和奶奶一起把柚子放進浴缸。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">どうしてゆずを<ruby>使<rt>つか</rt></ruby>うのでしょうか。<ruby>理由<rt>りゆう</rt></ruby>の一つは、<ruby>言葉遊<rt>ことばあそ</rt></ruby>びです。「冬至」は「<ruby>湯治<rt>とうじ</rt></ruby>」と<ruby>同<rt>おな</rt></ruby>じ読み<ruby>方<rt>かた</rt></ruby>で、「ゆず」は「<ruby>融通<rt>ゆうずう</rt></ruby>がきく」という<ruby>言葉<rt>ことば</rt></ruby>に<ruby>似<rt>に</rt></ruby>ています。<ruby>体<rt>からだ</rt></ruby>を<ruby>温<rt>あたた</rt></ruby>めて、<ruby>元気<rt>げんき</rt></ruby>に<ruby>冬<rt>ふゆ</rt></ruby>を<ruby>過<rt>す</rt></ruby>ごせますように、という<ruby>願<rt>ねが</rt></ruby>いが<ruby>込<rt>こ</rt></ruby>められているそうです。</p><details class="tr"><summary>中文</summary><p>為什麼要用柚子呢？原因之一是諧音遊戲。「冬至」和「湯治」（泡湯療養）的日文讀音相同，而「ゆず」聽起來又像「融通がきく」（通融、順利）這個詞。據說裡面包含了希望身體暖和、健健康康度過冬天的心願。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">ゆずには<ruby>実際<rt>じっさい</rt></ruby>にいい<ruby>点<rt>てん</rt></ruby>もあります。<ruby>皮<rt>かわ</rt></ruby>に<ruby>含<rt>ふく</rt></ruby>まれる<ruby>成分<rt>せいぶん</rt></ruby>が体を温めてくれて、<ruby>寒<rt>さむ</rt></ruby>い日でも体がぽかぽかします。また、香りをかぐと<ruby>気持<rt>きも</rt></ruby>ちが<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>くと言われています。ただし、<ruby>肌<rt>はだ</rt></ruby>が<ruby>弱<rt>よわ</rt></ruby>い人は、<ruby>切<rt>き</rt></ruby>ったゆずを入れるとピリピリすることがあるので、<ruby>気<rt>き</rt></ruby>をつけたほうがいいです。</p><details class="tr"><summary>中文</summary><p>柚子也確實有實際的好處。果皮裡的成分能讓身體暖起來，就算是寒冷的日子也會覺得暖呼呼的。另外，聽說聞到香氣心情也會平靜下來。不過皮膚比較敏感的人，如果放入切開的柚子可能會刺刺的，要多留意。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">冬至には、ゆず湯のほかに、かぼちゃを食べる習慣もあります。かぼちゃは<ruby>夏<rt>なつ</rt></ruby>にとれる<ruby>野菜<rt>やさい</rt></ruby>ですが、長くとっておくことができます。<ruby>昔<rt>むかし</rt></ruby>の人は、野菜が少ない冬にかぼちゃを食べて、<ruby>栄養<rt>えいよう</rt></ruby>をとっていました。かぼちゃの<ruby>煮物<rt>にもの</rt></ruby>は、今でも冬至の<ruby>定番<rt>ていばん</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>です。</p><details class="tr"><summary>中文</summary><p>冬至除了柚子湯，還有吃南瓜的習慣。南瓜是夏天收成的蔬菜，但可以保存很久。以前的人在蔬菜很少的冬天吃南瓜來攝取營養。燉南瓜到現在仍是冬至的經典料理。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja"><ruby>今年<rt>ことし</rt></ruby>の冬至には、私もゆずを買って<ruby>帰<rt>かえ</rt></ruby>ろうと思っています。<ruby>忙<rt>いそが</rt></ruby>しい毎日でも、<ruby>季節<rt>きせつ</rt></ruby>の<ruby>行事<rt>ぎょうじ</rt></ruby>を少し楽しむだけで、<ruby>心<rt>こころ</rt></ruby>が{ゆったり}します。みなさんも、今年の冬は、ゆっくりお風呂に入って、体と心を温めてみませんか。</p><details class="tr"><summary>中文</summary><p>今年冬至，我也打算買柚子回家。就算每天很忙，只要稍微享受一下季節的節慶，心情就會放鬆下來。大家今年冬天要不要也好好泡個澡，讓身體和心都暖起來呢？(｀∀´)</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">冬至</td><td>とうじ</td><td>冬至，一年中白天最短的一天</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">習慣</td><td>しゅうかん</td><td>習慣、慣例</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">香り</td><td>かおり</td><td>香氣</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">浮かべる</td><td>うかべる</td><td>使浮起、放在水面上</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">成分</td><td>せいぶん</td><td>成分</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">栄養</td><td>えいよう</td><td>營養</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">定番</td><td>ていばん</td><td>經典、固定的款式或做法</td></tr><tr><td><button class="play" data-src="audio/ja_v7.mp3">▶</button></td><td class="ja">行事</td><td>ぎょうじ</td><td>節慶活動、年度例行活動</td></tr></table>
+  <h3>文法：<span class="ja">〜ようにと願う／〜ますように</span></h3>
+  <div class="card"><p>用來表達「希望～能夠實現」的心願。「動詞ます形＋ように」放在句尾，是祈願或祝福的說法，例如許願、祝福別人時使用。文中的「元気に過ごせますように」就是這個用法。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja"><ruby>試験<rt>しけん</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>できますように。</span><br><small>希望能通過考試。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">明日は天気がいいですように。</span><br><small>希望明天天氣好。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Quiet Rules of a Shared Bookshelf in the Sky</h2>
+  <p class="sub">飛機上看不見的小默契 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Anyone who has taken a long flight knows the feeling. You squeeze into a narrow seat, wait for the doors to close, and suddenly you are surrounded by strangers who will share the same tiny space with you for hours. There is no written rulebook for this situation, yet most of us manage to get through it without any serious trouble. That is because we quietly follow a set of unspoken rules.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The first rule is about the armrest. On most planes, the armrest between two seats is shared, and nobody really knows who owns it. A common unwritten guideline says that the person in the middle seat gets both armrests, since they have the least space of anyone. It is a small act of kindness, and it usually earns a grateful smile in return.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Another rule involves the window shade. The person sitting by the window technically controls it, but a polite passenger will usually check with their neighbors before raising or lowering it. After all, a bright beam of sunlight can ruin a nap for someone sitting two seats away. A quick glance or a short question is often enough to avoid an awkward moment.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">Then there is the matter of the seat recline. Few topics create more tension in the cabin. Some people lean back without a second thought, while others feel their personal space has been invaded. Experienced travelers often avoid reclining during meals, and they sometimes give a gentle warning to the person behind them. It does not cost anything, and it makes the whole trip feel more relaxed.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Conversation is also governed by invisible signals. If someone puts on headphones or opens a book, most people understand that they would like to be left alone. On the other hand, a friendly passenger who starts chatting about the weather might be hoping for company. Learning to read these small clues is a skill, and it gets easier the more you travel.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Even the way we leave the plane follows a pattern. People in the front rows leave first, while those in the back wait patiently, even when they are in a hurry. Some travelers help older passengers lift heavy bags from the overhead bins without being asked. These moments rarely get noticed, but they make a crowded cabin feel a lot more human.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">What makes these rules interesting is that nobody teaches them directly. We pick them up by watching others, making small mistakes, and slowly adjusting our behavior. In that sense, a flight is a tiny model of society, where cooperation happens without anyone giving orders. The rules are fragile, but they work because most people want the journey to be pleasant for everyone.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">So the next time you board a plane, try paying attention to these small gestures. You might notice a stranger offering a blanket, or someone quietly sliding their bag under the seat to make more room. None of it is required, and none of it will be written in any manual. Still, these little acts of consideration are often what turn a tiring flight into a surprisingly pleasant one.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>unspoken</b></td><td>沒有明說的、心照不宣的</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>There is an unspoken rule that you don&#x27;t take the last slice of pizza.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>armrest</b></td><td>扶手</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>She rested her elbow on the armrest and looked out the window.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>technically</b></td><td>嚴格來說、就規定而言</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Technically, the meeting starts at nine, but people usually arrive late.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>recline</b></td><td>向後傾斜、躺靠</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>He asked if he could recline his seat a little.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>awkward</b></td><td>尷尬的、不自在的</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>There was an awkward silence after he told the joke.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>overhead bin</b></td><td>（機艙的）頭頂置物櫃</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Please put your bag in the overhead bin before you sit down.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>pick up</b></td><td>（無意間）學會、習得</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Children pick up new words surprisingly fast.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>consideration</b></td><td>體貼、為他人著想</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>Thank you for your consideration during this busy week.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">搭長途飛機時，乘客之間沒有明文規定，卻靠著扶手、遮陽板、椅背傾斜等小默契相處。這些規矩沒人直接教，是大家在觀察與調整中慢慢學會的。正是這些小小的體貼，讓擁擠的機艙變得更有人情味。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{
+ "ja": {
+  "title": "{銭湯|せんとう}の{富士山|ふじさん}",
+  "title_zh": "錢湯裡的富士山",
+  "paragraphs": [
+   "{寒|さむ}い{夜|よる}は、{大|おお}きいお{風呂|ふろ}に{入|はい}りたくなります。{日本|にほん}の{町|まち}には「{銭湯|せんとう}」という{公衆浴場|こうしゅうよくじょう}があります。お{金|かね}を{払|はら}えば、だれでも{入|はい}ることができます。{昔|むかし}は{家|いえ}に{風呂|ふろ}がない{人|ひと}も{多|おお}かったので、{銭湯|せんとう}は{毎日|まいにち}の{生活|せいかつ}に{欠|か}かせない{場所|ばしょ}でした。",
+   "{銭湯|せんとう}と{聞|き}いて、{壁|かべ}の{大|おお}きな{富士山|ふじさん}の{絵|え}を{思|おも}い{出|だ}す{人|ひと}は{多|おお}いでしょう。{湯船|ゆぶね}に{入|はい}って{顔|かお}を{上|あ}げると、{青|あお}い{空|そら}と{白|しろ}い{雪|ゆき}の{山|やま}が{目|め}の{前|まえ}に{広|ひろ}がります。{狭|せま}い{町|まち}の{中|なか}にいるのに、{遠|とお}くへ{旅行|りょこう}したような{気分|きぶん}になれるのです。",
+   "この{絵|え}は、1912{年|ねん}に{東京|とうきょう}の{神田|かんだ}にあった「キカイ{湯|ゆ}」という{銭湯|せんとう}で{始|はじ}まったと{言|い}われています。{主人|しゅじん}が、{子|こ}どもたちに{喜|よろこ}んで{風呂|ふろ}に{入|はい}ってほしいと{考|かんが}えて、{画家|がか}に{絵|え}を{頼|たの}みました。これが{人気|にんき}になって、ほかの{銭湯|せんとう}にも{広|ひろ}がっていきました。",
+   "{銭湯|せんとう}の{絵|え}は、{湯気|ゆげ}や{水|みず}のせいで{少|すこ}しずつ{傷|いた}みます。そのため、{何年|なんねん}かに{一度|いちど}、{新|あたら}しく{描|か}き{直|なお}します。{絵師|えし}は{店|みせ}の{休|やす}みの{日|ひ}に{来|き}て、{大|おお}きな{壁|かべ}を{一日|いちにち}ぐらいで{仕上|しあ}げるそうです。{速|はや}くて{上手|じょうず}な、まさに{職人|しょくにん}の{仕事|しごと}です。",
+   "{今|いま}は{家|いえ}にお{風呂|ふろ}があるのが{普通|ふつう}になり、{銭湯|せんとう}の{数|かず}はずいぶん{減|へ}りました。それでも、{若|わか}い{人|ひと}が{楽|たの}しめるイベントを{開|ひら}いたり、{古|ふる}い{建物|たてもの}をきれいに{直|なお}したりする{店|みせ}もあります。{日本|にほん}へ{旅行|りょこう}したら、タオルを{持|も}って、{町|まち}の{小|ちい}さな{富士山|ふじさん}に{会|あ}いに{行|い}ってみませんか。"
+  ],
+  "translation": [
+   "寒冷的夜晚，總讓人想泡進大大的浴池裡。日本的街區裡有一種叫「錢湯」的公共澡堂，只要付錢，誰都可以進去泡。以前很多人家裡沒有浴室，所以錢湯是日常生活中不可缺少的地方。",
+   "一提到錢湯，很多人會想起牆上那幅大大的富士山畫吧。泡在浴池裡抬起頭，藍天和白雪覆蓋的山就在眼前展開。明明身在擁擠的街區裡，卻能有種出遠門旅行的感覺。",
+   "據說這種畫是從1912年東京神田一家叫「キカイ湯」的錢湯開始的。老闆希望孩子們能開開心心地洗澡，於是請畫家來作畫。這個點子大受歡迎，後來也傳到了其他錢湯。",
+   "錢湯的畫會因為水蒸氣和水而慢慢受損，所以每隔幾年就要重新畫一次。畫師會在店家公休日前來，聽說大約一天就能完成一整面大牆。又快又好，真的是職人的手藝。",
+   "現在家裡有浴室已經很平常，錢湯的數量少了很多。即使如此，還是有店家舉辦年輕人也能樂在其中的活動，或是把老建築整修得漂漂亮亮。如果去日本旅行，要不要帶條毛巾，去拜訪街角的小富士山呢？(´ω｀)"
+  ],
+  "vocab": [
+   {
+    "word": "銭湯",
+    "reading": "せんとう",
+    "meaning": "錢湯、大眾澡堂"
+   },
+   {
+    "word": "湯船",
+    "reading": "ゆぶね",
+    "meaning": "浴池、浴缸"
+   },
+   {
+    "word": "欠かせない",
+    "reading": "かかせない",
+    "meaning": "不可或缺的"
+   },
+   {
+    "word": "湯気",
+    "reading": "ゆげ",
+    "meaning": "熱氣、水蒸氣"
+   },
+   {
+    "word": "傷む",
+    "reading": "いたむ",
+    "meaning": "受損、損壞"
+   },
+   {
+    "word": "仕上げる",
+    "reading": "しあげる",
+    "meaning": "完成、做好"
+   },
+   {
+    "word": "職人",
+    "reading": "しょくにん",
+    "meaning": "職人、工匠"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜と言われています",
+   "explain": "接在普通形後面，表示「據說……」「一般認為……」。常用來介紹傳聞、歷史由來或大眾普遍的看法，語氣比較客觀。",
+   "examples": [
+    {
+     "ja": "この{寺|てら}は{千年以上前|せんねんいじょうまえ}に{建|た}てられたと{言|い}われています。",
+     "zh": "據說這座寺廟建於一千多年前。"
+    },
+    {
+     "ja": "{寝|ね}る{前|まえ}にお{風呂|ふろ}に{入|はい}ると、よく{眠|ねむ}れると{言|い}われています。",
+     "zh": "一般認為睡前泡個澡會睡得比較好。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Day With Two Noons",
+  "title_zh": "有兩個正午的一天",
+  "paragraphs": [
+   "Today, checking the time is so easy that we rarely think about where it comes from. Your phone updates itself, your laptop agrees with it, and a friend on the other side of town sees exactly the same numbers. For most of history, however, time was a local matter. Noon was simply the moment when the sun reached its highest point above your head. A town a little to the east would reach that moment a few minutes earlier, and a town to the west a few minutes later. Nobody found this strange, because travel was slow.",
+   "A person walking or riding a horse could not move fast enough to notice the difference. If your watch was a few minutes off when you arrived somewhere, you just reset it by the church clock or the town hall. Then the railways arrived, and suddenly those small differences became a serious problem. A train might leave one station according to one clock and arrive at another station that followed a completely different one. Printed timetables grew confusing, passengers missed connections, and on busy lines, mistakes about time could even put two trains in danger.",
+   "Britain was among the first to tackle the issue. In the 1840s, railway companies began using London time across their networks, even in cities where the sun clearly disagreed. Some people complained that this was unnatural, and a few public clocks were given two minute hands, one for local time and one for railway time. It must have looked a little odd, but it was a practical compromise. Over the following years, more and more towns gave up their own time, and in 1880 a single standard finally became law across Great Britain.",
+   "North America faced an even bigger challenge because it was so wide. Railway companies there used dozens of different time standards, and a large station might display several clocks side by side. Eventually, the companies agreed on a simpler system with broad zones, each differing from its neighbor by exactly one hour. The change took place on November 18, 1883. In many places, clocks were stopped or turned back when noon came under the old system, so that noon could happen again under the new one. People later called it the day of two noons.",
+   "The following year, delegates from many countries met in Washington and chose the line running through Greenwich, near London, as the starting point for measuring longitude. This did not instantly give the whole world neat time zones. Each government still had to decide for itself which time to follow, and many took decades to do so. Even now, the lines on a time zone map are far from straight. They bend around borders, islands, and trading partners, and a few places use differences of thirty or forty-five minutes instead of a full hour.",
+   "Taiwan has its own chapter in this story. During the Japanese colonial period, the island adopted a standard time that was one hour behind Tokyo. In 1937, it was moved forward to match Japan, and after the Second World War it changed back. A decision like that may sound like a minor technical detail, but it shapes everyday life. It affects when children walk to school, when shops open, and how dark the sky looks when people finally head home from work.",
+   "Perhaps the most interesting lesson is that time zones are a human agreement rather than a fact of nature. The sun still does what it has always done, but we decided to round off its schedule so that we could cooperate with one another. The next time you schedule an online meeting with someone abroad and struggle to work out the difference, remember that things used to be far messier. At least you do not have to ask every town along the way what time it thinks it is."
+  ],
+  "vocab": [
+   {
+    "term": "a local matter",
+    "meaning": "地方各自決定的事",
+    "example": "In the past, deciding what time it was used to be a local matter."
+   },
+   {
+    "term": "tackle",
+    "meaning": "著手處理（難題）",
+    "example": "The team met on Monday to tackle the software bug."
+   },
+   {
+    "term": "compromise",
+    "meaning": "折衷方案、妥協",
+    "example": "We reached a compromise and split the cost equally."
+   },
+   {
+    "term": "side by side",
+    "meaning": "並排地",
+    "example": "The two sisters sat side by side on the train."
+   },
+   {
+    "term": "far from",
+    "meaning": "一點也不、遠非",
+    "example": "The project is far from finished."
+   },
+   {
+    "term": "round off",
+    "meaning": "把（數字等）化成整數",
+    "example": "Let's round off the total to make it easier to remember."
+   },
+   {
+    "term": "work out",
+    "meaning": "算出、弄清楚",
+    "example": "It took me a while to work out the time difference."
+   }
+  ],
+  "summary": "以前每個城鎮都依太陽的位置決定時間，直到鐵路出現，時間不一致才成了大麻煩。英國與北美的鐵路公司陸續統一時間，甚至造就了「有兩個正午的一天」。時區其實是人們為了互相合作而訂下的約定，臺灣在日治時期也曾調整過標準時間。"
+ }
+}

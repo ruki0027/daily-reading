@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-18</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-18</h1>
+
+<section>
+  <h2 class="ja"><ruby>庭<rt>にわ</rt></ruby>の<ruby>飛<rt>と</rt></ruby>び<ruby>石<rt>いし</rt></ruby></h2>
+  <p class="sub">庭院裡的踏腳石 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">日本の庭を<ruby>歩<rt>ある</rt></ruby>くと、<ruby>地面<rt>じめん</rt></ruby>に<ruby>平<rt>たい</rt></ruby>らな石が<ruby>並<rt>なら</rt></ruby>んでいるのをよく見ます。これは「飛び石」と<ruby>呼<rt>よ</rt></ruby>ばれています。<ruby>靴<rt>くつ</rt></ruby>や<ruby>着物<rt>きもの</rt></ruby>が<ruby>汚<rt>よご</rt></ruby>れないように<ruby>置<rt>お</rt></ruby>かれた石ですが、<ruby>役目<rt>やくめ</rt></ruby>はそれだけではありません。</p><details class="tr"><summary>中文</summary><p>走在日本的庭園裡，常常會看到地上排著一塊塊平坦的石頭，這叫做「飛石」，也就是踏腳石。它是為了不讓鞋子和和服弄髒而鋪設的，不過它的作用可不只如此。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">飛び石は、<ruby>茶道<rt>さどう</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>まったと言われています。お<ruby>客<rt>きゃく</rt></ruby>さんは<ruby>茶室<rt>ちゃしつ</rt></ruby>へ行く前に、<ruby>露地<rt>ろじ</rt></ruby>という小さな庭を<ruby>通<rt>とお</rt></ruby>ります。そこで石を一つずつ<ruby>踏<rt>ふ</rt></ruby>みながら、<ruby>忙<rt>いそが</rt></ruby>しい毎日のことを少しずつ<ruby>忘<rt>わす</rt></ruby>れていくのです。</p><details class="tr"><summary>中文</summary><p>據說飛石是隨著茶道一起普及開來的。客人前往茶室之前，會先穿過一座叫做「露地」的小庭院。在那裡一步一步踩著石頭，慢慢把忙碌的日常拋到腦後。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">おもしろいのは、石の並べ<ruby>方<rt>かた</rt></ruby>です。まっすぐではなく、少し左や右にずれていることが多いです。歩く人は<ruby>足元<rt>あしもと</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけるので、<ruby>自然<rt>しぜん</rt></ruby>にゆっくり<ruby>進<rt>すす</rt></ruby>むようになります。</p><details class="tr"><summary>中文</summary><p>有趣的是石頭的排法。它們往往不是一直線，而是稍微往左或往右錯開。走路的人得留意腳下，自然而然就會放慢腳步。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">ところどころに、ほかより大きい石が置いてあることもあります。そこは立ち<ruby>止<rt>ど</rt></ruby>まるための<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>顔<rt>かお</rt></ruby>を上げると、きれいな木や古い<ruby>灯籠<rt>とうろう</rt></ruby>が見えるように<ruby>考<rt>かんが</rt></ruby>えられています。石が「ここで見てください」と<ruby>静<rt>しず</rt></ruby>かに<ruby>教<rt>おし</rt></ruby>えてくれるわけです。</p><details class="tr"><summary>中文</summary><p>有些地方還會放一塊比其他石頭更大的石頭，那是讓人停下腳步的位置。設計上讓你一抬頭，就能看到漂亮的樹木或古老的石燈籠。等於是石頭在悄悄告訴你「請在這裡欣賞」。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">私たちはいつも、できるだけ<ruby>早<rt>はや</rt></ruby>く<ruby>目的地<rt>もくてきち</rt></ruby>に<ruby>着<rt>つ</rt></ruby>こうとします。でも、たまには<ruby>遠回<rt>とおまわ</rt></ruby>りをしたり、<ruby>途中<rt>とちゅう</rt></ruby>で止まったりするのもいいですね。<ruby>今度<rt>こんど</rt></ruby>庭に行ったら、<ruby>景色<rt>けしき</rt></ruby>だけでなく、足の下の石もよく見てみてください。</p><details class="tr"><summary>中文</summary><p>我們總是想盡快抵達目的地。不過偶爾繞個遠路、在途中停一停，也很不錯呢。下次去庭園的時候，除了風景，也請好好看看腳下的石頭吧 (´▽｀)</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">地面</td><td>じめん</td><td>地面</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">役目</td><td>やくめ</td><td>作用、任務</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">広まる</td><td>ひろまる</td><td>普及、傳開</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">足元</td><td>あしもと</td><td>腳下、腳邊</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">立ち止まる</td><td>たちどまる</td><td>停下腳步</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">目的地</td><td>もくてきち</td><td>目的地</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">遠回り</td><td>とおまわり</td><td>繞遠路</td></tr></table>
+  <h3>文法：<span class="ja">〜ないように</span></h3>
+  <div class="card"><p>接在動詞ない形後面，表示「為了不要～」「以免～」，用來說明做某件事的目的是避免某種狀況發生。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">忘れないように、メモをしておきます。</span><br><small>為了避免忘記，我先記下來。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>風邪<rt>かぜ</rt></ruby>をひかないように、<ruby>暖<rt>あたた</rt></ruby>かくして<ruby>寝<rt>ね</rt></ruby>てください。</span><br><small>睡覺時請注意保暖，以免感冒。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Lines in the Sand That Became the Barcode</h2>
+  <p class="sub">沙灘上畫出的條紋，後來成了條碼 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Every day, millions of products slide past a small red light and make a cheerful beep. We rarely think about it, unless the machine refuses to cooperate and a tired cashier has to type in a long number by hand. Yet the humble barcode has a surprisingly human story. It involves an overheard conversation, a stubborn young inventor, a day at the beach, and a wait of more than twenty years before the world was finally ready for the idea. It is a good reminder that useful inventions do not always succeed right away.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The story begins in Philadelphia in the late 1940s. A graduate student named Bernard Silver reportedly overheard the head of a local food chain asking a university dean for help. The business owner wanted a system that could capture product information automatically at the checkout. Long lines and slow counting were costing stores time and money. The dean was not interested in the project, but Silver was curious. He mentioned it to his friend Joseph Woodland, who had a talent for solving practical problems and was not afraid of a strange challenge.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Woodland became so absorbed in the puzzle that he moved to his grandfather&#x27;s apartment in Florida to think about it. As a Boy Scout, he had learned Morse code, and he suspected that some kind of code was the answer. One day, while sitting on the beach, he pushed his fingers into the sand and dragged them toward himself, leaving a set of lines. Suddenly he saw it. The dots and dashes of Morse code could be stretched downward into thin and thick stripes that a machine might be able to read.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">Woodland and Silver filed a patent application in 1949, and it was granted in 1952. Interestingly, one of their designs did not look like the barcode we know today. It was shaped like a target, with circles inside circles, so that it could be read from any direction. The concept was clever, but the technology around it was not ready. Reading the pattern required a very bright light and bulky equipment, and computers were still enormous and expensive. For many years, the invention remained little more than an interesting document.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Things changed when lasers and smaller computers arrived. By the early 1970s, American grocery companies were eager to agree on a single standard that every manufacturer and store could use. Several firms proposed designs. The winner was the Universal Product Code, developed at IBM by a team that included George Laurer. Instead of circles, it used vertical bars, which were easier to print clearly. Circular symbols tended to smear during printing, and even a little extra ink could make them impossible for a scanner to understand.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">On June 26, 1974, a supermarket in Troy, Ohio, scanned its first item with the new code. It was not anything dramatic, just a pack of chewing gum. The cashier passed it over the scanner, the price appeared, and a new era of shopping quietly began. Not everyone was thrilled. Some shoppers worried that stores would remove price tags and overcharge them, while some workers feared for their jobs. Over time, however, the speed and accuracy of scanning won most people over.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Today, barcodes and their square cousins, such as QR codes, appear on library books, hospital wristbands, train tickets, and restaurant tables. They help people track packages and check that patients receive the right medicine. The next time you hear that familiar beep, you might picture a young man on a beach, drawing lines with his fingers. A great idea does not always begin in a laboratory. Sometimes it begins when you step away, relax a little, and let your hands play with the problem. Just be patient if the world needs a while to catch up.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>overhear</b></td><td>無意中聽到</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>I overheard two people talking about a new café nearby.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>absorbed in</b></td><td>全神貫注於</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>She was so absorbed in her book that she missed her stop.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>file a patent application</b></td><td>提出專利申請</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The company filed a patent application for its new battery design.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>bulky</b></td><td>笨重的、龐大的</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The old camera was too bulky to carry on long trips.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>be eager to</b></td><td>渴望、急著想</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>The new employees were eager to learn how the system worked.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>win someone over</b></td><td>贏得某人的支持、說服某人</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>His honest explanation finally won the team over.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>catch up</b></td><td>趕上、跟上</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>It took a few years for the law to catch up with the technology.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">條碼的靈感來自摩斯密碼，發明者伍德蘭在沙灘上用手指畫線時，想到可以把點和線拉長成粗細不同的條紋。這個點子在 1952 年取得專利，卻因為技術還沒跟上，直到 1974 年才第一次在超市掃描商品。好點子有時候就是需要等一等時代 (｀∀´)</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

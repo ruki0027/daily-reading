@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-28</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-28</h1>
+
+<section>
+  <h2 class="ja"><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>銭湯<rt>せんとう</rt></ruby></h2>
+  <p class="sub">冬天的錢湯 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>十二月<rt>じゅうにがつ</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりの夜、<ruby>仕事<rt>しごと</rt></ruby>が<ruby>早<rt>はや</rt></ruby>く終わった私は、家の<ruby>近<rt>ちか</rt></ruby>くにある銭湯に行ってみることにした。家にもお<ruby>風呂<rt>ふろ</rt></ruby>はあるが、大きなお<ruby>湯<rt>ゆ</rt></ruby>につかりたい<ruby>気分<rt>きぶん</rt></ruby>だったのだ。</p><details class="tr"><summary>中文</summary><p>十二月底的夜晚,我提早下班,決定去家附近的錢湯看看。家裡雖然也有浴室,但那天就是想泡進大大的熱水裡。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>入口<rt>いりぐち</rt></ruby>で<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぎ、<ruby>番台<rt>ばんだい</rt></ruby>でお金を<ruby>払<rt>はら</rt></ruby>う。<ruby>大人<rt>おとな</rt></ruby>の<ruby>料金<rt>りょうきん</rt></ruby>は<ruby>550<rt>ごひゃくごじゅう</rt></ruby>円{くらい|}で、思ったより安い。<ruby>脱衣所<rt>だついじょ</rt></ruby>には古い<ruby>体重計<rt>たいじゅうけい</rt></ruby>や、<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>の<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>が<ruby>置<rt>お</rt></ruby>いてあって、どこか<ruby>懐<rt>なつ</rt></ruby>かしい<ruby>匂<rt>にお</rt></ruby>いがした。</p><details class="tr"><summary>中文</summary><p>在入口脫掉鞋子,到櫃檯付錢。大人的費用大約 550 日圓,比想像中便宜。更衣室裡放著老舊的體重計和牛奶冰箱,飄著一股讓人懷念的味道。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja"><ruby>浴室<rt>よくしつ</rt></ruby>に入ると、<ruby>白<rt>しろ</rt></ruby>い<ruby>湯気<rt>ゆげ</rt></ruby>が<ruby>顔<rt>かお</rt></ruby>にあたった。<ruby>壁<rt>かべ</rt></ruby>には大きな<ruby>富士山<rt>ふじさん</rt></ruby>の<ruby>絵<rt>え</rt></ruby>がある。銭湯の絵はペンキで<ruby>描<rt>か</rt></ruby>かれることが多く、描く<ruby>職人<rt>しょくにん</rt></ruby>は今では<ruby>数<rt>すう</rt></ruby>人しかいないと聞いたことがある。</p><details class="tr"><summary>中文</summary><p>一走進浴室,白色的蒸氣撲面而來。牆上有一幅大大的富士山畫。錢湯的畫多半是用油漆畫的,聽說現在會畫的職人只剩下幾位了。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja"><ruby>体<rt>からだ</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってから、<ruby>湯船<rt>ゆぶね</rt></ruby>にゆっくり入る。少し<ruby>熱<rt>あつ</rt></ruby>いお湯だったが、<ruby>冷<rt>つめ</rt></ruby>たい手と足がじんわり<ruby>温<rt>あたた</rt></ruby>まっていく。<ruby>隣<rt>となり</rt></ruby>にいた{おじいさん|}が「冬はこれが<ruby>一番<rt>いちばん</rt></ruby>だね」と<ruby>笑<rt>わら</rt></ruby>って言った。</p><details class="tr"><summary>中文</summary><p>洗好身體後,慢慢地泡進浴池。水有點燙,但冰冷的手腳漸漸暖了起來。旁邊的老爺爺笑著說:「冬天就是這個最棒啊。」</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">今日は<ruby>冬至<rt>とうじ</rt></ruby>に近いので、湯船にゆずが<ruby>浮<rt>う</rt></ruby>かんでいるかと思ったが、それは<ruby>先週<rt>せんしゅう</rt></ruby>で終わったそうだ。{でも|}、湯の中にほんの少しだけ<ruby>柑橘<rt>かんきつ</rt></ruby>の<ruby>香<rt>かお</rt></ruby>りが<ruby>残<rt>のこ</rt></ruby>っている<ruby>気<rt>き</rt></ruby>がした。</p><details class="tr"><summary>中文</summary><p>今天接近冬至,我還以為浴池會漂著柚子,結果聽說上星期就結束了。不過我覺得水裡好像還殘留著一點點柑橘類的香氣。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja">風呂から出ると、体がぽかぽかして外の冷たい<ruby>空気<rt>くうき</rt></ruby>が<ruby>気持<rt>きも</rt></ruby>ちよかった。脱衣所で<ruby>瓶<rt>びん</rt></ruby>の牛乳を買って、<ruby>腰<rt>こし</rt></ruby>に手を<ruby>当<rt>あ</rt></ruby>てて<ruby>一気<rt>いっき</rt></ruby>に飲む。これも銭湯の<ruby>楽<rt>たの</rt></ruby>しみの一つだ。</p><details class="tr"><summary>中文</summary><p>泡完澡出來,身體暖呼呼的,外面冰冷的空氣感覺很舒服。在更衣室買了一瓶瓶裝牛奶,手扠著腰一口氣喝光。這也是錢湯的樂趣之一。</p></details></div><div class="para" data-src="audio/ja_p6.mp3"><button class="play" data-src="audio/ja_p6.mp3">▶</button><p class="text ja"><ruby>帰<rt>かえ</rt></ruby>り道、<ruby>空<rt>そら</rt></ruby>には<ruby>星<rt>ほし</rt></ruby>が見えた。家まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>十分<rt>じゅっぷん</rt></ruby>の道が、<ruby>今夜<rt>こんや</rt></ruby>はいつもより<ruby>短<rt>みじか</rt></ruby>く<ruby>感<rt>かん</rt></ruby>じた。<ruby>来年<rt>らいねん</rt></ruby>も<ruby>時々<rt>ときどき</rt></ruby>、銭湯に来ようと思った。</p><details class="tr"><summary>中文</summary><p>回家的路上,天空看得到星星。走路十分鐘的路,今晚感覺比平常短。我心想,明年也要時不時來錢湯。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">銭湯</td><td>せんとう</td><td>公共澡堂、錢湯</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">脱衣所</td><td>だついじょ</td><td>更衣室</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">湯船</td><td>ゆぶね</td><td>浴缸、浴池</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">湯気</td><td>ゆげ</td><td>蒸氣、熱氣</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">懐かしい</td><td>なつかしい</td><td>令人懷念的</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">温まる</td><td>あたたまる</td><td>變暖和</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">一気に</td><td>いっきに</td><td>一口氣</td></tr></table>
+  <h3>文法：<span class="ja">〜ことにする</span></h3>
+  <div class="card"><p>表示說話者自己決定要做某件事。想說「我決定……」時使用,前面接動詞辭書形或否定形。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">今日は早く<ruby>寝<rt>ね</rt></ruby>ることにする。</span><br><small>我決定今天早點睡。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">毎朝、<ruby>散歩<rt>さんぽ</rt></ruby>することにしました。</span><br><small>我決定每天早上散步。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Do We Yawn When Others Do?</h2>
+  <p class="sub">為什麼別人打哈欠,我們也會跟著打? &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">You are sitting in a quiet meeting, and someone across the table lets out a big yawn. A few seconds later, you feel a strange pull in your own jaw, and before you can stop it, you are yawning too. It happens so often that most of us never stop to ask why. Yet scientists have been trying to explain this small habit for decades, and the answer is still not completely settled.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">Let&#x27;s start with the basics. A yawn is a deep breath with a wide-open mouth, usually followed by a slow breath out. For a long time, people believed that yawning helped us take in more oxygen when we were tired. It sounded reasonable, but experiments did not support it. In studies where people breathed air with extra oxygen, they yawned just as much as before.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Another idea is that yawning helps cool the brain. When we yawn, we stretch the jaw and draw in a lot of air, which may help move blood and lower the temperature of the head slightly. Some researchers found that people yawned less in very hot weather and more in mild weather, which fits this theory. Still, the evidence is limited, and not everyone agrees.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">The contagious part is even more interesting. Contagious yawning appears in humans from about four or five years old, and it is also seen in chimpanzees and some dogs. Because of this, many scientists link it to empathy, the ability to feel what others feel. People often catch yawns more easily from friends and family than from strangers.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">However, the connection with empathy is not perfect. Some studies found only a weak link between how empathetic a person is and how often they catch yawns. Other factors, such as how tired you are or how much attention you pay to the person yawning, seem to matter as well. In other words, the simple story of &quot;kind people yawn more&quot; is probably too simple to be true.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">What is clear is how powerful the trigger can be. Just reading about yawning, or looking at a photo of someone yawning, can make you yawn. You may even have felt the urge while reading this article. If so, you have just done a small, harmless experiment on yourself, and the result supports the idea that yawning spreads easily through our minds.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Some researchers think that, long ago, shared yawning helped groups of animals stay alert together. If one member became sleepy or needed to wake up, a yawn could pass through the group and prepare everyone for action. This is only a guess, but it is a pleasant one, because it suggests that a simple yawn might be a quiet form of teamwork.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">So the next time you catch a yawn from a coworker or a family member, you do not need to feel embarrassed. It may be a tiny sign that your brain is paying attention to the people around you. And if you want to test it, try watching a video of someone yawning for a minute. Chances are, you will be yawning before it ends.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>contagious</b></td><td>會傳染的、會感染的</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>Her laughter was so contagious that everyone started smiling.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>empathy</b></td><td>同理心</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>A good teacher shows empathy for students who are struggling.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>settled</b></td><td>已有定論的、解決的</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The question of who will lead the project is not settled yet.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>support (a theory)</b></td><td>支持(某個理論)</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The new data support the idea that sleep improves memory.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>trigger</b></td><td>觸發因素、導火線</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Strong coffee can be a trigger for headaches in some people.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>stay alert</b></td><td>保持警覺</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Drivers should take breaks to stay alert on long trips.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>in other words</b></td><td>換句話說</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>He was late again; in other words, he did not respect our time.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>chances are</b></td><td>很有可能</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>Chances are it will rain this afternoon, so take an umbrella.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">打哈欠的原因至今沒有定論,「補充氧氣」的說法已被實驗否定,「幫大腦降溫」則還在討論中。哈欠會傳染,可能和同理心有關,但關聯並不強。也有人推測,這是群體動物一起保持警覺的古老機制。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

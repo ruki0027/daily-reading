@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-26</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-26</h1>
+
+<section>
+  <h2 class="ja">駅の<ruby>忘<rt>わす</rt></ruby>れ<ruby>物<rt>もの</rt></ruby>センター</h2>
+  <p class="sub">車站的失物招領中心 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">大きな駅には、忘れ物を<ruby>預<rt>あず</rt></ruby>かる<ruby>場所<rt>ばしょ</rt></ruby>があります。電車の中や駅で見つかった物が、ここに<ruby>集<rt>あつ</rt></ruby>まります。毎日、とてもたくさんの物が<ruby>届<rt>とど</rt></ruby>きます。<ruby>傘<rt>かさ</rt></ruby>、<ruby>財布<rt>さいふ</rt></ruby>、<ruby>携帯電話<rt>けいたいでんわ</rt></ruby>、<ruby>手袋<rt>てぶくろ</rt></ruby>など、<ruby>種類<rt>しゅるい</rt></ruby>はさまざまです。</p><details class="tr"><summary>中文</summary><p>大型車站裡有專門保管失物的地方。電車裡或車站裡找到的東西都會集中到這裡。每天都有非常多東西送來，有雨傘、錢包、手機、手套等等，種類五花八門。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>一番<rt>いちばん</rt></ruby>多いのは、傘だと言われています。雨の日に電車に<ruby>乗<rt>の</rt></ruby>って、<ruby>降<rt>お</rt></ruby>りるときに忘れてしまう人が多いのです。<ruby>晴<rt>は</rt></ruby>れた日には傘のことを忘れやすいので、天気が<ruby>変<rt>か</rt></ruby>わった日は<ruby>特<rt>とく</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。<ruby>冬<rt>ふゆ</rt></ruby>は、手袋やマフラーのような物も<ruby>増<rt>ふ</rt></ruby>えます。</p><details class="tr"><summary>中文</summary><p>一般認為最多的是雨傘。下雨天搭電車，下車時忘記帶走的人很多。天氣放晴後又容易忘了傘的存在，所以天氣變化的日子特別需要注意。到了冬天，手套和圍巾之類的東西也會變多。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">忘れ物が届くと、<ruby>係<rt>かかり</rt></ruby>の人がまず<ruby>中身<rt>なかみ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。財布や携帯電話のような<ruby>大切<rt>たいせつ</rt></ruby>な物は、持ち<ruby>主<rt>ぬし</rt></ruby>を<ruby>探<rt>さが</rt></ruby>す手がかりがないか、<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>調<rt>しら</rt></ruby>べます。それから、物の<ruby>特徴<rt>とくちょう</rt></ruby>を<ruby>紙<rt>かみ</rt></ruby>に書いて、<ruby>番号<rt>ばんごう</rt></ruby>をつけて<ruby>棚<rt>たな</rt></ruby>に<ruby>置<rt>お</rt></ruby>きます。</p><details class="tr"><summary>中文</summary><p>失物送到之後，工作人員會先確認內容物。像錢包或手機這類重要的東西，會仔細檢查有沒有能找到失主的線索。接著把物品的特徵寫在紙上，編上號碼後放到架子上。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">持ち主が<ruby>取<rt>と</rt></ruby>りに来たときは、名前や物の特徴を聞いて、<ruby>本当<rt>ほんとう</rt></ruby>にその人の物かどうかを<ruby>確<rt>たし</rt></ruby>かめます。財布なら、中に入っているカードや<ruby>お金<rt>かね</rt></ruby>の<ruby>額<rt>がく</rt></ruby>を聞くこともあります。<ruby>間違<rt>まちが</rt></ruby>いがなければ、<ruby>書類<rt>しょるい</rt></ruby>に名前を書いて、物を<ruby>返<rt>かえ</rt></ruby>します。</p><details class="tr"><summary>中文</summary><p>失主來領取時，會詢問姓名和物品的特徵，確認是不是真的是那個人的東西。如果是錢包，有時也會問裡面的卡片和金額。確認無誤後，在文件上簽名，就能把東西領回去。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">日本では、忘れ物が<ruby>戻<rt>もど</rt></ruby>ってくることが多いと言われています。外国から来た人が、財布が戻ってきて<ruby>驚<rt>おどろ</rt></ruby>いたという話も、よく聞きます。見つけた人が<ruby>駅員<rt>えきいん</rt></ruby>さんや<ruby>警察<rt>けいさつ</rt></ruby>に届ける<ruby>習慣<rt>しゅうかん</rt></ruby>が、<ruby>社会<rt>しゃかい</rt></ruby>に<ruby>根付<rt>ねづ</rt></ruby>いているからでしょう。</p><details class="tr"><summary>中文</summary><p>據說在日本，失物回到失主手上的情況很多。常聽到外國來的人因為錢包失而復得而驚訝的故事。這大概是因為撿到東西的人會送交站務員或警察的習慣，已經在社會中扎根了。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja"><ruby>もし<rt>もし</rt></ruby>電車で何かを忘れたら、<ruby>慌<rt>あわ</rt></ruby>てないで駅員さんに聞いてみてください。降りた駅や電車の時間、物の<ruby>色<rt>いろ</rt></ruby>や<ruby>形<rt>かたち</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えると、探しやすくなります。小さな<ruby>親切<rt>しんせつ</rt></ruby>が集まって、忘れ物センターは今日も<ruby>静<rt>しず</rt></ruby>かに<ruby>動<rt>うご</rt></ruby>いています。</p><details class="tr"><summary>中文</summary><p>如果你在電車上忘了東西，別慌張，試著問問站務員。告訴他們下車的車站、電車的時間，以及東西的顏色和形狀，會比較容易找到。許多小小的善意匯集起來，失物招領中心今天也靜靜地運作著。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">忘れ物</td><td>わすれもの</td><td>遺忘的東西、失物</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">預かる</td><td>あずかる</td><td>保管、代為保管</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">届く</td><td>とどく</td><td>送到、送達</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">持ち主</td><td>もちぬし</td><td>失主、物主</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">確認</td><td>かくにん</td><td>確認</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">特徴</td><td>とくちょう</td><td>特徵</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">習慣</td><td>しゅうかん</td><td>習慣</td></tr><tr><td><button class="play" data-src="audio/ja_v7.mp3">▶</button></td><td class="ja">慌てる</td><td>あわてる</td><td>慌張</td></tr></table>
+  <h3>文法：<span class="ja">〜と言われている</span></h3>
+  <div class="card"><p>表示「一般認為～」「據說～」，用來陳述社會上普遍的說法，而不是自己的意見。前面接普通形。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">この店のパンは町で一番おいしいと言われている。</span><br><small>據說這家店的麵包是鎮上最好吃的。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">日本は<ruby>安全<rt>あんぜん</rt></ruby>な国だと言われている。</span><br><small>一般認為日本是個安全的國家。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Quiet Art of Folding a Map</h2>
+  <p class="sub">摺地圖的安靜學問 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Most of us have not opened a paper map in years. Our phones tell us where to turn, how long it will take, and even where the traffic is worst. Yet if you have ever tried to refold an old road map, you probably remember the frustration: no matter how carefully you work, it never seems to go back into its original shape. It turns out that this small annoyance has attracted the attention of mathematicians and engineers.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The problem is that a normal road map is folded in a zigzag pattern in one direction and then again in the other. Each fold has to go the opposite way from its neighbor, which means that a single mistake can ruin the whole pattern. People tend to fold maps by instinct, and instinct usually produces a crumpled mess. The original design, however, only works if every crease goes exactly where the manufacturer intended.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">In 1970, a Japanese astrophysicist named Koryo Miura developed a different way of folding flat sheets. His pattern is made of parallelograms rather than rectangles, and its creases are slightly tilted. When you push on two opposite corners of the sheet, the whole thing collapses in a single smooth movement. Pull the same corners apart, and it opens again just as easily, with no tangled folds in between.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">What makes the Miura fold so useful is that it needs very little effort. Because every crease moves at the same time, you do not have to fold each one separately. This property made it attractive for space engineering. Researchers imagined using it to pack large solar panels into a small space for a rocket launch, and then unfolding them in orbit with a simple pull.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">In 1995, a Japanese satellite carried a test of this idea into space, and the panels opened as planned. Since then, similar folding patterns have been studied for other purposes, such as emergency shelters, medical devices, and even packaging. The same geometry that helps a satellite spread its wings could, in theory, help a tent open in seconds after a disaster.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Closer to home, the Miura fold has also been used to design real paper maps. A map folded this way can be opened by pulling just two corners, and closed again by pushing them together. You can do it with one hand while standing on a windy street, which is a real advantage if you are lost and your phone has run out of battery.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Of course, the pattern is not perfect. The special shape means that the finished folded map is a little thicker than a traditional one, and printing it requires more careful work. Some people also find that the creases wear out faster, because they bend in both directions over time. As a result, the design has not completely replaced the old zigzag map, which is still cheaper and familiar to most readers.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">Still, there is something satisfying about the idea. A problem that annoys almost everyone on a long car trip turned out to connect with satellites, shelters, and mathematics. Next time you find yourself fighting with a crumpled sheet of paper, you might remember that smart people have spent years thinking about exactly the same trouble. And if nothing else, it is a good reason to be a little more patient with yourself.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>crumpled</b></td><td>皺巴巴的、揉皺的</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>He pulled a crumpled receipt out of his pocket.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>crease</b></td><td>摺痕</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>Press down firmly to make a sharp crease in the paper.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>by instinct</b></td><td>憑直覺、本能地</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>She packed her bag by instinct, without making a list.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>collapse</b></td><td>摺疊起來、倒塌</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The tent can collapse into a bag the size of a book.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>in orbit</b></td><td>在軌道上</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>The new satellite will be in orbit by the end of the year.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>in theory</b></td><td>理論上</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>In theory, the trip should take two hours, but traffic is heavy.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>run out of</b></td><td>用完、耗盡</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>My phone ran out of battery just when I needed the map.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>as a result</b></td><td>因此、結果</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>It rained all day, and as a result, the game was cancelled.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">一般摺不回去的公路地圖，其實是因為摺痕必須一正一反、容不得出錯。日本天文物理學者三浦公亮設計了「三浦摺疊」，只要拉開或推攏兩個對角就能展開與收合，後來還用在太空衛星的太陽能板上。這種摺法雖然有些缺點，但說明了一個小煩惱也能連結到大學問。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

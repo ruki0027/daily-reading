@@ -1,0 +1,133 @@
+{
+ "ja": {
+  "title": "{畳|たたみ}の{部屋|へや}の{広|ひろ}さ",
+  "title_zh": "榻榻米房間的大小",
+  "paragraphs": [
+   "{日本|にほん}の{家|いえ}には、{畳|たたみ}の{部屋|へや}がある{家|いえ}が{多|おお}いです。{畳|たたみ}の{上|うえ}に{座|すわ}ると、ほんのり{草|くさ}のいい{香|かお}りがします。{畳|たたみ}は、い{草|ぐさ}という{草|くさ}で{作|つく}られています。{新|あたら}しい{畳|たたみ}は{少|すこ}し{緑色|みどりいろ}で、{時間|じかん}がたつと、だんだん{金色|きんいろ}に{近|ちか}い{色|いろ}に{変|か}わります。{私|わたし}は、この{変|か}わっていく{色|いろ}が{好|す}きです。",
+   "{部屋|へや}の{広|ひろ}さを{言|い}うとき、{日本|にほん}では「{六畳|ろくじょう}」や「{八畳|はちじょう}」と{言|い}います。{畳|たたみ}が{何枚|なんまい}入|はい}るかで、{広|ひろ}さを{表|あらわ}すのです。{一畳|いちじょう}の{大|おお}きさは、1.5から1.8{平方|へいほう}メートルぐらいです。だから、{六畳|ろくじょう}の{部屋|へや}は、10{平方|へいほう}メートルぐらいになります。",
+   "でも、{畳|たたみ}の{大|おお}きさは、どこでも{同|おな}じではありません。{京都|きょうと}や{大阪|おおさか}など{関西|かんさい}では{大|おお}きめの{畳|たたみ}が{使|つか}われ、{東京|とうきょう}など{関東|かんとう}では{少|すこ}し{小|ちい}さい{畳|たたみ}が{使|つか}われてきました。{同|おな}じ{六畳|ろくじょう}でも、{地域|ちいき}によって{部屋|へや}の{広|ひろ}さが{違|ちが}います。{引|ひ}っ{越|こ}しのとき、{家具|かぐ}が{入|はい}らなくて{困|こま}る{人|ひと}もいるそうです。",
+   "{畳|たたみ}には、いろいろないいところがあります。{夏|なつ}は{湿気|しっけ}を{吸|す}ってくれて、{冬|ふゆ}は{床|ゆか}が{冷|つめ}たくなりにくいと{言|い}われています。{昼|ひる}は{座|すわ}る{部屋|へや}にして、{夜|よる}は{布団|ふとん}を{敷|し}いて{寝|ね}る{部屋|へや}にできます。ひとつの{部屋|へや}をいろいろな{使|つか}い{方|かた}ができるのは、{畳|たたみ}の{部屋|へや}のおもしろいところです。",
+   "{畳|たたみ}の{部屋|へや}には、{小|ちい}さなマナーもあります。たとえば、{畳|たたみ}の{縁|へり}を{踏|ふ}まないようにと{言|い}われます。{縁|へり}は{布|ぬの}の{部分|ぶぶん}で、{傷|いた}みやすいからです。{今|いま}は{洋室|ようしつ}が{増|ふ}えましたが、ひとつだけ{畳|たたみ}の{部屋|へや}を{作|つく}る{家|いえ}もあります。やっぱり{畳|たたみ}の{上|うえ}は、ほっとしますね。"
+  ],
+  "translation": [
+   "日本的住家裡，有榻榻米房間的人家很多。坐在榻榻米上，會聞到淡淡的草香。榻榻米是用一種叫藺草的草做成的。新的榻榻米帶一點綠色，隨著時間過去，會慢慢變成接近金黃色的顏色。我很喜歡這種慢慢變化的顏色。",
+   "在說房間大小的時候，日本會說「六疊」或「八疊」。也就是用能放進幾張榻榻米來表示大小。一疊的大小大約是 1.5 到 1.8 平方公尺。所以六疊的房間大約是 10 平方公尺左右。",
+   "不過，榻榻米的大小並不是每個地方都一樣。京都、大阪等關西地區用的榻榻米比較大，東京等關東地區則一直用比較小一點的榻榻米。即使同樣是六疊，也會因地區而讓房間的大小不同。聽說搬家的時候，還有人因為家具放不進去而傷腦筋。",
+   "榻榻米有各種優點。據說夏天它會吸收濕氣，冬天地板也不容易變冷。白天可以當作坐著的房間，晚上鋪上棉被就能變成睡覺的房間。一個房間可以有各種用法，這是榻榻米房間有趣的地方。",
+   "榻榻米房間也有一些小禮儀。例如，大家會說不要踩到榻榻米的邊緣。邊緣是布的部分，容易磨損。現在西式房間變多了，不過也有人家會特地做一間榻榻米房間。果然待在榻榻米上，讓人覺得很放鬆呢。"
+  ],
+  "vocab": [
+   {
+    "word": "畳",
+    "reading": "たたみ",
+    "meaning": "榻榻米"
+   },
+   {
+    "word": "香り",
+    "reading": "かおり",
+    "meaning": "香味、香氣"
+   },
+   {
+    "word": "湿気",
+    "reading": "しっけ",
+    "meaning": "濕氣"
+   },
+   {
+    "word": "広さ",
+    "reading": "ひろさ",
+    "meaning": "寬廣的程度、面積"
+   },
+   {
+    "word": "地域",
+    "reading": "ちいき",
+    "meaning": "地區"
+   },
+   {
+    "word": "縁",
+    "reading": "へり",
+    "meaning": "邊緣（這裡指榻榻米的布邊）"
+   },
+   {
+    "word": "布団",
+    "reading": "ふとん",
+    "meaning": "棉被、寢具"
+   },
+   {
+    "word": "敷く",
+    "reading": "しく",
+    "meaning": "鋪（棉被等）"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜によって",
+   "explain": "表示「依據～而不同」，前面接名詞，後面常接「違う」「変わる」等，說明因情況、人、地區而有差異。",
+   "examples": [
+    {
+     "ja": "{国|くに}によって、{習慣|しゅうかん}が{違|ちが}います。",
+     "zh": "習慣會因國家而不同。"
+    },
+    {
+     "ja": "{人|ひと}によって、{好|す}きな{食|た}べ{物|もの}は{違|ちが}います。",
+     "zh": "喜歡的食物因人而異。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "Why Cramming Fails: The Spacing Effect",
+  "title_zh": "為什麼臨時抱佛腳沒用：間隔效應",
+  "paragraphs": [
+   "Almost everyone has stayed up late before an exam, reading the same notes again and again. The next morning, the facts feel solid, and for a few hours they are. Then, within a week, most of them quietly disappear. This is not a sign of a weak memory. It is simply how a normal human brain works. Psychologists have studied this problem for well over a century, and their results are surprisingly consistent. The good news is that a few small changes in how you schedule your study time can make a big difference without adding extra hours.",
+   "The story begins in the 1880s with a German psychologist named Hermann Ebbinghaus. He wanted to measure memory scientifically, so he made lists of meaningless syllables, such as \"ZOF\" or \"KIB,\" and tried to memorize them. Then he tested himself after different amounts of time. He found that forgetting is fast at first and then slows down. His famous \"forgetting curve\" shows that a large part of new information is lost within the first day or two. Remarkably, he did all of this experimenting on himself, carefully writing down every result.",
+   "Ebbinghaus also noticed something hopeful. Each time he reviewed a list, he forgot it more slowly. Later researchers confirmed this pattern and gave it a name: the spacing effect. It means that studying the same material in several short sessions spread over days or weeks works better than studying it all at once. Ten minutes today, ten minutes in three days, and ten minutes next week usually beats a single thirty-minute session. The gaps seem to matter because your brain has to work a little harder to find the information again, and that effort strengthens the memory.",
+   "Another useful idea is called the testing effect, or retrieval practice. Instead of reading your notes again, you close the book and try to recall what you remember. It feels more difficult, and it is often less comfortable, because you quickly find what you do not know. However, experiments have repeatedly shown that people who test themselves remember more later than people who simply reread. Rereading creates a feeling of familiarity, which is easy to mistake for real understanding. Recalling something from scratch is a much more honest check of what you actually know.",
+   "Why does cramming feel so effective, then? The answer is that it gives quick results. If you read something five times in one evening, you can probably repeat it an hour later, so you feel confident. But that confidence is misleading. The information is only sitting in your short-term memory, and it has not yet had time to settle. Studies suggest that learners often prefer the method that feels easy, even when it produces worse results. In other words, the learning methods that feel best are not always the ones that work best.",
+   "So how can you use this in daily life? One simple method is a flashcard system with different review dates. Cards you know well appear less often, while difficult cards come back sooner. Many language-learning apps already work this way. You can also do it by hand with a small notebook: after learning something new, mark a review for the next day, then three days later, then a week later, and then a month later. The exact numbers are not magic. What matters is that you return to the material just as it begins to fade.",
+   "Sleep also plays a supporting role. During sleep, the brain appears to replay and organize what you learned during the day, which helps move it into long-term memory. This is one more reason why an all-night study session is a poor plan. Losing sleep may cost you more than the extra hours of reading give you. A better routine is to study in the evening, review briefly the next morning, and get a full night of rest in between. It is a less dramatic way to prepare, but it is much kinder to your body and mind.",
+   "None of this means that hard work is unnecessary. Learning anything, from a new language to a programming skill, still takes effort and time. The point is that effort works better when it is spread out and when it forces you to recall, not just to recognize. Next time you start a new subject, try planning your reviews on a calendar before you begin. You may be surprised at how much stays with you after a month. A little patience today can save you a lot of frustration later, and you might even enjoy studying more."
+  ],
+  "vocab": [
+   {
+    "term": "cram",
+    "meaning": "臨時抱佛腳、死背硬記",
+    "example": "He tried to cram all the vocabulary the night before the test."
+   },
+   {
+    "term": "forgetting curve",
+    "meaning": "遺忘曲線",
+    "example": "The forgetting curve shows how quickly we lose new information."
+   },
+   {
+    "term": "retrieval",
+    "meaning": "（記憶的）提取、回想",
+    "example": "Retrieval practice helps you remember things for longer."
+   },
+   {
+    "term": "familiarity",
+    "meaning": "熟悉感",
+    "example": "A feeling of familiarity can make you think you understand something."
+   },
+   {
+    "term": "settle",
+    "meaning": "沉澱、穩定下來",
+    "example": "Give the new information some time to settle in your mind."
+   },
+   {
+    "term": "fade",
+    "meaning": "逐漸消退、淡去",
+    "example": "Memories of a trip can fade if you never look at your photos."
+   },
+   {
+    "term": "misleading",
+    "meaning": "誤導人的、容易讓人誤會的",
+    "example": "The title of the article was a little misleading."
+   },
+   {
+    "term": "spread out",
+    "meaning": "分散開來、分段進行",
+    "example": "It is easier to learn when you spread out your study sessions."
+   }
+  ],
+  "summary": "臨時抱佛腳雖然短時間有效，但很快就會忘記。把複習分散在幾天或幾週，並且練習自己回想，記憶會牢固得多。再加上充足的睡眠，就是比較輕鬆又有效的學習方式 (｀∀´)。"
+ }
+}

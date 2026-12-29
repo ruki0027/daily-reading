@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-22</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-22</h1>
+
+<section>
+  <h2 class="ja"><ruby>畳<rt>たたみ</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>さ</h2>
+  <p class="sub">榻榻米房間的大小 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">日本の家には、畳の部屋がある家が多いです。畳の上に<ruby>座<rt>すわ</rt></ruby>ると、ほんのり<ruby>草<rt>くさ</rt></ruby>のいい<ruby>香<rt>かお</rt></ruby>りがします。畳は、い草という草で<ruby>作<rt>つく</rt></ruby>られています。新しい畳は少し<ruby>緑色<rt>みどりいろ</rt></ruby>で、時間がたつと、だんだん<ruby>金色<rt>きんいろ</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>い<ruby>色<rt>いろ</rt></ruby>に<ruby>変<rt>か</rt></ruby>わります。私は、この変わっていく色が好きです。</p><details class="tr"><summary>中文</summary><p>日本的住家裡，有榻榻米房間的人家很多。坐在榻榻米上，會聞到淡淡的草香。榻榻米是用一種叫藺草的草做成的。新的榻榻米帶一點綠色，隨著時間過去，會慢慢變成接近金黃色的顏色。我很喜歡這種慢慢變化的顏色。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">部屋の広さを言うとき、日本では「<ruby>六畳<rt>ろくじょう</rt></ruby>」や「<ruby>八畳<rt>はちじょう</rt></ruby>」と言います。畳が<ruby>何枚<rt>なんまい</rt></ruby>入|はい}るかで、広さを<ruby>表<rt>あらわ</rt></ruby>すのです。<ruby>一畳<rt>いちじょう</rt></ruby>の大きさは、1.5から1.8<ruby>平方<rt>へいほう</rt></ruby>メートルぐらいです。だから、六畳の部屋は、10平方メートルぐらいになります。</p><details class="tr"><summary>中文</summary><p>在說房間大小的時候，日本會說「六疊」或「八疊」。也就是用能放進幾張榻榻米來表示大小。一疊的大小大約是 1.5 到 1.8 平方公尺。所以六疊的房間大約是 10 平方公尺左右。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">でも、畳の大きさは、どこでも<ruby>同<rt>おな</rt></ruby>じではありません。<ruby>京都<rt>きょうと</rt></ruby>や<ruby>大阪<rt>おおさか</rt></ruby>など<ruby>関西<rt>かんさい</rt></ruby>では大きめの畳が<ruby>使<rt>つか</rt></ruby>われ、<ruby>東京<rt>とうきょう</rt></ruby>など<ruby>関東<rt>かんとう</rt></ruby>では少し小さい畳が使われてきました。同じ六畳でも、<ruby>地域<rt>ちいき</rt></ruby>によって部屋の広さが<ruby>違<rt>ちが</rt></ruby>います。<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しのとき、<ruby>家具<rt>かぐ</rt></ruby>が入らなくて<ruby>困<rt>こま</rt></ruby>る人もいるそうです。</p><details class="tr"><summary>中文</summary><p>不過，榻榻米的大小並不是每個地方都一樣。京都、大阪等關西地區用的榻榻米比較大，東京等關東地區則一直用比較小一點的榻榻米。即使同樣是六疊，也會因地區而讓房間的大小不同。聽說搬家的時候，還有人因為家具放不進去而傷腦筋。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">畳には、いろいろないいところがあります。<ruby>夏<rt>なつ</rt></ruby>は<ruby>湿気<rt>しっけ</rt></ruby>を<ruby>吸<rt>す</rt></ruby>ってくれて、<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>床<rt>ゆか</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たくなりにくいと言われています。昼は座る部屋にして、夜は<ruby>布団<rt>ふとん</rt></ruby>を<ruby>敷<rt>し</rt></ruby>いて<ruby>寝<rt>ね</rt></ruby>る部屋にできます。ひとつの部屋をいろいろな使い<ruby>方<rt>かた</rt></ruby>ができるのは、畳の部屋のおもしろいところです。</p><details class="tr"><summary>中文</summary><p>榻榻米有各種優點。據說夏天它會吸收濕氣，冬天地板也不容易變冷。白天可以當作坐著的房間，晚上鋪上棉被就能變成睡覺的房間。一個房間可以有各種用法，這是榻榻米房間有趣的地方。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">畳の部屋には、小さなマナーもあります。たとえば、畳の<ruby>縁<rt>へり</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まないようにと言われます。縁は<ruby>布<rt>ぬの</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>で、<ruby>傷<rt>いた</rt></ruby>みやすいからです。今は<ruby>洋室<rt>ようしつ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えましたが、ひとつだけ畳の部屋を作る家もあります。やっぱり畳の上は、ほっとしますね。</p><details class="tr"><summary>中文</summary><p>榻榻米房間也有一些小禮儀。例如，大家會說不要踩到榻榻米的邊緣。邊緣是布的部分，容易磨損。現在西式房間變多了，不過也有人家會特地做一間榻榻米房間。果然待在榻榻米上，讓人覺得很放鬆呢。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">畳</td><td>たたみ</td><td>榻榻米</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">香り</td><td>かおり</td><td>香味、香氣</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">湿気</td><td>しっけ</td><td>濕氣</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">広さ</td><td>ひろさ</td><td>寬廣的程度、面積</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">地域</td><td>ちいき</td><td>地區</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">縁</td><td>へり</td><td>邊緣（這裡指榻榻米的布邊）</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">布団</td><td>ふとん</td><td>棉被、寢具</td></tr><tr><td><button class="play" data-src="audio/ja_v7.mp3">▶</button></td><td class="ja">敷く</td><td>しく</td><td>鋪（棉被等）</td></tr></table>
+  <h3>文法：<span class="ja">〜によって</span></h3>
+  <div class="card"><p>表示「依據～而不同」，前面接名詞，後面常接「違う」「変わる」等，說明因情況、人、地區而有差異。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">国によって、<ruby>習慣<rt>しゅうかん</rt></ruby>が違います。</span><br><small>習慣會因國家而不同。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">人によって、好きな食べ<ruby>物<rt>もの</rt></ruby>は違います。</span><br><small>喜歡的食物因人而異。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Cramming Fails: The Spacing Effect</h2>
+  <p class="sub">為什麼臨時抱佛腳沒用：間隔效應 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Almost everyone has stayed up late before an exam, reading the same notes again and again. The next morning, the facts feel solid, and for a few hours they are. Then, within a week, most of them quietly disappear. This is not a sign of a weak memory. It is simply how a normal human brain works. Psychologists have studied this problem for well over a century, and their results are surprisingly consistent. The good news is that a few small changes in how you schedule your study time can make a big difference without adding extra hours.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The story begins in the 1880s with a German psychologist named Hermann Ebbinghaus. He wanted to measure memory scientifically, so he made lists of meaningless syllables, such as &quot;ZOF&quot; or &quot;KIB,&quot; and tried to memorize them. Then he tested himself after different amounts of time. He found that forgetting is fast at first and then slows down. His famous &quot;forgetting curve&quot; shows that a large part of new information is lost within the first day or two. Remarkably, he did all of this experimenting on himself, carefully writing down every result.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Ebbinghaus also noticed something hopeful. Each time he reviewed a list, he forgot it more slowly. Later researchers confirmed this pattern and gave it a name: the spacing effect. It means that studying the same material in several short sessions spread over days or weeks works better than studying it all at once. Ten minutes today, ten minutes in three days, and ten minutes next week usually beats a single thirty-minute session. The gaps seem to matter because your brain has to work a little harder to find the information again, and that effort strengthens the memory.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">Another useful idea is called the testing effect, or retrieval practice. Instead of reading your notes again, you close the book and try to recall what you remember. It feels more difficult, and it is often less comfortable, because you quickly find what you do not know. However, experiments have repeatedly shown that people who test themselves remember more later than people who simply reread. Rereading creates a feeling of familiarity, which is easy to mistake for real understanding. Recalling something from scratch is a much more honest check of what you actually know.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Why does cramming feel so effective, then? The answer is that it gives quick results. If you read something five times in one evening, you can probably repeat it an hour later, so you feel confident. But that confidence is misleading. The information is only sitting in your short-term memory, and it has not yet had time to settle. Studies suggest that learners often prefer the method that feels easy, even when it produces worse results. In other words, the learning methods that feel best are not always the ones that work best.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">So how can you use this in daily life? One simple method is a flashcard system with different review dates. Cards you know well appear less often, while difficult cards come back sooner. Many language-learning apps already work this way. You can also do it by hand with a small notebook: after learning something new, mark a review for the next day, then three days later, then a week later, and then a month later. The exact numbers are not magic. What matters is that you return to the material just as it begins to fade.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Sleep also plays a supporting role. During sleep, the brain appears to replay and organize what you learned during the day, which helps move it into long-term memory. This is one more reason why an all-night study session is a poor plan. Losing sleep may cost you more than the extra hours of reading give you. A better routine is to study in the evening, review briefly the next morning, and get a full night of rest in between. It is a less dramatic way to prepare, but it is much kinder to your body and mind.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">None of this means that hard work is unnecessary. Learning anything, from a new language to a programming skill, still takes effort and time. The point is that effort works better when it is spread out and when it forces you to recall, not just to recognize. Next time you start a new subject, try planning your reviews on a calendar before you begin. You may be surprised at how much stays with you after a month. A little patience today can save you a lot of frustration later, and you might even enjoy studying more.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>cram</b></td><td>臨時抱佛腳、死背硬記</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>He tried to cram all the vocabulary the night before the test.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>forgetting curve</b></td><td>遺忘曲線</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>The forgetting curve shows how quickly we lose new information.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>retrieval</b></td><td>（記憶的）提取、回想</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Retrieval practice helps you remember things for longer.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>familiarity</b></td><td>熟悉感</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>A feeling of familiarity can make you think you understand something.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>settle</b></td><td>沉澱、穩定下來</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Give the new information some time to settle in your mind.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>fade</b></td><td>逐漸消退、淡去</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Memories of a trip can fade if you never look at your photos.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>misleading</b></td><td>誤導人的、容易讓人誤會的</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>The title of the article was a little misleading.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>spread out</b></td><td>分散開來、分段進行</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>It is easier to learn when you spread out your study sessions.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">臨時抱佛腳雖然短時間有效，但很快就會忘記。把複習分散在幾天或幾週，並且練習自己回想，記憶會牢固得多。再加上充足的睡眠，就是比較輕鬆又有效的學習方式 (｀∀´)。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

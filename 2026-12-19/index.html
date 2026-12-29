@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-19</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-19</h1>
+
+<section>
+  <h2 class="ja">こたつから出られない<ruby>冬<rt>ふゆ</rt></ruby></h2>
+  <p class="sub">鑽進被爐就出不來的冬天 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">12月も半ばを<ruby>過<rt>す</rt></ruby>ぎると、朝の<ruby>空気<rt>くうき</rt></ruby>は<ruby>急<rt>きゅう</rt></ruby>に<ruby>冷<rt>つめ</rt></ruby>たくなります。こんな<ruby>季節<rt>きせつ</rt></ruby>に日本の家で<ruby>人気<rt>にんき</rt></ruby>があるのが、こたつです。こたつは、<ruby>低<rt>ひく</rt></ruby>いテーブルに<ruby>布団<rt>ふとん</rt></ruby>をかけて、中を<ruby>暖<rt>あたた</rt></ruby>める<ruby>道具<rt>どうぐ</rt></ruby>です。足を入れると、じんわりと<ruby>体<rt>からだ</rt></ruby>が<ruby>温<rt>あたた</rt></ruby>かくなります。</p><details class="tr"><summary>中文</summary><p>12月過了一半之後，早晨的空氣一下子就變冷了。在這樣的季節，日本家庭裡很受歡迎的就是被爐。被爐是在矮桌上蓋一層棉被，讓裡面保持溫暖的用具。把腳伸進去，身體就會慢慢暖起來。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">こたつの<ruby>始<rt>はじ</rt></ruby>まりは、<ruby>室町時代<rt>むろまちじだい</rt></ruby>ごろだと言われています。<ruby>昔<rt>むかし</rt></ruby>は<ruby>炭<rt>すみ</rt></ruby>の火を<ruby>使<rt>つか</rt></ruby>っていたので、<ruby>火事<rt>かじ</rt></ruby>や空気の<ruby>汚<rt>よご</rt></ruby>れに<ruby>気<rt>き</rt></ruby>をつけなければなりませんでした。今は<ruby>電気<rt>でんき</rt></ruby>のこたつが<ruby>普通<rt>ふつう</rt></ruby>になり、ずっと<ruby>安全<rt>あんぜん</rt></ruby>で<ruby>便利<rt>べんり</rt></ruby>になりました。</p><details class="tr"><summary>中文</summary><p>據說被爐大約起源於室町時代。以前用的是炭火，所以必須小心火災和空氣污濁。現在電被爐已經很普遍，安全又方便多了。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">こたつのいいところは、体を温めるだけではありません。<ruby>部屋<rt>へや</rt></ruby>の中でみんなが<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まるので、<ruby>自然<rt>しぜん</rt></ruby>に<ruby>会話<rt>かいわ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えます。テーブルの上にはみかんを<ruby>置<rt>お</rt></ruby>いて、テレビを見ながら食べる。これは多くの人が思い<ruby>浮<rt>う</rt></ruby>かべる、冬の<ruby>風景<rt>ふうけい</rt></ruby>です。</p><details class="tr"><summary>中文</summary><p>被爐的好處不只是讓身體暖和。因為大家會聚在房間裡的同一個地方，聊天的機會自然就變多了。桌上擺著橘子，一邊看電視一邊吃，這是很多人心目中的冬日景象。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">ただし、こたつには大きな<ruby>問題<rt>もんだい</rt></ruby>もあります。長くいればいるほど、出たくなくなるのです。「お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>取<rt>と</rt></ruby>りに行きたいけれど、<ruby>寒<rt>さむ</rt></ruby>いから行きたくない」と<ruby>考<rt>かんが</rt></ruby>えているうちに、<ruby>眠<rt>ねむ</rt></ruby>くなってしまいます。<ruby>猫<rt>ねこ</rt></ruby>も中に入ったまま、なかなか出てきません。</p><details class="tr"><summary>中文</summary><p>不過，被爐也有一個大問題，就是待得越久，越不想出來。心裡想著「想去倒茶，可是好冷，不想去」，想著想著就睏了。貓咪也是鑽進去之後，就遲遲不肯出來。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">でも、こたつで<ruby>寝<rt>ね</rt></ruby>るのはおすすめできません。<ruby>汗<rt>あせ</rt></ruby>をかいて体の<ruby>水分<rt>すいぶん</rt></ruby>が<ruby>減<rt>へ</rt></ruby>ったり、<ruby>風邪<rt>かぜ</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>いたりすることがあるからです。眠くなったら、思い<ruby>切<rt>き</rt></ruby>って布団に<ruby>移<rt>うつ</rt></ruby>りましょう。それが<ruby>一番<rt>いちばん</rt></ruby><ruby>難<rt>むずか</rt></ruby>しいのですが (｀∀´)。</p><details class="tr"><summary>中文</summary><p>可是，並不建議在被爐裡睡覺，因為可能會流汗造成身體水分流失，或是感冒。如果睏了，就下定決心移到被窩裡吧。雖然這才是最困難的一步 (｀∀´)。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">布団</td><td>ふとん</td><td>棉被、被褥</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">暖める</td><td>あたためる</td><td>使（空間、空氣）變暖</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">火事</td><td>かじ</td><td>火災</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">会話</td><td>かいわ</td><td>對話、聊天</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">風景</td><td>ふうけい</td><td>風景、景象</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">水分</td><td>すいぶん</td><td>水分</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">思い切って</td><td>おもいきって</td><td>下定決心、乾脆</td></tr></table>
+  <h3>文法：<span class="ja">〜ば〜ほど</span></h3>
+  <div class="card"><p>表示「越～就越～」。前面用動詞或い形容詞的條件形，後面重複同一個詞的原形再加「ほど」，意思是某件事的程度加深，另一件事也跟著改變。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja"><ruby>日本語<rt>にほんご</rt></ruby>は<ruby>勉強<rt>べんきょう</rt></ruby>すればするほど、おもしろくなります。</span><br><small>日文越學越有趣。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">駅に<ruby>近<rt>ちか</rt></ruby>ければ近いほど、<ruby>家賃<rt>やちん</rt></ruby>が高いです。</span><br><small>離車站越近，房租就越貴。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Is the Night Sky Dark?</h2>
+  <p class="sub">夜空為什麼是黑的？ &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Step outside on a clear winter evening and look up. You will see a few bright stars, perhaps a planet, and a great deal of black space between them. Most of us accept this without a second thought. The sun has gone down, so of course the sky is dark. Yet for several centuries, this simple fact troubled some very clever people. If you follow their reasoning carefully, the darkness above your head turns out to be one of the most interesting clues we have about the universe.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">Here is the problem. Imagine that the universe goes on forever, that it has always existed, and that stars are spread more or less evenly throughout it. In that case, no matter which direction you looked, your line of sight would eventually hit the surface of a star. It is a bit like standing in an enormous forest. Nearby you can see gaps between the trunks, but far enough away, one tree or another blocks every gap, and all you see is wood.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">You might object that distant stars look much fainter than nearby ones, and you would be right. However, there are also far more of them. If you picture space as a series of thin shells around the Earth, like the layers of an onion, each more distant shell holds more stars. The extra number makes up for the weaker light from each one. Add enough shells together, and the whole night sky should shine about as brightly as the surface of the sun.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">The astronomer Johannes Kepler was already thinking about this in the early 1600s, but the puzzle is usually named after Heinrich Olbers, a German doctor who studied the stars in his spare time. In 1823, Olbers suggested that clouds of gas and dust in space might be blocking the light. It sounds sensible, but it does not work. Over a very long period, the dust would absorb so much energy that it would heat up and start glowing just as brightly.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Surprisingly, one of the best early guesses came from a writer rather than a scientist. In 1848, Edgar Allan Poe, famous for his dark and mysterious stories, published a long essay about the cosmos called Eureka. In it, he proposed that the universe might not be old enough for light from the most distant regions to have reached us yet. He could not prove it, and few readers took the idea seriously, but he was pointing in the right direction.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Today we know that the observable universe has a limited history of roughly 13.8 billion years. Light travels incredibly fast, but not infinitely fast, so we can only see objects whose light has had time to arrive. There simply are not enough visible stars to fill every line of sight. Stars also do not shine forever. They are born, they use up their fuel, and they fade or explode, which further limits the total amount of light filling space.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">There is one more piece to the story. The universe is expanding, and as light crosses that stretching space, its waves are stretched too. Some light that began as visible or ultraviolet reaches us as infrared or microwaves, which our eyes cannot detect. In fact, the sky really is glowing in every direction with faint radiation left over from the hot early universe. So the next time you look up, remember that the darkness is not just empty. It is telling you that the universe has a history.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>without a second thought</b></td><td>不假思索、毫不多想</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>She lent me her umbrella without a second thought.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>line of sight</b></td><td>視線（從眼睛直直看出去的方向）</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>A tall building was blocking my line of sight.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>make up for</b></td><td>彌補、抵銷</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>He worked late to make up for the time he had lost.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>in one&#x27;s spare time</b></td><td>在閒暇時間</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>My father repairs old radios in his spare time.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>absorb</b></td><td>吸收</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Dark clothes absorb more heat than light ones.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>use up</b></td><td>用完、耗盡</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>We used up all the eggs making the cake.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>leftover</b></td><td>殘留的、剩下的</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>I had leftover soup for lunch today.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">如果宇宙無限大、永遠存在，而且星星均勻分布，夜空應該到處都一樣明亮，這就是著名的「奧伯斯悖論」。現在我們知道，可觀測宇宙的歷史有限、恆星壽命有限，加上宇宙膨脹把光波拉長，所以夜空看起來是黑的。這片黑暗其實正說明了宇宙是有歷史的。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+ "ja": {
+  "title": "{年末|ねんまつ}の{大掃除|おおそうじ}",
+  "title_zh": "年末大掃除",
+  "paragraphs": [
+   "12{月|がつ}になると、{日本|にほん}の{多|おお}くの{家|いえ}で「{大掃除|おおそうじ}」が{始|はじ}まります。いつもはしない{場所|ばしょ}まできれいにして、{新|あたら}しい{年|とし}を{気持|きも}ちよく{迎|むか}えるための{習慣|しゅうかん}です。{学校|がっこう}や{会社|かいしゃ}でも、{休|やす}みに{入|はい}る{前|まえ}に{皆|みんな}で{掃除|そうじ}をすることがよくあります。",
+   "この{習慣|しゅうかん}のもとは、{昔|むかし}の「すす{払|はら}い」だと{言|い}われています。{昔|むかし}の{家|いえ}では{火|ひ}を{使|つか}うため、{天井|てんじょう}や{柱|はしら}にすすがたくさん{付|つ}きました。それを{落|お}として、{年|とし}の{神様|かみさま}を{迎|むか}える{準備|じゅんび}をしたのです。{今|いま}でも12{月|がつ}にすす{払|はら}いをするお{寺|てら}や{神社|じんじゃ}があります。",
+   "とはいえ、{家中|いえじゅう}を1{日|にち}で{掃除|そうじ}するのは{大変|たいへん}です。そこで{最近|さいきん}は、11{月|がつ}ごろから{少|すこ}しずつ{始|はじ}める{人|ひと}も{増|ふ}えています。{今日|きょう}は{窓|まど}、{明日|あした}は{台所|だいどころ}というように{分|わ}けておけば、あまり{疲|つか}れません。{寒|さむ}くなる{前|まえ}なら、{水|みず}を{使|つか}う{仕事|しごと}も{楽|らく}です。",
+   "{掃除|そうじ}のこつは、{上|うえ}から{下|した}へ{進|すす}むことです。{先|さき}に{床|ゆか}をきれいにしても、あとで{棚|たな}のほこりが{落|お}ちてきたら、もう1{度|ど}やらなければなりません。また、{台所|だいどころ}の{油|あぶら}{汚|よご}れは、お{湯|ゆ}で{温|あたた}めると{落|お}ちやすくなります。",
+   "{掃除|そうじ}をしていると、{古|ふる}い{写真|しゃしん}や{手紙|てがみ}が{出|で}てきて、つい{手|て}が{止|と}まってしまうこともあります。{気|き}がつけば、もう{夕方|ゆうがた}。それでも、{思|おも}い{出|で}を{振|ふ}り{返|かえ}る{時間|じかん}は{悪|わる}くありません。きれいになった{部屋|へや}でお{茶|ちゃ}を{飲|の}むと、1{年|ねん}の{疲|つか}れも{少|すこ}し{軽|かる}くなる{気|き}がします。"
+  ],
+  "translation": [
+   "一到12月，日本很多家庭就會開始「大掃除」。連平常不會清的地方都打掃乾淨，是為了舒舒服服迎接新年的習慣。學校和公司也常常在放假前大家一起打掃。",
+   "據說這個習慣源自以前的「除煤灰」。從前的房子因為要用火，天花板和柱子上會積很多煤灰。把它清掉，是為了準備迎接年神。現在還是有寺院和神社會在12月舉行除煤灰的活動。",
+   "話雖如此，要在一天內掃完整間房子很辛苦。所以最近從11月左右就一點一點開始做的人也變多了。像是今天擦窗戶、明天清廚房這樣分開來做，就不會太累。趁天氣變冷之前做，碰水的工作也比較輕鬆。",
+   "打掃的訣竅是由上往下進行。就算先把地板弄乾淨，如果之後架子上的灰塵掉下來，就得再掃一次。另外，廚房的油汙用熱水加溫後會比較容易清掉。",
+   "打掃的時候，有時會翻出舊照片或信件，手就不知不覺停下來了。回過神來，已經傍晚了 (´▽｀) 不過，回味往事的時光也不壞。在變乾淨的房間裡喝杯茶，一整年的疲勞好像也減輕了一點。"
+  ],
+  "vocab": [
+   {
+    "word": "大掃除",
+    "reading": "おおそうじ",
+    "meaning": "大掃除"
+   },
+   {
+    "word": "迎える",
+    "reading": "むかえる",
+    "meaning": "迎接"
+   },
+   {
+    "word": "習慣",
+    "reading": "しゅうかん",
+    "meaning": "習慣、習俗"
+   },
+   {
+    "word": "天井",
+    "reading": "てんじょう",
+    "meaning": "天花板"
+   },
+   {
+    "word": "汚れ",
+    "reading": "よごれ",
+    "meaning": "髒汙"
+   },
+   {
+    "word": "こつ",
+    "reading": "こつ",
+    "meaning": "訣竅"
+   },
+   {
+    "word": "振り返る",
+    "reading": "ふりかえる",
+    "meaning": "回顧、回頭看"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ておけば",
+   "explain": "由「〜ておく」（事先做好）加上條件形「ば」組成，意思是「只要事先做好……，就……」。後面通常接好的結果。",
+   "examples": [
+    {
+     "ja": "{前|まえ}の{日|ひ}に{準備|じゅんび}しておけば、{朝|あさ}は{慌|あわ}てません。",
+     "zh": "前一天先準備好的話，早上就不會手忙腳亂。"
+    },
+    {
+     "ja": "{電車|でんしゃ}の{時間|じかん}を{調|しら}べておけば、{安心|あんしん}です。",
+     "zh": "先查好電車時間，就能放心了。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "How Tree Rings Keep Time",
+  "title_zh": "樹木年輪如何記錄時間",
+  "paragraphs": [
+   "If you have ever looked at a freshly cut stump, you have probably noticed the circles spreading out from the center. Many children learn that you can count them to find the age of a tree. That is broadly true, at least for trees growing in places with distinct seasons. However, those rings hold far more than a birthday. To a trained eye, they are a kind of diary, written one line per year, recording good times, hard times, and the occasional disaster that the tree somehow managed to survive.",
+   "The pattern forms because trees do not grow at the same speed all year. In spring, when water is usually plentiful, a tree produces large cells with thin walls, which look pale. Later in the season, growth slows down and the new cells become smaller and denser, creating a darker band. Then winter arrives and growth largely stops. When spring returns, the pale wood starts again right next to last year's dark edge, and that sharp contrast is what our eyes read as a ring.",
+   "Not every ring is the same width. A warm, wet year may give a tree plenty of energy, leaving a thick band behind. A dry or unusually cold year often produces a thin one. Because trees in the same region experience similar weather, they tend to share the same sequence of wide and narrow rings. It works a bit like a barcode. A run of three skinny years followed by a very fat one can be recognized in many different pieces of wood, even if those trees never stood side by side.",
+   "This idea was developed into a proper science in the early twentieth century by A. E. Douglass, an American astronomer. Surprisingly, he was not originally interested in archaeology at all. He wanted to study cycles of activity on the Sun and wondered whether they might have affected the climate, and therefore tree growth. While building up long records of rings, he realized that the method could also be used to date old wooden objects, including the beams found in ancient buildings in the American Southwest.",
+   "The trick is called cross-dating. Researchers begin with a living tree, whose outermost ring belongs to a known year. Next, they find an older log whose outer rings match the inner rings of the living one. Then they find an even older piece that overlaps with that log, and so on. In 1929, after years of searching, Douglass and his colleagues found a piece of charred wood that closed a crucial gap. Suddenly, many ancient villages could be assigned real calendar dates instead of rough guesses.",
+   "Since then, the method has become useful well beyond archaeology. Some bristlecone pines in the western United States are more than four thousand years old, and combining their wood with dead samples has produced records stretching back even further. Scientists have used long tree-ring sequences to check and correct radiocarbon dating. Climate researchers study them to learn about droughts that happened long before anyone kept weather records. Historians can sometimes even test claims about the age of a painting's wooden panel or a violin.",
+   "Of course, the method has limits. Many tropical trees grow more or less all year, so their rings can be faint or irregular. A single ring can also be misleading, since insects, fire, or competition from neighbors may affect growth just as much as the weather does. That is why researchers compare many samples before drawing conclusions. Nor do they need to cut a tree down. A thin tool can remove a pencil-sized core, and the tree usually carries on with its life.",
+   "There is something quietly moving about all this. A tree does not try to remember anything. It simply responds to each year as it comes, adding a little wood with whatever it has available. Centuries later, someone can read those layers and learn what a summer was like for people who left no written account of it. Perhaps the next time you pass an old stump, you will stop for a moment and look more closely. Somewhere in there may be a very difficult year, followed by a much better one."
+  ],
+  "vocab": [
+   {
+    "term": "distinct",
+    "meaning": "明顯的、清楚區分的",
+    "example": "The island has two distinct seasons."
+   },
+   {
+    "term": "plentiful",
+    "meaning": "充足的、豐富的",
+    "example": "Fresh fruit is plentiful in summer."
+   },
+   {
+    "term": "sequence",
+    "meaning": "順序、一連串",
+    "example": "Please follow the steps in the correct sequence."
+   },
+   {
+    "term": "overlap",
+    "meaning": "重疊",
+    "example": "Our working hours overlap by about three hours."
+   },
+   {
+    "term": "draw a conclusion",
+    "meaning": "下結論",
+    "example": "It is too early to draw a conclusion from these results."
+   },
+   {
+    "term": "misleading",
+    "meaning": "容易讓人誤解的",
+    "example": "The headline was short but misleading."
+   },
+   {
+    "term": "carry on",
+    "meaning": "繼續、照常進行",
+    "example": "Despite the rain, they carried on with the game."
+   }
+  ],
+  "summary": "樹木年輪的寬窄會反映每一年的生長條件，像條碼一樣可以互相比對。透過交叉定年，研究者能推算古建築木材的年代，也能了解過去的氣候。這個方法雖有限制，卻讓樹木成為一本默默寫下歷史的日記。"
+ }
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-29</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-29</h1>
+
+<section>
+  <h2 class="ja">古い<ruby>鍵<rt>かぎ</rt></ruby>の<ruby>音<rt>おと</rt></ruby></h2>
+  <p class="sub">老鑰匙的聲音 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>祖父<rt>そふ</rt></ruby>の家の<ruby>引<rt>ひ</rt></ruby>き出しから、小さな古い鍵が出てきました。<ruby>茶色<rt>ちゃいろ</rt></ruby>くなった<ruby>鉄<rt>てつ</rt></ruby>の鍵で、<ruby>先<rt>さき</rt></ruby>が少しまがっています。私は「これは何の鍵だろう」と思って、<ruby>祖母<rt>そぼ</rt></ruby>に聞いてみました。</p><details class="tr"><summary>中文</summary><p>我在爺爺家的抽屜裡，找到了一把小小的舊鑰匙。那是一把變成茶色的鐵鑰匙，前端有一點彎曲。我心想「這是什麼的鑰匙呢」，於是去問奶奶。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">祖母は<ruby>笑<rt>わら</rt></ruby>って、「<ruby>昔<rt>むかし</rt></ruby>、<ruby>玄関<rt>げんかん</rt></ruby>で<ruby>使<rt>つか</rt></ruby>っていた鍵よ」と<ruby>教<rt>おし</rt></ruby>えてくれました。今の家は<ruby>カード<rt>かーど</rt></ruby>ではなく、<ruby>丸<rt>まる</rt></ruby>い<ruby>形<rt>かたち</rt></ruby>のボタンで<ruby>開<rt>あ</rt></ruby>けます。<ruby>でも<rt>でも</rt></ruby>昔は、家を出るとき、<ruby>必<rt>かなら</rt></ruby>ず鍵を持っていくことが<ruby>大切<rt>たいせつ</rt></ruby>でした。</p><details class="tr"><summary>中文</summary><p>奶奶笑著告訴我：「那是以前玄關用的鑰匙喔。」現在的家不是用鑰匙，而是用圓形的按鈕來開門。不過以前出門的時候，一定要帶著鑰匙，這是很重要的事。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">祖母は子どものころの話をしてくれました。学校から<ruby>帰<rt>かえ</rt></ruby>ると、家の人が<ruby>まだ<rt>まだ</rt></ruby>帰っていないことがよくありました。そんなとき、<ruby>首<rt>くび</rt></ruby>にかけた鍵で、自分でドアを開けたそうです。鍵を<ruby>回<rt>まわ</rt></ruby>す音を聞くと、「家に<ruby>着<rt>つ</rt></ruby>いた」と<ruby>安心<rt>あんしん</rt></ruby>したと言います。</p><details class="tr"><summary>中文</summary><p>奶奶也跟我說了小時候的事。從學校回來時，家裡的人常常還沒回來。這種時候，她就用掛在脖子上的鑰匙自己開門。她說，一聽到轉動鑰匙的聲音，就會覺得「到家了」而感到安心。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">私はその鍵を玄関の<ruby>ドア<rt>どあ</rt></ruby>に入れてみました。でも、<ruby>鍵穴<rt>かぎあな</rt></ruby>は新しくなっていて、入りません。祖父は<ruby>横<rt>よこ</rt></ruby>で見ていて、「ドアは<ruby>変<rt>か</rt></ruby>わっても、思い出は変わらないよ」と言いました。私は、<ruby>その<rt>その</rt></ruby><ruby>言葉<rt>ことば</rt></ruby>が<ruby>なんだか<rt>なんだか</rt></ruby>うれしかったです。</p><details class="tr"><summary>中文</summary><p>我試著把那把鑰匙插進玄關的門。可是鑰匙孔已經換新了，插不進去。爺爺在旁邊看著說：「門會變，回憶是不會變的喔。」我覺得這句話不知為何讓人很開心。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">その日の夜、私は鍵をきれいにみがきました。<ruby>布<rt>ぬの</rt></ruby>で<ruby>ゆっくり<rt>ゆっくり</rt></ruby>こすると、茶色い<ruby>色<rt>いろ</rt></ruby>が少しずつ<ruby>消<rt>き</rt></ruby>えて、鉄の色が見えてきました。小さな鍵ですが、長い時間の<ruby>重<rt>おも</rt></ruby>みがあるように<ruby>感<rt>かん</rt></ruby>じました。</p><details class="tr"><summary>中文</summary><p>那天晚上，我把鑰匙擦得乾乾淨淨。用布慢慢地擦，茶色一點一點地消失，露出了鐵原本的顏色。雖然是一把小小的鑰匙，卻讓我覺得它帶著漫長時間的重量。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja">今、その鍵は私の<ruby>机<rt>つくえ</rt></ruby>の上にあります。何かを開ける<ruby>ためではなく<rt>ためではなく</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>の話を思い出す<ruby>ため<rt>ため</rt></ruby>の鍵です。<ruby>ときどき<rt>ときどき</rt></ruby>手に持つと、小さくて<ruby>冷<rt>つめ</rt></ruby>たい感じが<ruby>して<rt>して</rt></ruby>、祖母の<ruby>笑顔<rt>えがお</rt></ruby>が<ruby>うかんできます<rt>うかんできます</rt></ruby>。</p><details class="tr"><summary>中文</summary><p>現在，那把鑰匙放在我的書桌上。它不是為了打開什麼，而是為了想起家人的故事。偶爾拿在手上，會有一種小小又冰涼的感覺，奶奶的笑臉也會浮現在腦海裡。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">引き出し</td><td>ひきだし</td><td>抽屜</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">玄関</td><td>げんかん</td><td>玄關、大門口</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">鍵穴</td><td>かぎあな</td><td>鑰匙孔</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">安心</td><td>あんしん</td><td>安心、放心</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">思い出</td><td>おもいで</td><td>回憶</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">みがく</td><td>みがく</td><td>擦亮、刷亮</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">重み</td><td>おもみ</td><td>重量、分量</td></tr></table>
+  <h3>文法：<span class="ja">〜ように感じる／〜そうです</span></h3>
+  <div class="card"><p>「〜そうです」接在動詞普通形後面，表示轉述從別人那裡聽來的事（傳聞），例如奶奶說過的往事。「〜ように感じる」則表示『覺得好像……』，用來說出自己的感受。兩個句型在這篇文章裡都有出現。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">祖母は毎日<ruby>歩<rt>ある</rt></ruby>いているそうです。</span><br><small>聽說奶奶每天都會走路。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>この<rt>この</rt></ruby><ruby>部屋<rt>へや</rt></ruby>は少し<ruby>広<rt>ひろ</rt></ruby>いように感じます。</span><br><small>我覺得這個房間好像有一點寬敞。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Small Joy of a Well-Organized Toolbox</h2>
+  <p class="sub">整理好的工具箱帶來的小確幸 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Last weekend, I finally did something I had been putting off for almost two years: I cleaned out my toolbox. It sat in the corner of my hallway, and every time I needed a screwdriver, I had to dig through a tangled pile of screws, tape, and random cables. Opening the lid felt like opening a small box of frustration. I told myself it was not a big problem, but that was just an excuse.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">I started by emptying everything onto an old blanket. The result was a little embarrassing. I found three tape measures, even though I only remembered buying one. There were also dozens of loose screws in different sizes, a broken flashlight, and a hammer I had apparently lent to myself and never returned to its place. Seeing everything spread out made it clear how much clutter I had been living with.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Next, I sorted the tools into groups. Things I used often, such as the screwdrivers, pliers, and measuring tape, went into one pile. Items I used only a few times a year went into another. Then I threw away what was broken and set aside what I could donate. This part took longer than I expected, because I kept getting stuck on the question, &quot;What if I need this someday?&quot; Eventually, I made a simple rule: if I had not touched something in two years, it could go.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">After sorting, I needed a way to keep things in order. I bought a few small plastic containers and some cheap labels. Screws went into one container by size, and cables went into another. I also drew a rough outline on a piece of cardboard so that each tool had a clear spot in the box. It sounds like a lot of effort for a simple box, but the whole process took less than three hours, and I actually enjoyed it more than I expected.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">What surprised me most was how calm I felt afterward. When I closed the lid, I did not feel the usual worry about what might be inside. A week later, a shelf in my apartment came loose, and I fixed it in about ten minutes. Before, I would have spent half that time just searching for the right screwdriver. It was a tiny victory, but it made me feel capable in a way I had not felt for a while.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">There is a bigger lesson here, I think. Many of us keep small problems around because they seem too minor to deal with. But small problems have a way of draining our energy a little at a time. Each time we avoid them, we spend a bit of mental effort pretending they do not exist. Fixing them once can free up that energy for things that matter more to us.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Researchers who study habits often say that the best systems are the ones that remove friction. If it is easy to put something back where it belongs, you will probably do it. If it is hard, you will probably leave it on the table. My new toolbox works because every item has a place, and returning it takes only a few seconds. The design does the work, so I do not have to rely on willpower.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">I am not suggesting that everyone should rush to reorganize their garage. But if there is one small, annoying thing in your life that you have been ignoring, maybe this is a good time to look at it. Set aside an afternoon, put on some music, and try it. The result might be small, but the feeling of opening a drawer and finding exactly what you need is surprisingly satisfying.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>put off</b></td><td>拖延、延後</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>I kept putting off the email because it felt boring.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>tangled</b></td><td>纏在一起的、雜亂的</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>The headphone cables were tangled at the bottom of my bag.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>clutter</b></td><td>雜亂的東西、凌亂</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>She cleared the clutter from her desk before starting work.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>set aside</b></td><td>留出、擱置一旁</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>I set aside an hour each evening to study.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>drain</b></td><td>消耗、耗盡</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Long meetings can drain your energy quickly.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>friction</b></td><td>阻力、不順暢（比喻用法）</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Good design reduces friction in everyday tasks.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>willpower</b></td><td>意志力</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Relying only on willpower rarely works for new habits.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">作者花了一個週末整理拖了將近兩年的工具箱，分類、丟棄、加上收納盒和標示後，修東西變得又快又輕鬆。文章提醒我們，小麻煩會一點一點消耗精力，只要處理一次，就能把心力留給更重要的事，而好的收納設計能降低阻力，不必靠意志力硬撐。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

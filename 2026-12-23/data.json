@@ -1,0 +1,128 @@
+{
+ "ja": {
+  "title": "{障子|しょうじ}を{通|とお}る{光|ひかり}",
+  "title_zh": "穿過拉門紙的光",
+  "paragraphs": [
+   "{日本|にほん}の{家|いえ}には、{障子|しょうじ}という{白|しろ}い{紙|かみ}を{貼|は}った{戸|と}があります。{木|き}の{枠|わく}に{和紙|わし}を{貼|は}ったもので、{部屋|へや}と{部屋|へや}の{間|あいだ}や、{窓|まど}の{内側|うちがわ}に{使|つか}われています。{冬|ふゆ}の{朝|あさ}、この{障子|しょうじ}を{開|あ}けなくても、{部屋|へや}はふんわりと{明|あか}るくなります。",
+   "{秘密|ひみつ}は{和紙|わし}の{作|つく}りにあります。{和紙|わし}は{木|き}の{皮|かわ}の{繊維|せんい}でできていて、{細|ほそ}い{繊維|せんい}がたくさん{絡|から}み{合|あ}っています。{太陽|たいよう}の{光|ひかり}がそこを{通|とお}るとき、{光|ひかり}はあちこちに{散|ち}らばって、やわらかくなります。だから、{強|つよ}い{日|ひ}でも{眩|まぶ}しくありません。",
+   "{障子|しょうじ}には、{光|ひかり}のほかにも{良|よ}いところがあります。{紙|かみ}の{間|あいだ}には{小|ちい}さな{空気|くうき}の{層|そう}があるので、{冷|つめ}たい{空気|くうき}が{入|はい}りにくくなります。また、{湿気|しっけ}が{多|おお}いときは{紙|かみ}が{水分|すいぶん}を{吸|す}い、{乾燥|かんそう}しているときは{水分|すいぶん}を{出|だ}すと{言|い}われています。{昔|むかし}の{人|ひと}は、{自然|しぜん}の{材料|ざいりょう}で{上手|じょうず}に{暮|く}らしていたのです。",
+   "{障子|しょうじ}の{紙|かみ}は、{年末|ねんまつ}に{張|は}り{替|か}える{家|いえ}もあります。{古|ふる}い{紙|かみ}をはがして、{新|あたら}しい{白|しろ}い{紙|かみ}を{貼|は}ると、{部屋|へや}が{一段|いちだん}と{明|あか}るくなります。{小|ちい}さい{子|こ}どもがいる{家|いえ}では、{指|ゆび}で{穴|あな}を{開|あ}けてしまうこともあります。それも{家族|かぞく}の{思|おも}い{出|で}になります。",
+   "{最近|さいきん}は、{破|やぶ}れにくいプラスチックの{紙|かみ}を{使|つか}った{障子|しょうじ}も{増|ふ}えています。でも、{本物|ほんもの}の{和紙|わし}の{光|ひかり}は、やはり{特別|とくべつ}です。{外|そと}の{木|き}の{影|かげ}がゆっくり{揺|ゆ}れるのを、{部屋|へや}の{中|なか}から{静|しず}かに{見|み}ていると、{心|こころ}も{落|お}ち{着|つ}いてきます。{皆|みな}さんの{家|いえ}の{窓|まど}は、どんな{光|ひかり}を{入|い}れていますか。"
+  ],
+  "translation": [
+   "日本的家裡有一種叫「障子」的門，是在木框上貼白色和紙做成的。它被用在房間與房間之間，或是窗戶的內側。冬天的早晨，就算不把這扇障子打開，房間也會變得柔和明亮。",
+   "祕密在於和紙的構造。和紙是用樹皮的纖維做成的，許多細細的纖維互相交纏。陽光穿過這裡時，光線會向四面八方散開，變得柔和。所以即使是強烈的日照也不會刺眼。",
+   "障子除了光線之外，還有其他優點。紙與紙之間有一層小小的空氣層，所以冷空氣不容易進來。另外，據說濕氣重的時候紙會吸收水分，乾燥的時候又會釋出水分。以前的人就是這樣用天然材料巧妙地生活。",
+   "有些人家會在年底更換障子的紙。撕掉舊紙、貼上新的白紙後，房間會變得更明亮。有小孩的家庭，有時小孩會用手指戳出洞來，這也會成為家人的回憶。",
+   "最近，使用不易破的塑膠紙做成的障子也變多了。不過真正和紙透出的光，果然還是很特別。從房間裡靜靜看著外面樹影慢慢搖晃，心情也會跟著平靜下來。大家家裡的窗戶，讓什麼樣的光進來呢？"
+  ],
+  "vocab": [
+   {
+    "word": "障子",
+    "reading": "しょうじ",
+    "meaning": "拉門紙窗（木框貼和紙的隔間門）"
+   },
+   {
+    "word": "和紙",
+    "reading": "わし",
+    "meaning": "和紙，日本傳統紙"
+   },
+   {
+    "word": "繊維",
+    "reading": "せんい",
+    "meaning": "纖維"
+   },
+   {
+    "word": "眩しい",
+    "reading": "まぶしい",
+    "meaning": "刺眼的"
+   },
+   {
+    "word": "湿気",
+    "reading": "しっけ",
+    "meaning": "濕氣"
+   },
+   {
+    "word": "張り替える",
+    "reading": "はりかえる",
+    "meaning": "重新貼上、換新"
+   },
+   {
+    "word": "落ち着く",
+    "reading": "おちつく",
+    "meaning": "冷靜下來、安定"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ので（原因・理由）",
+   "explain": "表示客觀的原因或理由，語氣比「から」柔和，常用於說明事實或禮貌的場合。前面接普通形，名詞和な形容詞則用「〜なので」。",
+   "examples": [
+    {
+     "ja": "{雨|あめ}が{降|ふ}っているので、{家|いえ}にいます。",
+     "zh": "因為在下雨，所以待在家裡。"
+    },
+    {
+     "ja": "{今日|きょう}は{日曜日|にちようび}なので、{駅|えき}は{静|しず}かです。",
+     "zh": "因為今天是星期日，所以車站很安靜。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "Why Do Zebra Crossings Look Like That?",
+  "title_zh": "斑馬線為什麼長那樣？",
+  "paragraphs": [
+   "Most of us cross the street without thinking about the white stripes under our feet. Yet those stripes, known as a zebra crossing in many countries, are the result of decades of trial and error. The idea is simple: mark a place where drivers expect people to walk, and make it visible from far away.",
+   "The first marked crossings in Britain appeared in the 1930s, when cars were becoming common and accidents were rising. Early versions used metal studs or simple lines, but drivers often missed them. In 1951, a new design with bold black and white bands was introduced, and a newspaper reportedly joked that it looked like the animal. The name stuck, and it is still used today.",
+   "Why stripes, though? The answer lies in how our eyes work. High contrast patterns are easy for the brain to notice, especially against dark asphalt. A driver can spot white bars from a long distance, even in rain or at dusk. Plain white paint on grey road would blend in much more easily, particularly when the surface is wet.",
+   "The direction of the stripes matters too. Most crossings use bars that run parallel to the traffic, so a driver sees a series of wide white bands approaching. This layout also leaves gaps where tires normally roll, which means the paint wears out more slowly. Cities save money because they do not need to repaint as often, and the markings stay grippy for walkers.",
+   "Not every country uses the same style. Some places prefer a ladder pattern, with two thick lines and bars between them. Others use two simple parallel lines, and in a few cities you will find colourful designs painted by local artists. Researchers have tested many of these, and the results are mixed: attractive crossings can attract attention, but too much decoration may confuse drivers.",
+   "Technology is changing the story as well. Some crossings now include lights built into the road, which flash when someone steps onto the stripes. Others use sensors that detect people waiting and warn approaching cars. These systems are expensive, so they appear mainly near schools and busy intersections, where the risk is highest.",
+   "Even so, the humble striped crossing remains one of the most successful pieces of street design ever made. It costs very little, needs no electricity, and works in almost any weather. It also teaches a social rule without a single word: here, people come first. That quiet message is perhaps why the design has barely changed in over seventy years.",
+   "Next time you cross the road, take a moment to look down. Those stripes were chosen by engineers, tested by drivers, and refined by weather and time. They may look ordinary, but each bar is doing a small, useful job to keep everyone safe on the way home."
+  ],
+  "vocab": [
+   {
+    "term": "trial and error",
+    "meaning": "反覆試驗、摸索嘗試",
+    "example": "She learned to bake bread through trial and error."
+   },
+   {
+    "term": "high contrast",
+    "meaning": "高對比的",
+    "example": "The sign uses high contrast colours so it is easy to read."
+   },
+   {
+    "term": "blend in",
+    "meaning": "融入、不顯眼",
+    "example": "The grey cat blended in with the stone wall."
+   },
+   {
+    "term": "parallel to",
+    "meaning": "與……平行",
+    "example": "The railway runs parallel to the river."
+   },
+   {
+    "term": "wear out",
+    "meaning": "磨損、用壞",
+    "example": "These shoes will wear out quickly if you run in them daily."
+   },
+   {
+    "term": "grippy",
+    "meaning": "抓地力好的、防滑的",
+    "example": "The new tires feel much more grippy on wet roads."
+   },
+   {
+    "term": "refine",
+    "meaning": "改良、精進",
+    "example": "The team continued to refine the design after each test."
+   },
+   {
+    "term": "humble",
+    "meaning": "不起眼的、樸素的",
+    "example": "It was a humble tool, but it solved the problem."
+   }
+  ],
+  "summary": "斑馬線源自英國 1930 年代，黑白粗條紋對比強烈，駕駛從遠處就能看見，也讓輪胎經過的地方留有空隙而較不易磨損。各國樣式不同，現在也出現嵌入燈光與感應器的新設計，但這個簡單的設計七十多年來幾乎沒變。"
+ }
+}

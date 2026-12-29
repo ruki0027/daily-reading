@@ -1,0 +1,125 @@
+{
+ "ja": {
+  "title": "{傘|かさ}のある{玄関|げんかん}",
+  "title_zh": "玄關的雨傘",
+  "paragraphs": [
+   "{日本|にほん}の{家|いえ}の{玄関|げんかん}には、たいてい{傘立|かさた}てがあります。{雨|あめ}の{日|ひ}に{使|つか}った{傘|かさ}を、ここに{立|た}てておくためです。{家|いえ}の{中|なか}に{水|みず}を{持|も}ち{込|こ}まないように、{自然|しぜん}に{生|う}まれた{工夫|くふう}だと{思|おも}います。",
+   "{私|わたし}の{祖母|そぼ}の{家|いえ}の{玄関|げんかん}には、{古|ふる}い{傘|かさ}が{五本|ごほん}もありました。{黒|くろ}い{傘|かさ}、{赤|あか}い{傘|かさ}、{小|ちい}さい{傘|かさ}。{全部|ぜんぶ}、{家族|かぞく}や{お客|おきゃく}さんが{忘|わす}れていったものだそうです。{祖母|そぼ}は「{雨|あめ}の{日|ひ}に{困|こま}った{人|ひと}が{使|つか}えばいいのよ」と{笑|わら}っていました。",
+   "{日本|にほん}では、{駅|えき}や{店|みせ}の{前|まえ}にも{傘|かさ}を{置|お}く{場所|ばしょ}があります。{最近|さいきん}は、{傘|かさ}に{鍵|かぎ}をかける{傘立|かさた}ても{増|ふ}えました。{便利|べんり}ですが、{少|すこ}しさびしい{気|き}もします。{昔|むかし}は、{人|ひと}を{信|しん}じる{気持|きも}ちがもっと{多|おお}かったのかもしれません。",
+   "{傘|かさ}を{閉|と}じるとき、{水|みず}を{軽|かる}く{振|ふ}って{落|お}とすのも、{日本|にほん}らしい{習慣|しゅうかん}です。{ビニール|びにーる}の{袋|ふくろ}を{出|だ}す{店|みせ}もあります。{他|ほか}の{人|ひと}の{迷惑|めいわく}にならないように、{小|ちい}さなことにも{気|き}を{使|つか}うのです。",
+   "{先週|せんしゅう}、{私|わたし}は{会社|かいしゃ}の{帰|かえ}りに{急|きゅう}な{雨|あめ}に{会|あ}いました。{傘|かさ}を{持|も}っていなかったので、{コンビニ|こんびに}で{買|か}いました。{家|いえ}に{着|つ}くと、{玄関|げんかん}にはもう{三本|さんぼん}も{傘|かさ}があって、{少|すこ}しおかしくなりました。",
+   "{でも|でも}、{傘|かさ}が{多|おお}い{玄関|げんかん}は、{悪|わる}くありません。{雨|あめ}の{日|ひ}に{誰|だれ}かが{来|き}ても、{貸|か}してあげられるからです。{小|ちい}さな{親切|しんせつ}が、{玄関|げんかん}の{隅|すみ}で{静|しず}かに{待|ま}っているようです。"
+  ],
+  "translation": [
+   "日本的住家玄關通常都有傘架。這是為了讓下雨天用過的傘能立在這裡。我覺得這是為了不把水帶進屋內，自然而然誕生的小巧思。",
+   "我祖母家的玄關有多達五把舊傘。黑傘、紅傘、小傘。聽說全都是家人或客人忘記帶走的。祖母笑著說：「下雨天有困擾的人拿去用就好了呀。」",
+   "在日本，車站和店家門口也有放傘的地方。最近，能把傘鎖起來的傘架也變多了。雖然方便，卻也讓人覺得有點寂寞。或許以前相信別人的心情比現在多一些吧。",
+   "收傘的時候，輕輕甩掉水珠，也是很有日本特色的習慣。有些店還會準備塑膠傘套。為了不給別人添麻煩，連小事也會細心留意。",
+   "上週我下班回家時遇到突然下雨。因為沒帶傘，就在便利商店買了一把。回到家一看，玄關已經有三把傘了，讓我覺得有點好笑。",
+   "不過，傘很多的玄關也不壞。因為就算下雨天有人來訪，也能借給對方。小小的親切，彷彿正靜靜地在玄關的角落等待著。"
+  ],
+  "vocab": [
+   {
+    "word": "傘立て",
+    "reading": "かさたて",
+    "meaning": "傘架"
+   },
+   {
+    "word": "工夫",
+    "reading": "くふう",
+    "meaning": "巧思、設法"
+   },
+   {
+    "word": "忘れる",
+    "reading": "わすれる",
+    "meaning": "忘記、遺忘"
+   },
+   {
+    "word": "習慣",
+    "reading": "しゅうかん",
+    "meaning": "習慣"
+   },
+   {
+    "word": "迷惑",
+    "reading": "めいわく",
+    "meaning": "麻煩、困擾"
+   },
+   {
+    "word": "親切",
+    "reading": "しんせつ",
+    "meaning": "親切"
+   },
+   {
+    "word": "困る",
+    "reading": "こまる",
+    "meaning": "困擾、為難"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ように",
+   "explain": "表示「為了不要～」「為了能夠～」的目的。前面接動詞辭書形或ない形，說明做某件事的目的。",
+   "examples": [
+    {
+     "ja": "{忘|わす}れないように、メモを{書|か}きます。",
+     "zh": "為了不忘記，我會寫筆記。"
+    },
+    {
+     "ja": "{皆|みんな}が{聞|き}こえるように、{大|おお}きな{声|こえ}で{話|はな}しました。",
+     "zh": "為了讓大家都聽得到，我大聲說話。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Small Science of a Good Habit",
+  "title_zh": "好習慣背後的小小科學",
+  "paragraphs": [
+   "Most of us have tried to build a new habit and failed. We buy the running shoes, set the alarm, and promise ourselves that this time will be different. By the second week, the shoes are collecting dust and the alarm has become something we silence without thinking. It is easy to blame a lack of willpower, but researchers who study behavior suggest the real problem is usually the design of the plan, not the character of the person.",
+   "One of the most useful ideas comes from a simple trick called an implementation intention. Instead of saying, \"I will exercise more,\" you say, \"After I pour my morning coffee, I will do ten squats.\" The vague goal becomes a specific cue and a specific action. Studies have repeatedly found that people who make plans in this \"if this happens, then I will do that\" format are more likely to follow through than people who only set a general goal.",
+   "Size matters as well. Many people begin with huge ambitions, such as writing for an hour every day or running five kilometers before breakfast. The trouble is that a big task needs a lot of energy to start, and on a tired Tuesday evening that energy simply is not available. A better approach is to make the first step almost embarrassingly small. Writing one sentence or putting on your running shoes still counts, and it keeps the chain unbroken.",
+   "There is also the matter of timing. A habit that is attached to something you already do every day tends to survive longer than one that floats freely in your schedule. Brushing your teeth, boarding a train, and making tea are all reliable anchors. When the old routine happens, it quietly reminds you of the new one, so you do not need to rely on memory or motivation alone.",
+   "Your surroundings play a bigger role than most people expect. If the guitar sits in a closet, you will rarely practice. If it stands in the corner of the living room, you might pick it up while waiting for the kettle to boil. Likewise, if you want to eat fewer sweets, keeping them on a high shelf in the back of the kitchen adds just enough friction to make you pause. Small changes in the environment often beat heroic acts of self-control.",
+   "People also tend to be too harsh on themselves after a slip. Missing one day feels like proof that the whole project has failed, so they quit completely. Research on habit formation suggests that a single missed day has almost no effect on the long-term result. What matters is returning the next day. A useful rule is never to miss twice in a row, which keeps the standard realistic and forgiving.",
+   "Finally, it helps to enjoy at least part of the process. If a habit feels like punishment, your brain will look for any excuse to avoid it. Listening to a favorite podcast during a walk, or rewarding yourself with a nice cup of tea after studying, makes the routine more attractive. Over time, the activity itself may become the reward, and you will no longer need a trick to keep going.",
+   "So the next time a new habit slips away, try not to feel defeated. Ask yourself whether the plan was specific, small, attached to something familiar, and supported by your environment. Change one of those things and try again. Good habits are rarely built by heroes. They are usually built by ordinary people who made the first step easy enough to take on a bad day."
+  ],
+  "vocab": [
+   {
+    "term": "willpower",
+    "meaning": "意志力",
+    "example": "Willpower alone is rarely enough to change a long-term habit."
+   },
+   {
+    "term": "follow through",
+    "meaning": "貫徹到底、確實執行",
+    "example": "She always follows through on her promises."
+   },
+   {
+    "term": "cue",
+    "meaning": "提示、觸發訊號",
+    "example": "The smell of coffee is a cue for me to start working."
+   },
+   {
+    "term": "anchor",
+    "meaning": "錨點、固定的依附點",
+    "example": "Dinner time is a good anchor for a new evening routine."
+   },
+   {
+    "term": "friction",
+    "meaning": "阻力、不便之處",
+    "example": "Removing friction makes it easier to start a new task."
+   },
+   {
+    "term": "slip",
+    "meaning": "失誤、偷懶一次",
+    "example": "One slip does not ruin your whole progress."
+   },
+   {
+    "term": "give up on",
+    "meaning": "放棄",
+    "example": "Don't give up on your goal just because of one bad day."
+   }
+  ],
+  "summary": "想養成新習慣卻失敗，問題常出在計畫設計，而不是意志力不夠。把目標變得具體、很小，並綁在日常已有的行為上，再配合環境安排，會更容易成功。偶爾失誤不用太自責，隔天回到軌道上就好 (｀∀´)。"
+ }
+}

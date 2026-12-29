@@ -1,0 +1,122 @@
+{
+ "ja": {
+  "title": "{年賀状|ねんがじょう}を{書|か}く{夜|よる}",
+  "title_zh": "寫賀年卡的夜晚",
+  "paragraphs": [
+   "12{月|がつ}も{後半|こうはん}になると、{日本|にほん}の{郵便局|ゆうびんきょく}は{一年|いちねん}でいちばん{忙|いそが}しい{季節|きせつ}を{迎|むか}えます。{年賀状|ねんがじょう}があるからです。{年賀状|ねんがじょう}は、{新年|しんねん}のあいさつを{書|か}いたはがきです。{元日|がんじつ}に{届|とど}けてもらうためには、12{月|がつ}25{日|にち}ごろまでに{出|だ}すのがいいと{言|い}われています。",
+   "{最近|さいきん}は、スマホでメッセージを{送|おく}る{人|ひと}が{増|ふ}えました。{年賀状|ねんがじょう}を{出|だ}すのをやめる「{年賀状|ねんがじょう}じまい」という{言葉|ことば}もよく{聞|き}くようになりました。それでも、{紙|かみ}のはがきをもらうとうれしい、という{人|ひと}は{少|すく}なくありません。",
+   "{私|わたし}も{今年|ことし}は、{久|ひさ}しぶりに{手|て}で{書|か}いてみることにしました。{机|つくえ}の{上|うえ}に、はがきとペンと、{温|あたた}かいお{茶|ちゃ}を{用意|ようい}します。{来年|らいねん}はひつじ{年|どし}なので、{小|ちい}さい{羊|ひつじ}の{絵|え}を{描|か}きました。でも、できあがった{羊|ひつじ}は、どう{見|み}ても{白|しろ}い{雲|くも}でした (´・ω・｀)",
+   "{一番|いちばん}{時間|じかん}がかかるのは、{絵|え}ではなくて、{短|みじか}いひとことです。「お{元気|げんき}ですか」だけでは、ちょっとさびしい{気|き}がします。{相手|あいて}の{顔|かお}を{思|おも}い{出|だ}しながら、{一緒|いっしょ}に{食|た}べたラーメンのことや、{引|ひ}っ{越|こ}した{町|まち}のことを{書|か}きました。",
+   "{気|き}がつくと、もう{夜中|よなか}でした。{書|か}けたのは、たった8{枚|まい}です。それでも、8{人|にん}の{友達|ともだち}とゆっくり{話|はな}したような、あたたかい{気持|きも}ちになりました。{忘|わす}れないうちに、{明日|あした}の{朝|あさ}、ポストに{入|い}れるつもりです。"
+  ],
+  "translation": [
+   "到了 12 月下半，日本的郵局就迎來一年當中最忙的季節，因為有賀年卡。賀年卡是寫上新年問候的明信片。據說想讓它在元旦當天送到，最好在 12 月 25 日左右以前寄出。",
+   "最近用手機傳訊息的人變多了，也常聽到「年賀状じまい」這個詞，意思是決定不再寄賀年卡。即使如此，收到紙本明信片會很開心的人還是不少。",
+   "我今年也決定久違地親手寫寫看。在桌上準備好明信片、筆和一杯熱茶。明年是羊年，所以我畫了一隻小羊。不過畫出來的羊，怎麼看都是一朵白雲 (´・ω・｀)",
+   "最花時間的不是畫圖，而是那短短的一句話。只寫「你好嗎」，總覺得有點冷清。我一邊回想對方的臉，一邊寫下一起吃過的拉麵、對方搬去的城鎮之類的事。",
+   "回過神來已經是半夜了，寫好的只有 8 張。即使如此，心裡卻暖暖的，好像跟 8 位朋友好好聊過天一樣。趁還沒忘記，我打算明天早上就投進郵筒。"
+  ],
+  "vocab": [
+   {
+    "word": "迎える",
+    "reading": "むかえる",
+    "meaning": "迎接、迎來"
+   },
+   {
+    "word": "届ける",
+    "reading": "とどける",
+    "meaning": "送達、遞送"
+   },
+   {
+    "word": "久しぶり",
+    "reading": "ひさしぶり",
+    "meaning": "隔了好久、久違"
+   },
+   {
+    "word": "用意する",
+    "reading": "よういする",
+    "meaning": "準備"
+   },
+   {
+    "word": "相手",
+    "reading": "あいて",
+    "meaning": "對方"
+   },
+   {
+    "word": "引っ越す",
+    "reading": "ひっこす",
+    "meaning": "搬家"
+   },
+   {
+    "word": "気がつく",
+    "reading": "きがつく",
+    "meaning": "回過神來、發覺"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ないうちに",
+   "explain": "表示「趁還沒〜的時候」，在某件不希望發生的事發生之前，先把事情做好。前面接動詞的ない形。",
+   "examples": [
+    {
+     "ja": "{雨|あめ}が{降|ふ}らないうちに、{帰|かえ}りましょう。",
+     "zh": "趁還沒下雨，我們回家吧。"
+    },
+    {
+     "ja": "{冷|さ}めないうちに、{食|た}べてください。",
+     "zh": "請趁熱吃（趁還沒涼掉）。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "Why Bread Goes Stale",
+  "title_zh": "麵包為什麼會變硬變乾？",
+  "paragraphs": [
+   "You buy a beautiful loaf of bread in the afternoon. The crust cracks when you press it, and the inside is soft and springy. Two days later, the same loaf could be used to stop a door. Most of us assume we know what happened: the bread simply dried out. It is a reasonable guess, and water does play a part. However, it is only a small piece of a much more interesting story, one that takes place inside tiny grains of starch.",
+   "In the middle of the nineteenth century, a French scientist named Jean-Baptiste Boussingault tested the drying theory. He sealed bread so that moisture could not escape, and then he waited. The bread still became firm and stale, even though it had lost almost no water. He also noticed that warming it could make it soft again. Clearly, something was changing inside the loaf itself. Water was not leaving the bread, but it might be moving from one place to another.",
+   "To understand this, we need to look at flour, which is mostly starch. In raw flour, starch molecules are packed into small, orderly grains. When dough is baked, the heat and water force these grains to swell, and their neat structure falls apart. The molecules become loose and messy, holding water between them. This is what gives fresh bread its pleasant, tender texture. You could say that baking turns a tidy room into a comfortable, chaotic one.",
+   "The trouble is that starch does not like to stay messy forever. As the bread cools and sits on the counter, the molecules slowly begin to line up again and form crystals. Scientists call this process retrogradation. As the structure tightens, water is pushed out of the starch and drifts into other parts of the loaf. The crumb, which is the soft inside, starts to feel hard and crumbly, even though much of the water is still somewhere in the bread.",
+   "Here is the surprising part. Many people put bread in the refrigerator to keep it fresh, but this usually makes things worse. Starch crystals form faster at cool temperatures, just above freezing, than they do in a warm kitchen. The cold does slow down mold, so there is a trade-off. If you care most about texture, the fridge is one of the worst places for your loaf. The freezer is a different story, because freezing almost stops the process.",
+   "The crust follows its own rules. When bread comes out of the oven, the outside is dry and crisp, while the inside is moist. Over time, water travels from the center toward the surface. If you keep the loaf in a plastic bag, that moisture gets trapped, and the crust turns soft and chewy. A paper bag lets the crust stay crisp for longer, but the whole loaf will dry out more quickly. No bag can give you everything.",
+   "So what should you do? Eat what you can within a day or two, and slice the rest before freezing it, so you can take out only what you need. If your bread is already stale but shows no mold, heat it in the oven for a few minutes. The warmth breaks up some of the starch crystals and brings back the softness. Enjoy it right away, though, because the effect does not last. And if all else fails, make French toast. (^_^)"
+  ],
+  "vocab": [
+   {
+    "term": "stale",
+    "meaning": "不新鮮的、變乾硬的",
+    "example": "The crackers went stale because someone left the box open."
+   },
+   {
+    "term": "springy",
+    "meaning": "有彈性的",
+    "example": "A good sponge cake should feel light and springy."
+   },
+   {
+    "term": "play a part",
+    "meaning": "起一部分作用",
+    "example": "Sleep plays a part in how well we remember things."
+   },
+   {
+    "term": "fall apart",
+    "meaning": "瓦解、散掉",
+    "example": "The old book began to fall apart when I opened it."
+   },
+   {
+    "term": "line up",
+    "meaning": "排列整齊、排隊",
+    "example": "The students lined up outside the classroom."
+   },
+   {
+    "term": "trade-off",
+    "meaning": "取捨、權衡",
+    "example": "There is often a trade-off between speed and accuracy."
+   },
+   {
+    "term": "trap",
+    "meaning": "困住、封住",
+    "example": "Thick curtains help trap heat inside the room."
+   }
+  ],
+  "summary": "麵包變硬不只是因為水分蒸發，主要是澱粉分子在冷卻後重新排列結晶，把水擠了出去。冷藏反而會加快這個過程，想保存久一點，最好切片後冷凍。已經變硬但沒發霉的麵包，用烤箱加熱一下就能暫時回軟。"
+ }
+}

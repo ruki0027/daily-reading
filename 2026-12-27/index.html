@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-27</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-27</h1>
+
+<section>
+  <h2 class="ja"><ruby>郵便局<rt>ゆうびんきょく</rt></ruby>の小さな<ruby>窓<rt>まど</rt></ruby></h2>
+  <p class="sub">郵局的小窗口 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>日曜日<rt>にちようび</rt></ruby>の朝、私は<ruby>近<rt>ちか</rt></ruby>くの郵便局へ行きました。<ruby>年末<rt>ねんまつ</rt></ruby>なので、<ruby>小包<rt>こづつみ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>る人が多くて、<ruby>窓口<rt>まどぐち</rt></ruby>の前には<ruby>短<rt>みじか</rt></ruby>い<ruby>列<rt>れつ</rt></ruby>ができていました。私も列に<ruby>並<rt>なら</rt></ruby>んで、<ruby>順番<rt>じゅんばん</rt></ruby>を待ちました。</p><details class="tr"><summary>中文</summary><p>星期日的早晨，我去了附近的郵局。因為是年底，寄包裹的人很多，窗口前排起了一小條隊伍。我也排進隊伍，等著輪到我。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">今日送るのは、<ruby>大阪<rt>おおさか</rt></ruby>に住んでいる友達への小さな<ruby>箱<rt>はこ</rt></ruby>です。中には、<ruby>台湾<rt>たいわん</rt></ruby>で買ったお<ruby>茶<rt>ちゃ</rt></ruby>と、<ruby>手紙<rt>てがみ</rt></ruby>が入っています。手紙は短いですが、<ruby>三日<rt>みっか</rt></ruby>も<ruby>かけて<rt>かけて</rt></ruby>書きました。<ruby>字<rt>じ</rt></ruby>をていねいに書くのは、<ruby>意外<rt>いがい</rt></ruby>と時間がかかります。</p><details class="tr"><summary>中文</summary><p>今天要寄的是給住在大阪的朋友的一個小箱子。裡面放了在台灣買的茶，還有一封信。信雖然很短，我卻花了三天才寫完。認真地把字寫工整，意外地很花時間。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">窓口の女の人は、箱の大きさと<ruby>重<rt>おも</rt></ruby>さを<ruby>調<rt>しら</rt></ruby>べて、<ruby>料金<rt>りょうきん</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてくれました。「千<ruby>二百<rt>にひゃく</rt></ruby>円です。<ruby>五日<rt>いつか</rt></ruby>ぐらいで<ruby>着<rt>つ</rt></ruby>きます」と言いました。私は{お金|おかね}を<ruby>払<rt>はら</rt></ruby>って、<ruby>伝票<rt>でんぴょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りました。</p><details class="tr"><summary>中文</summary><p>窗口的女士量了箱子的大小和重量，告訴我費用。她說：「一千兩百圓，大約五天會到。」我付了錢，收下了單據。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja"><ruby>その<rt>その</rt></ruby>とき、<ruby>隣<rt>となり</rt></ruby>の窓口で、おばあさんが<ruby>困<rt>こま</rt></ruby>った<ruby>顔<rt>かお</rt></ruby>をしていました。<ruby>住所<rt>じゅうしょ</rt></ruby>を書いた<ruby>紙<rt>かみ</rt></ruby>を見ながら、「この字は<ruby>合<rt>あ</rt></ruby>っていますか」と聞いています。<ruby>局員<rt>きょくいん</rt></ruby>の男の人は、<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>確<rt>たし</rt></ruby>かめていました。</p><details class="tr"><summary>中文</summary><p>這時，隔壁窗口的一位老奶奶一臉困擾。她看著寫了地址的紙，問：「這個字寫對了嗎？」男局員笑著和她一起確認。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">郵便局を出ると、<ruby>空<rt>そら</rt></ruby>は<ruby>青<rt>あお</rt></ruby>くて、<ruby>風<rt>かぜ</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たかったです。<ruby>メール<rt>めーる</rt></ruby>なら<ruby>一瞬<rt>いっしゅん</rt></ruby>で<ruby>届<rt>とど</rt></ruby>きますが、箱は<ruby>何日<rt>なんにち</rt></ruby>もかけて<ruby>旅<rt>たび</rt></ruby>をします。その時間も<ruby>悪<rt>わる</rt></ruby>くないと思いました。友達が箱を<ruby>開<rt>あ</rt></ruby>ける顔を<ruby>想像<rt>そうぞう</rt></ruby>しながら、家へ<ruby>帰<rt>かえ</rt></ruby>りました。</p><details class="tr"><summary>中文</summary><p>走出郵局，天空很藍，風很冷。電子郵件一瞬間就能送達，但箱子要旅行好幾天。我覺得那段時間也不壞。我一邊想像朋友打開箱子的表情，一邊走回家。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">小包</td><td>こづつみ</td><td>包裹</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">窓口</td><td>まどぐち</td><td>窗口、櫃檯</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">順番</td><td>じゅんばん</td><td>順序、輪到的次序</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">料金</td><td>りょうきん</td><td>費用</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">伝票</td><td>でんぴょう</td><td>單據、傳票</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">住所</td><td>じゅうしょ</td><td>地址</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">想像</td><td>そうぞう</td><td>想像</td></tr></table>
+  <h3>文法：<span class="ja">〜ながら</span></h3>
+  <div class="card"><p>表示同時進行兩個動作，前面的動作接動詞ます形去掉ます，主要動作放在後面。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja"><ruby>音楽<rt>おんがく</rt></ruby>を聞きながら<ruby>歩<rt>ある</rt></ruby>きます。</span><br><small>一邊聽音樂一邊走路。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">友達と話しながら<ruby>ご飯<rt>ごはん</rt></ruby>を食べました。</span><br><small>一邊和朋友聊天一邊吃飯。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Lost Art of Reading a Timetable</h2>
+  <p class="sub">讀懂時刻表的小技藝 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Most of us now check a phone to find out when the next train leaves. The answer arrives in a second, and we rarely think about how the information was arranged before. But for more than a century, travelers relied on printed timetables, dense grids of numbers that looked like puzzles to anyone who had never learned to read them.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">A traditional timetable lists stations down the left side and trains across the top. To use it, you find your starting station, move along that row until you reach a time you like, and then follow the column down to your destination. It sounds simple, yet the first attempt often ends in confusion, because small symbols and footnotes change the meaning of almost every entry.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Those symbols were a kind of shorthand. A tiny letter might mean the train runs only on weekdays, while a different mark could warn that it skips certain stations or does not operate during holidays. Experienced commuters learned these codes without effort, much as people learn road signs, and they could scan a page in seconds and pick out exactly the service they needed.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">The design also taught people to plan. Because a missed train could mean waiting an hour, travelers looked ahead, compared options, and often arrived early. Many people remember the small ritual of checking the schedule the night before, circling a departure with a pen, and setting an alarm. The timetable was not only a tool but a habit that shaped the day.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Today, apps do much of this work for us, and they do it better in many ways. They update in real time, warn us about delays, and suggest connections we would never have found alone. Still, something is lost when the whole system disappears behind a single button. A printed table shows everything at once, which lets you see patterns, such as how service thins out late at night.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Some designers argue that this overview is exactly what digital tools lack. When an app gives you only the next three trains, you cannot easily tell whether a better option exists an hour later. A grid lets your eyes wander, and wandering is how people often notice things they were not looking for, like a faster route or a quiet off-peak train.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">That is why a few railway companies still publish paper timetables, and why hobbyists collect old editions as historical records. Each book captures a moment: which towns were connected, how fast people could travel, and what the railway considered important enough to print. Reading one feels like reading a map of time rather than of space.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">You do not need to give up your phone, of course. But the next time you visit a station with a posted schedule, take a minute to read it properly. Trace a row, follow a column, and decode a footnote. It is a small exercise in patience and attention, and it might remind you that information is easier to understand when you can see how it fits together.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>dense</b></td><td>密集的、資訊量很大的</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>The report was dense with numbers and charts.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>footnote</b></td><td>註腳、附註</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>A footnote at the bottom explained the exception.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>shorthand</b></td><td>速記、簡略的表示法</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Doctors use shorthand when they write notes.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>commuter</b></td><td>通勤者</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>Every commuter on the platform looked sleepy.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>ritual</b></td><td>固定的小儀式、習慣動作</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Making tea is my morning ritual.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>off-peak</b></td><td>離峰的</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Off-peak tickets are usually cheaper.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>thin out</b></td><td>變得稀疏、減少</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>The crowd began to thin out after nine o&#x27;clock.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>decode</b></td><td>解讀、解碼</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>It took me a while to decode his handwriting.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">以前的人靠紙本時刻表搭車，必須學會看懂符號和註腳，也養成提前規劃的習慣。現在的手機 App 很方便，但紙本一次呈現全貌，能讓人看出規律。偶爾認真讀一次時刻表，是練習耐心和專注的小方法 (｀∀´)。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

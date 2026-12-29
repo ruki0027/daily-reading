@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-20</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-20</h1>
+
+<section>
+  <h2 class="ja"><ruby>銭湯<rt>せんとう</rt></ruby>の<ruby>富士山<rt>ふじさん</rt></ruby></h2>
+  <p class="sub">錢湯裡的富士山 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>寒<rt>さむ</rt></ruby>い夜は、大きいお<ruby>風呂<rt>ふろ</rt></ruby>に入りたくなります。日本の町には「銭湯」という<ruby>公衆浴場<rt>こうしゅうよくじょう</rt></ruby>があります。お金を<ruby>払<rt>はら</rt></ruby>えば、だれでも入ることができます。<ruby>昔<rt>むかし</rt></ruby>は家に風呂がない人も多かったので、銭湯は毎日の<ruby>生活<rt>せいかつ</rt></ruby>に<ruby>欠<rt>か</rt></ruby>かせない<ruby>場所<rt>ばしょ</rt></ruby>でした。</p><details class="tr"><summary>中文</summary><p>寒冷的夜晚，總讓人想泡進大大的浴池裡。日本的街區裡有一種叫「錢湯」的公共澡堂，只要付錢，誰都可以進去泡。以前很多人家裡沒有浴室，所以錢湯是日常生活中不可缺少的地方。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">銭湯と聞いて、<ruby>壁<rt>かべ</rt></ruby>の大きな富士山の<ruby>絵<rt>え</rt></ruby>を思い出す人は多いでしょう。<ruby>湯船<rt>ゆぶね</rt></ruby>に入って<ruby>顔<rt>かお</rt></ruby>を上げると、<ruby>青<rt>あお</rt></ruby>い<ruby>空<rt>そら</rt></ruby>と<ruby>白<rt>しろ</rt></ruby>い<ruby>雪<rt>ゆき</rt></ruby>の山が目の前に<ruby>広<rt>ひろ</rt></ruby>がります。<ruby>狭<rt>せま</rt></ruby>い町の中にいるのに、<ruby>遠<rt>とお</rt></ruby>くへ<ruby>旅行<rt>りょこう</rt></ruby>したような<ruby>気分<rt>きぶん</rt></ruby>になれるのです。</p><details class="tr"><summary>中文</summary><p>一提到錢湯，很多人會想起牆上那幅大大的富士山畫吧。泡在浴池裡抬起頭，藍天和白雪覆蓋的山就在眼前展開。明明身在擁擠的街區裡，卻能有種出遠門旅行的感覺。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">この絵は、1912年に<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>神田<rt>かんだ</rt></ruby>にあった「キカイ<ruby>湯<rt>ゆ</rt></ruby>」という銭湯で<ruby>始<rt>はじ</rt></ruby>まったと言われています。<ruby>主人<rt>しゅじん</rt></ruby>が、子どもたちに<ruby>喜<rt>よろこ</rt></ruby>んで風呂に入ってほしいと<ruby>考<rt>かんが</rt></ruby>えて、<ruby>画家<rt>がか</rt></ruby>に絵を<ruby>頼<rt>たの</rt></ruby>みました。これが<ruby>人気<rt>にんき</rt></ruby>になって、ほかの銭湯にも広がっていきました。</p><details class="tr"><summary>中文</summary><p>據說這種畫是從1912年東京神田一家叫「キカイ湯」的錢湯開始的。老闆希望孩子們能開開心心地洗澡，於是請畫家來作畫。這個點子大受歡迎，後來也傳到了其他錢湯。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">銭湯の絵は、<ruby>湯気<rt>ゆげ</rt></ruby>や水のせいで少しずつ<ruby>傷<rt>いた</rt></ruby>みます。そのため、<ruby>何年<rt>なんねん</rt></ruby>かに<ruby>一度<rt>いちど</rt></ruby>、新しく<ruby>描<rt>か</rt></ruby>き<ruby>直<rt>なお</rt></ruby>します。<ruby>絵師<rt>えし</rt></ruby>は店の休みの日に来て、大きな壁を<ruby>一日<rt>いちにち</rt></ruby>ぐらいで<ruby>仕上<rt>しあ</rt></ruby>げるそうです。<ruby>速<rt>はや</rt></ruby>くて<ruby>上手<rt>じょうず</rt></ruby>な、まさに<ruby>職人<rt>しょくにん</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>です。</p><details class="tr"><summary>中文</summary><p>錢湯的畫會因為水蒸氣和水而慢慢受損，所以每隔幾年就要重新畫一次。畫師會在店家公休日前來，聽說大約一天就能完成一整面大牆。又快又好，真的是職人的手藝。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">今は家にお風呂があるのが<ruby>普通<rt>ふつう</rt></ruby>になり、銭湯の<ruby>数<rt>かず</rt></ruby>はずいぶん<ruby>減<rt>へ</rt></ruby>りました。それでも、<ruby>若<rt>わか</rt></ruby>い人が<ruby>楽<rt>たの</rt></ruby>しめるイベントを<ruby>開<rt>ひら</rt></ruby>いたり、古い<ruby>建物<rt>たてもの</rt></ruby>をきれいに直したりする店もあります。日本へ旅行したら、タオルを持って、町の小さな富士山に会いに行ってみませんか。</p><details class="tr"><summary>中文</summary><p>現在家裡有浴室已經很平常，錢湯的數量少了很多。即使如此，還是有店家舉辦年輕人也能樂在其中的活動，或是把老建築整修得漂漂亮亮。如果去日本旅行，要不要帶條毛巾，去拜訪街角的小富士山呢？(´ω｀)</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">銭湯</td><td>せんとう</td><td>錢湯、大眾澡堂</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">湯船</td><td>ゆぶね</td><td>浴池、浴缸</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">欠かせない</td><td>かかせない</td><td>不可或缺的</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">湯気</td><td>ゆげ</td><td>熱氣、水蒸氣</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">傷む</td><td>いたむ</td><td>受損、損壞</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">仕上げる</td><td>しあげる</td><td>完成、做好</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">職人</td><td>しょくにん</td><td>職人、工匠</td></tr></table>
+  <h3>文法：<span class="ja">〜と言われています</span></h3>
+  <div class="card"><p>接在普通形後面，表示「據說……」「一般認為……」。常用來介紹傳聞、歷史由來或大眾普遍的看法，語氣比較客觀。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">この<ruby>寺<rt>てら</rt></ruby>は<ruby>千年以上前<rt>せんねんいじょうまえ</rt></ruby>に<ruby>建<rt>た</rt></ruby>てられたと言われています。</span><br><small>據說這座寺廟建於一千多年前。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>寝<rt>ね</rt></ruby>る前にお風呂に入ると、よく<ruby>眠<rt>ねむ</rt></ruby>れると言われています。</span><br><small>一般認為睡前泡個澡會睡得比較好。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Day With Two Noons</h2>
+  <p class="sub">有兩個正午的一天 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Today, checking the time is so easy that we rarely think about where it comes from. Your phone updates itself, your laptop agrees with it, and a friend on the other side of town sees exactly the same numbers. For most of history, however, time was a local matter. Noon was simply the moment when the sun reached its highest point above your head. A town a little to the east would reach that moment a few minutes earlier, and a town to the west a few minutes later. Nobody found this strange, because travel was slow.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">A person walking or riding a horse could not move fast enough to notice the difference. If your watch was a few minutes off when you arrived somewhere, you just reset it by the church clock or the town hall. Then the railways arrived, and suddenly those small differences became a serious problem. A train might leave one station according to one clock and arrive at another station that followed a completely different one. Printed timetables grew confusing, passengers missed connections, and on busy lines, mistakes about time could even put two trains in danger.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Britain was among the first to tackle the issue. In the 1840s, railway companies began using London time across their networks, even in cities where the sun clearly disagreed. Some people complained that this was unnatural, and a few public clocks were given two minute hands, one for local time and one for railway time. It must have looked a little odd, but it was a practical compromise. Over the following years, more and more towns gave up their own time, and in 1880 a single standard finally became law across Great Britain.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">North America faced an even bigger challenge because it was so wide. Railway companies there used dozens of different time standards, and a large station might display several clocks side by side. Eventually, the companies agreed on a simpler system with broad zones, each differing from its neighbor by exactly one hour. The change took place on November 18, 1883. In many places, clocks were stopped or turned back when noon came under the old system, so that noon could happen again under the new one. People later called it the day of two noons.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">The following year, delegates from many countries met in Washington and chose the line running through Greenwich, near London, as the starting point for measuring longitude. This did not instantly give the whole world neat time zones. Each government still had to decide for itself which time to follow, and many took decades to do so. Even now, the lines on a time zone map are far from straight. They bend around borders, islands, and trading partners, and a few places use differences of thirty or forty-five minutes instead of a full hour.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Taiwan has its own chapter in this story. During the Japanese colonial period, the island adopted a standard time that was one hour behind Tokyo. In 1937, it was moved forward to match Japan, and after the Second World War it changed back. A decision like that may sound like a minor technical detail, but it shapes everyday life. It affects when children walk to school, when shops open, and how dark the sky looks when people finally head home from work.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Perhaps the most interesting lesson is that time zones are a human agreement rather than a fact of nature. The sun still does what it has always done, but we decided to round off its schedule so that we could cooperate with one another. The next time you schedule an online meeting with someone abroad and struggle to work out the difference, remember that things used to be far messier. At least you do not have to ask every town along the way what time it thinks it is.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>a local matter</b></td><td>地方各自決定的事</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>In the past, deciding what time it was used to be a local matter.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>tackle</b></td><td>著手處理（難題）</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>The team met on Monday to tackle the software bug.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>compromise</b></td><td>折衷方案、妥協</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>We reached a compromise and split the cost equally.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>side by side</b></td><td>並排地</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The two sisters sat side by side on the train.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>far from</b></td><td>一點也不、遠非</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>The project is far from finished.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>round off</b></td><td>把（數字等）化成整數</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Let&#x27;s round off the total to make it easier to remember.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>work out</b></td><td>算出、弄清楚</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>It took me a while to work out the time difference.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">以前每個城鎮都依太陽的位置決定時間，直到鐵路出現，時間不一致才成了大麻煩。英國與北美的鐵路公司陸續統一時間，甚至造就了「有兩個正午的一天」。時區其實是人們為了互相合作而訂下的約定，臺灣在日治時期也曾調整過標準時間。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

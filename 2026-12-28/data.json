@@ -1,0 +1,132 @@
+{
+ "ja": {
+  "title": "{冬|ふゆ}の{銭湯|せんとう}",
+  "title_zh": "冬天的錢湯",
+  "paragraphs": [
+   "{十二月|じゅうにがつ}の{終|お}わりの{夜|よる}、{仕事|しごと}が{早|はや}く{終|お}わった{私|わたし}は、{家|いえ}の{近|ちか}くにある{銭湯|せんとう}に{行|い}ってみることにした。{家|いえ}にもお{風呂|ふろ}はあるが、{大|おお}きなお{湯|ゆ}につかりたい{気分|きぶん}だったのだ。",
+   "{入口|いりぐち}で{靴|くつ}を{脱|ぬ}ぎ、{番台|ばんだい}でお{金|かね}を{払|はら}う。{大人|おとな}の{料金|りょうきん}は{550|ごひゃくごじゅう}円{くらい|}で、{思|おも}ったより{安|やす}い。{脱衣所|だついじょ}には{古|ふる}い{体重計|たいじゅうけい}や、{牛乳|ぎゅうにゅう}の{冷蔵庫|れいぞうこ}が{置|お}いてあって、どこか{懐|なつ}かしい{匂|にお}いがした。",
+   "{浴室|よくしつ}に{入|はい}ると、{白|しろ}い{湯気|ゆげ}が{顔|かお}にあたった。{壁|かべ}には{大|おお}きな{富士山|ふじさん}の{絵|え}がある。{銭湯|せんとう}の{絵|え}はペンキで{描|か}かれることが{多|おお}く、{描|えが}く{職人|しょくにん}は{今|いま}では{数|すう}{人|にん}しかいないと{聞|き}いたことがある。",
+   "{体|からだ}を{洗|あら}ってから、{湯船|ゆぶね}にゆっくり{入|はい}る。{少|すこ}し{熱|あつ}いお{湯|ゆ}だったが、{冷|つめ}たい{手|て}と{足|あし}がじんわり{温|あたた}まっていく。{隣|となり}にいた{おじいさん|}が「{冬|ふゆ}はこれが{一番|いちばん}だね」と{笑|わら}って{言|い}った。",
+   "{今日|きょう}は{冬至|とうじ}に{近|ちか}いので、{湯船|ゆぶね}にゆずが{浮|う}かんでいるかと{思|おも}ったが、それは{先週|せんしゅう}で{終|お}わったそうだ。{でも|}、{湯|ゆ}の{中|なか}にほんの{少|すこ}しだけ{柑橘|かんきつ}の{香|かお}りが{残|のこ}っている{気|き}がした。",
+   "{風呂|ふろ}から{出|で}ると、{体|からだ}がぽかぽかして{外|そと}の{冷|ひ}たい{空気|くうき}が{気持|きも}ちよかった。{脱衣所|だついじょ}で{瓶|びん}の{牛乳|ぎゅうにゅう}を{買|か}って、{腰|こし}に{手|て}を{当|あ}てて{一気|いっき}に{飲|の}む。これも{銭湯|せんとう}の{楽|たの}しみの{一|ひと}つだ。",
+   "{帰|かえ}り{道|みち}、{空|そら}には{星|ほし}が{見|み}えた。{家|いえ}まで{歩|ある}いて{十分|じゅっぷん}の{道|みち}が、{今夜|こんや}はいつもより{短|みじか}く{感|かん}じた。{来年|らいねん}も{時々|ときどき}、{銭湯|せんとう}に{来|き}ようと{思|おも}った。"
+  ],
+  "translation": [
+   "十二月底的夜晚,我提早下班,決定去家附近的錢湯看看。家裡雖然也有浴室,但那天就是想泡進大大的熱水裡。",
+   "在入口脫掉鞋子,到櫃檯付錢。大人的費用大約 550 日圓,比想像中便宜。更衣室裡放著老舊的體重計和牛奶冰箱,飄著一股讓人懷念的味道。",
+   "一走進浴室,白色的蒸氣撲面而來。牆上有一幅大大的富士山畫。錢湯的畫多半是用油漆畫的,聽說現在會畫的職人只剩下幾位了。",
+   "洗好身體後,慢慢地泡進浴池。水有點燙,但冰冷的手腳漸漸暖了起來。旁邊的老爺爺笑著說:「冬天就是這個最棒啊。」",
+   "今天接近冬至,我還以為浴池會漂著柚子,結果聽說上星期就結束了。不過我覺得水裡好像還殘留著一點點柑橘類的香氣。",
+   "泡完澡出來,身體暖呼呼的,外面冰冷的空氣感覺很舒服。在更衣室買了一瓶瓶裝牛奶,手扠著腰一口氣喝光。這也是錢湯的樂趣之一。",
+   "回家的路上,天空看得到星星。走路十分鐘的路,今晚感覺比平常短。我心想,明年也要時不時來錢湯。"
+  ],
+  "vocab": [
+   {
+    "word": "銭湯",
+    "reading": "せんとう",
+    "meaning": "公共澡堂、錢湯"
+   },
+   {
+    "word": "脱衣所",
+    "reading": "だついじょ",
+    "meaning": "更衣室"
+   },
+   {
+    "word": "湯船",
+    "reading": "ゆぶね",
+    "meaning": "浴缸、浴池"
+   },
+   {
+    "word": "湯気",
+    "reading": "ゆげ",
+    "meaning": "蒸氣、熱氣"
+   },
+   {
+    "word": "懐かしい",
+    "reading": "なつかしい",
+    "meaning": "令人懷念的"
+   },
+   {
+    "word": "温まる",
+    "reading": "あたたまる",
+    "meaning": "變暖和"
+   },
+   {
+    "word": "一気に",
+    "reading": "いっきに",
+    "meaning": "一口氣"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ことにする",
+   "explain": "表示說話者自己決定要做某件事。想說「我決定……」時使用,前面接動詞辭書形或否定形。",
+   "examples": [
+    {
+     "ja": "{今日|きょう}は{早|はや}く{寝|ね}ることにする。",
+     "zh": "我決定今天早點睡。"
+    },
+    {
+     "ja": "{毎朝|まいあさ}、{散歩|さんぽ}することにしました。",
+     "zh": "我決定每天早上散步。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "Why Do We Yawn When Others Do?",
+  "title_zh": "為什麼別人打哈欠,我們也會跟著打?",
+  "paragraphs": [
+   "You are sitting in a quiet meeting, and someone across the table lets out a big yawn. A few seconds later, you feel a strange pull in your own jaw, and before you can stop it, you are yawning too. It happens so often that most of us never stop to ask why. Yet scientists have been trying to explain this small habit for decades, and the answer is still not completely settled.",
+   "Let's start with the basics. A yawn is a deep breath with a wide-open mouth, usually followed by a slow breath out. For a long time, people believed that yawning helped us take in more oxygen when we were tired. It sounded reasonable, but experiments did not support it. In studies where people breathed air with extra oxygen, they yawned just as much as before.",
+   "Another idea is that yawning helps cool the brain. When we yawn, we stretch the jaw and draw in a lot of air, which may help move blood and lower the temperature of the head slightly. Some researchers found that people yawned less in very hot weather and more in mild weather, which fits this theory. Still, the evidence is limited, and not everyone agrees.",
+   "The contagious part is even more interesting. Contagious yawning appears in humans from about four or five years old, and it is also seen in chimpanzees and some dogs. Because of this, many scientists link it to empathy, the ability to feel what others feel. People often catch yawns more easily from friends and family than from strangers.",
+   "However, the connection with empathy is not perfect. Some studies found only a weak link between how empathetic a person is and how often they catch yawns. Other factors, such as how tired you are or how much attention you pay to the person yawning, seem to matter as well. In other words, the simple story of \"kind people yawn more\" is probably too simple to be true.",
+   "What is clear is how powerful the trigger can be. Just reading about yawning, or looking at a photo of someone yawning, can make you yawn. You may even have felt the urge while reading this article. If so, you have just done a small, harmless experiment on yourself, and the result supports the idea that yawning spreads easily through our minds.",
+   "Some researchers think that, long ago, shared yawning helped groups of animals stay alert together. If one member became sleepy or needed to wake up, a yawn could pass through the group and prepare everyone for action. This is only a guess, but it is a pleasant one, because it suggests that a simple yawn might be a quiet form of teamwork.",
+   "So the next time you catch a yawn from a coworker or a family member, you do not need to feel embarrassed. It may be a tiny sign that your brain is paying attention to the people around you. And if you want to test it, try watching a video of someone yawning for a minute. Chances are, you will be yawning before it ends."
+  ],
+  "vocab": [
+   {
+    "term": "contagious",
+    "meaning": "會傳染的、會感染的",
+    "example": "Her laughter was so contagious that everyone started smiling."
+   },
+   {
+    "term": "empathy",
+    "meaning": "同理心",
+    "example": "A good teacher shows empathy for students who are struggling."
+   },
+   {
+    "term": "settled",
+    "meaning": "已有定論的、解決的",
+    "example": "The question of who will lead the project is not settled yet."
+   },
+   {
+    "term": "support (a theory)",
+    "meaning": "支持(某個理論)",
+    "example": "The new data support the idea that sleep improves memory."
+   },
+   {
+    "term": "trigger",
+    "meaning": "觸發因素、導火線",
+    "example": "Strong coffee can be a trigger for headaches in some people."
+   },
+   {
+    "term": "stay alert",
+    "meaning": "保持警覺",
+    "example": "Drivers should take breaks to stay alert on long trips."
+   },
+   {
+    "term": "in other words",
+    "meaning": "換句話說",
+    "example": "He was late again; in other words, he did not respect our time."
+   },
+   {
+    "term": "chances are",
+    "meaning": "很有可能",
+    "example": "Chances are it will rain this afternoon, so take an umbrella."
+   }
+  ],
+  "summary": "打哈欠的原因至今沒有定論,「補充氧氣」的說法已被實驗否定,「幫大腦降溫」則還在討論中。哈欠會傳染,可能和同理心有關,但關聯並不強。也有人推測,這是群體動物一起保持警覺的古老機制。"
+ }
+}

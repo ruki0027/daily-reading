@@ -1,0 +1,122 @@
+{
+ "ja": {
+  "title": "こたつから{出|で}られない{冬|ふゆ}",
+  "title_zh": "鑽進被爐就出不來的冬天",
+  "paragraphs": [
+   "12{月|がつ}も{半|なか}ばを{過|す}ぎると、{朝|あさ}の{空気|くうき}は{急|きゅう}に{冷|つめ}たくなります。こんな{季節|きせつ}に{日本|にほん}の{家|いえ}で{人気|にんき}があるのが、こたつです。こたつは、{低|ひく}いテーブルに{布団|ふとん}をかけて、{中|なか}を{暖|あたた}める{道具|どうぐ}です。{足|あし}を{入|い}れると、じんわりと{体|からだ}が{温|あたた}かくなります。",
+   "こたつの{始|はじ}まりは、{室町時代|むろまちじだい}ごろだと{言|い}われています。{昔|むかし}は{炭|すみ}の{火|ひ}を{使|つか}っていたので、{火事|かじ}や{空気|くうき}の{汚|よご}れに{気|き}をつけなければなりませんでした。{今|いま}は{電気|でんき}のこたつが{普通|ふつう}になり、ずっと{安全|あんぜん}で{便利|べんり}になりました。",
+   "こたつのいいところは、{体|からだ}を{温|あたた}めるだけではありません。{部屋|へや}の{中|なか}でみんなが{同|おな}じ{場所|ばしょ}に{集|あつ}まるので、{自然|しぜん}に{会話|かいわ}が{増|ふ}えます。テーブルの{上|うえ}にはみかんを{置|お}いて、テレビを{見|み}ながら{食|た}べる。これは{多|おお}くの{人|ひと}が{思|おも}い{浮|う}かべる、{冬|ふゆ}の{風景|ふうけい}です。",
+   "ただし、こたつには{大|おお}きな{問題|もんだい}もあります。{長|なが}くいればいるほど、{出|で}たくなくなるのです。「お{茶|ちゃ}を{取|と}りに{行|い}きたいけれど、{寒|さむ}いから{行|い}きたくない」と{考|かんが}えているうちに、{眠|ねむ}くなってしまいます。{猫|ねこ}も{中|なか}に{入|はい}ったまま、なかなか{出|で}てきません。",
+   "でも、こたつで{寝|ね}るのはおすすめできません。{汗|あせ}をかいて{体|からだ}の{水分|すいぶん}が{減|へ}ったり、{風邪|かぜ}を{引|ひ}いたりすることがあるからです。{眠|ねむ}くなったら、{思|おも}い{切|き}って{布団|ふとん}に{移|うつ}りましょう。それが{一番|いちばん}{難|むずか}しいのですが (｀∀´)。"
+  ],
+  "translation": [
+   "12月過了一半之後，早晨的空氣一下子就變冷了。在這樣的季節，日本家庭裡很受歡迎的就是被爐。被爐是在矮桌上蓋一層棉被，讓裡面保持溫暖的用具。把腳伸進去，身體就會慢慢暖起來。",
+   "據說被爐大約起源於室町時代。以前用的是炭火，所以必須小心火災和空氣污濁。現在電被爐已經很普遍，安全又方便多了。",
+   "被爐的好處不只是讓身體暖和。因為大家會聚在房間裡的同一個地方，聊天的機會自然就變多了。桌上擺著橘子，一邊看電視一邊吃，這是很多人心目中的冬日景象。",
+   "不過，被爐也有一個大問題，就是待得越久，越不想出來。心裡想著「想去倒茶，可是好冷，不想去」，想著想著就睏了。貓咪也是鑽進去之後，就遲遲不肯出來。",
+   "可是，並不建議在被爐裡睡覺，因為可能會流汗造成身體水分流失，或是感冒。如果睏了，就下定決心移到被窩裡吧。雖然這才是最困難的一步 (｀∀´)。"
+  ],
+  "vocab": [
+   {
+    "word": "布団",
+    "reading": "ふとん",
+    "meaning": "棉被、被褥"
+   },
+   {
+    "word": "暖める",
+    "reading": "あたためる",
+    "meaning": "使（空間、空氣）變暖"
+   },
+   {
+    "word": "火事",
+    "reading": "かじ",
+    "meaning": "火災"
+   },
+   {
+    "word": "会話",
+    "reading": "かいわ",
+    "meaning": "對話、聊天"
+   },
+   {
+    "word": "風景",
+    "reading": "ふうけい",
+    "meaning": "風景、景象"
+   },
+   {
+    "word": "水分",
+    "reading": "すいぶん",
+    "meaning": "水分"
+   },
+   {
+    "word": "思い切って",
+    "reading": "おもいきって",
+    "meaning": "下定決心、乾脆"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ば〜ほど",
+   "explain": "表示「越～就越～」。前面用動詞或い形容詞的條件形，後面重複同一個詞的原形再加「ほど」，意思是某件事的程度加深，另一件事也跟著改變。",
+   "examples": [
+    {
+     "ja": "{日本語|にほんご}は{勉強|べんきょう}すればするほど、おもしろくなります。",
+     "zh": "日文越學越有趣。"
+    },
+    {
+     "ja": "{駅|えき}に{近|ちか}ければ{近|ちか}いほど、{家賃|やちん}が{高|たか}いです。",
+     "zh": "離車站越近，房租就越貴。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "Why Is the Night Sky Dark?",
+  "title_zh": "夜空為什麼是黑的？",
+  "paragraphs": [
+   "Step outside on a clear winter evening and look up. You will see a few bright stars, perhaps a planet, and a great deal of black space between them. Most of us accept this without a second thought. The sun has gone down, so of course the sky is dark. Yet for several centuries, this simple fact troubled some very clever people. If you follow their reasoning carefully, the darkness above your head turns out to be one of the most interesting clues we have about the universe.",
+   "Here is the problem. Imagine that the universe goes on forever, that it has always existed, and that stars are spread more or less evenly throughout it. In that case, no matter which direction you looked, your line of sight would eventually hit the surface of a star. It is a bit like standing in an enormous forest. Nearby you can see gaps between the trunks, but far enough away, one tree or another blocks every gap, and all you see is wood.",
+   "You might object that distant stars look much fainter than nearby ones, and you would be right. However, there are also far more of them. If you picture space as a series of thin shells around the Earth, like the layers of an onion, each more distant shell holds more stars. The extra number makes up for the weaker light from each one. Add enough shells together, and the whole night sky should shine about as brightly as the surface of the sun.",
+   "The astronomer Johannes Kepler was already thinking about this in the early 1600s, but the puzzle is usually named after Heinrich Olbers, a German doctor who studied the stars in his spare time. In 1823, Olbers suggested that clouds of gas and dust in space might be blocking the light. It sounds sensible, but it does not work. Over a very long period, the dust would absorb so much energy that it would heat up and start glowing just as brightly.",
+   "Surprisingly, one of the best early guesses came from a writer rather than a scientist. In 1848, Edgar Allan Poe, famous for his dark and mysterious stories, published a long essay about the cosmos called Eureka. In it, he proposed that the universe might not be old enough for light from the most distant regions to have reached us yet. He could not prove it, and few readers took the idea seriously, but he was pointing in the right direction.",
+   "Today we know that the observable universe has a limited history of roughly 13.8 billion years. Light travels incredibly fast, but not infinitely fast, so we can only see objects whose light has had time to arrive. There simply are not enough visible stars to fill every line of sight. Stars also do not shine forever. They are born, they use up their fuel, and they fade or explode, which further limits the total amount of light filling space.",
+   "There is one more piece to the story. The universe is expanding, and as light crosses that stretching space, its waves are stretched too. Some light that began as visible or ultraviolet reaches us as infrared or microwaves, which our eyes cannot detect. In fact, the sky really is glowing in every direction with faint radiation left over from the hot early universe. So the next time you look up, remember that the darkness is not just empty. It is telling you that the universe has a history."
+  ],
+  "vocab": [
+   {
+    "term": "without a second thought",
+    "meaning": "不假思索、毫不多想",
+    "example": "She lent me her umbrella without a second thought."
+   },
+   {
+    "term": "line of sight",
+    "meaning": "視線（從眼睛直直看出去的方向）",
+    "example": "A tall building was blocking my line of sight."
+   },
+   {
+    "term": "make up for",
+    "meaning": "彌補、抵銷",
+    "example": "He worked late to make up for the time he had lost."
+   },
+   {
+    "term": "in one's spare time",
+    "meaning": "在閒暇時間",
+    "example": "My father repairs old radios in his spare time."
+   },
+   {
+    "term": "absorb",
+    "meaning": "吸收",
+    "example": "Dark clothes absorb more heat than light ones."
+   },
+   {
+    "term": "use up",
+    "meaning": "用完、耗盡",
+    "example": "We used up all the eggs making the cake."
+   },
+   {
+    "term": "leftover",
+    "meaning": "殘留的、剩下的",
+    "example": "I had leftover soup for lunch today."
+   }
+  ],
+  "summary": "如果宇宙無限大、永遠存在，而且星星均勻分布，夜空應該到處都一樣明亮，這就是著名的「奧伯斯悖論」。現在我們知道，可觀測宇宙的歷史有限、恆星壽命有限，加上宇宙膨脹把光波拉長，所以夜空看起來是黑的。這片黑暗其實正說明了宇宙是有歷史的。"
+ }
+}

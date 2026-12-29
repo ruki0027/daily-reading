@@ -1,0 +1,135 @@
+{
+ "ja": {
+  "title": "{駅|えき}の{忘|わす}れ{物|もの}センター",
+  "title_zh": "車站的失物招領中心",
+  "paragraphs": [
+   "{大|おお}きな{駅|えき}には、{忘|わす}れ{物|もの}を{預|あず}かる{場所|ばしょ}があります。{電車|でんしゃ}の{中|なか}や{駅|えき}で{見|み}つかった{物|もの}が、ここに{集|あつ}まります。{毎日|まいにち}、とてもたくさんの{物|もの}が{届|とど}きます。{傘|かさ}、{財布|さいふ}、{携帯電話|けいたいでんわ}、{手袋|てぶくろ}など、{種類|しゅるい}はさまざまです。",
+   "{一番|いちばん}{多|おお}いのは、{傘|かさ}だと{言|い}われています。{雨|あめ}の{日|ひ}に{電車|でんしゃ}に{乗|の}って、{降|お}りるときに{忘|わす}れてしまう{人|ひと}が{多|おお}いのです。{晴|は}れた{日|ひ}には{傘|かさ}のことを{忘|わす}れやすいので、{天気|てんき}が{変|か}わった{日|ひ}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}です。{冬|ふゆ}は、{手袋|てぶくろ}やマフラーのような{物|もの}も{増|ふ}えます。",
+   "{忘|わす}れ{物|もの}が{届|とど}くと、{係|かかり}の{人|ひと}がまず{中身|なかみ}を{確認|かくにん}します。{財布|さいふ}や{携帯電話|けいたいでんわ}のような{大切|たいせつ}な{物|もの}は、{持|も}ち{主|ぬし}を{探|さが}す{手|て}がかりがないか、{丁寧|ていねい}に{調|しら}べます。それから、{物|もの}の{特徴|とくちょう}を{紙|かみ}に{書|か}いて、{番号|ばんごう}をつけて{棚|たな}に{置|お}きます。",
+   "{持|も}ち{主|ぬし}が{取|と}りに{来|き}たときは、{名前|なまえ}や{物|もの}の{特徴|とくちょう}を{聞|き}いて、{本当|ほんとう}にその{人|ひと}の{物|もの}かどうかを{確|たし}かめます。{財布|さいふ}なら、{中|なか}に{入|はい}っているカードや{お金|かね}の{額|がく}を{聞|き}くこともあります。{間違|まちが}いがなければ、{書類|しょるい}に{名前|なまえ}を{書|か}いて、{物|もの}を{返|かえ}します。",
+   "{日本|にほん}では、{忘|わす}れ{物|もの}が{戻|もど}ってくることが{多|おお}いと{言|い}われています。{外国|がいこく}から{来|き}た{人|ひと}が、{財布|さいふ}が{戻|もど}ってきて{驚|おどろ}いたという{話|はなし}も、よく{聞|き}きます。{見|み}つけた{人|ひと}が{駅員|えきいん}さんや{警察|けいさつ}に{届|とど}ける{習慣|しゅうかん}が、{社会|しゃかい}に{根付|ねづ}いているからでしょう。",
+   "{もし|もし}{電車|でんしゃ}で{何|なに}かを{忘|わす}れたら、{慌|あわ}てないで{駅員|えきいん}さんに{聞|き}いてみてください。{降|お}りた{駅|えき}や{電車|でんしゃ}の{時間|じかん}、{物|もの}の{色|いろ}や{形|かたち}を{伝|つた}えると、{探|さが}しやすくなります。{小|ちい}さな{親切|しんせつ}が{集|あつ}まって、{忘|わす}れ{物|もの}センターは{今日|きょう}も{静|しず}かに{動|うご}いています。"
+  ],
+  "translation": [
+   "大型車站裡有專門保管失物的地方。電車裡或車站裡找到的東西都會集中到這裡。每天都有非常多東西送來，有雨傘、錢包、手機、手套等等，種類五花八門。",
+   "一般認為最多的是雨傘。下雨天搭電車，下車時忘記帶走的人很多。天氣放晴後又容易忘了傘的存在，所以天氣變化的日子特別需要注意。到了冬天，手套和圍巾之類的東西也會變多。",
+   "失物送到之後，工作人員會先確認內容物。像錢包或手機這類重要的東西，會仔細檢查有沒有能找到失主的線索。接著把物品的特徵寫在紙上，編上號碼後放到架子上。",
+   "失主來領取時，會詢問姓名和物品的特徵，確認是不是真的是那個人的東西。如果是錢包，有時也會問裡面的卡片和金額。確認無誤後，在文件上簽名，就能把東西領回去。",
+   "據說在日本，失物回到失主手上的情況很多。常聽到外國來的人因為錢包失而復得而驚訝的故事。這大概是因為撿到東西的人會送交站務員或警察的習慣，已經在社會中扎根了。",
+   "如果你在電車上忘了東西，別慌張，試著問問站務員。告訴他們下車的車站、電車的時間，以及東西的顏色和形狀，會比較容易找到。許多小小的善意匯集起來，失物招領中心今天也靜靜地運作著。"
+  ],
+  "vocab": [
+   {
+    "word": "忘れ物",
+    "reading": "わすれもの",
+    "meaning": "遺忘的東西、失物"
+   },
+   {
+    "word": "預かる",
+    "reading": "あずかる",
+    "meaning": "保管、代為保管"
+   },
+   {
+    "word": "届く",
+    "reading": "とどく",
+    "meaning": "送到、送達"
+   },
+   {
+    "word": "持ち主",
+    "reading": "もちぬし",
+    "meaning": "失主、物主"
+   },
+   {
+    "word": "確認",
+    "reading": "かくにん",
+    "meaning": "確認"
+   },
+   {
+    "word": "特徴",
+    "reading": "とくちょう",
+    "meaning": "特徵"
+   },
+   {
+    "word": "習慣",
+    "reading": "しゅうかん",
+    "meaning": "習慣"
+   },
+   {
+    "word": "慌てる",
+    "reading": "あわてる",
+    "meaning": "慌張"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜と言われている",
+   "explain": "表示「一般認為～」「據說～」，用來陳述社會上普遍的說法，而不是自己的意見。前面接普通形。",
+   "examples": [
+    {
+     "ja": "この{店|みせ}のパンは{町|まち}で{一番|いちばん}おいしいと{言|い}われている。",
+     "zh": "據說這家店的麵包是鎮上最好吃的。"
+    },
+    {
+     "ja": "{日本|にほん}は{安全|あんぜん}な{国|くに}だと{言|い}われている。",
+     "zh": "一般認為日本是個安全的國家。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Quiet Art of Folding a Map",
+  "title_zh": "摺地圖的安靜學問",
+  "paragraphs": [
+   "Most of us have not opened a paper map in years. Our phones tell us where to turn, how long it will take, and even where the traffic is worst. Yet if you have ever tried to refold an old road map, you probably remember the frustration: no matter how carefully you work, it never seems to go back into its original shape. It turns out that this small annoyance has attracted the attention of mathematicians and engineers.",
+   "The problem is that a normal road map is folded in a zigzag pattern in one direction and then again in the other. Each fold has to go the opposite way from its neighbor, which means that a single mistake can ruin the whole pattern. People tend to fold maps by instinct, and instinct usually produces a crumpled mess. The original design, however, only works if every crease goes exactly where the manufacturer intended.",
+   "In 1970, a Japanese astrophysicist named Koryo Miura developed a different way of folding flat sheets. His pattern is made of parallelograms rather than rectangles, and its creases are slightly tilted. When you push on two opposite corners of the sheet, the whole thing collapses in a single smooth movement. Pull the same corners apart, and it opens again just as easily, with no tangled folds in between.",
+   "What makes the Miura fold so useful is that it needs very little effort. Because every crease moves at the same time, you do not have to fold each one separately. This property made it attractive for space engineering. Researchers imagined using it to pack large solar panels into a small space for a rocket launch, and then unfolding them in orbit with a simple pull.",
+   "In 1995, a Japanese satellite carried a test of this idea into space, and the panels opened as planned. Since then, similar folding patterns have been studied for other purposes, such as emergency shelters, medical devices, and even packaging. The same geometry that helps a satellite spread its wings could, in theory, help a tent open in seconds after a disaster.",
+   "Closer to home, the Miura fold has also been used to design real paper maps. A map folded this way can be opened by pulling just two corners, and closed again by pushing them together. You can do it with one hand while standing on a windy street, which is a real advantage if you are lost and your phone has run out of battery.",
+   "Of course, the pattern is not perfect. The special shape means that the finished folded map is a little thicker than a traditional one, and printing it requires more careful work. Some people also find that the creases wear out faster, because they bend in both directions over time. As a result, the design has not completely replaced the old zigzag map, which is still cheaper and familiar to most readers.",
+   "Still, there is something satisfying about the idea. A problem that annoys almost everyone on a long car trip turned out to connect with satellites, shelters, and mathematics. Next time you find yourself fighting with a crumpled sheet of paper, you might remember that smart people have spent years thinking about exactly the same trouble. And if nothing else, it is a good reason to be a little more patient with yourself."
+  ],
+  "vocab": [
+   {
+    "term": "crumpled",
+    "meaning": "皺巴巴的、揉皺的",
+    "example": "He pulled a crumpled receipt out of his pocket."
+   },
+   {
+    "term": "crease",
+    "meaning": "摺痕",
+    "example": "Press down firmly to make a sharp crease in the paper."
+   },
+   {
+    "term": "by instinct",
+    "meaning": "憑直覺、本能地",
+    "example": "She packed her bag by instinct, without making a list."
+   },
+   {
+    "term": "collapse",
+    "meaning": "摺疊起來、倒塌",
+    "example": "The tent can collapse into a bag the size of a book."
+   },
+   {
+    "term": "in orbit",
+    "meaning": "在軌道上",
+    "example": "The new satellite will be in orbit by the end of the year."
+   },
+   {
+    "term": "in theory",
+    "meaning": "理論上",
+    "example": "In theory, the trip should take two hours, but traffic is heavy."
+   },
+   {
+    "term": "run out of",
+    "meaning": "用完、耗盡",
+    "example": "My phone ran out of battery just when I needed the map."
+   },
+   {
+    "term": "as a result",
+    "meaning": "因此、結果",
+    "example": "It rained all day, and as a result, the game was cancelled."
+   }
+  ],
+  "summary": "一般摺不回去的公路地圖，其實是因為摺痕必須一正一反、容不得出錯。日本天文物理學者三浦公亮設計了「三浦摺疊」，只要拉開或推攏兩個對角就能展開與收合，後來還用在太空衛星的太陽能板上。這種摺法雖然有些缺點，但說明了一個小煩惱也能連結到大學問。"
+ }
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-12</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-12</h1>
+
+<section>
+  <h2 class="ja">駅の小さな<ruby>本棚<rt>ほんだな</rt></ruby></h2>
+  <p class="sub">車站裡的小書櫃 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">私は毎朝、家の<ruby>近<rt>ちか</rt></ruby>くの駅から電車に<ruby>乗<rt>の</rt></ruby>ります。<ruby>先月<rt>せんげつ</rt></ruby>、その駅の<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に、小さな本棚ができました。木でできた古い<ruby>棚<rt>たな</rt></ruby>で、高さは私の<ruby>胸<rt>むね</rt></ruby>ぐらいです。上には「<ruby>自由<rt>じゆう</rt></ruby>に持って<ruby>帰<rt>かえ</rt></ruby>ってください」と書いた<ruby>紙<rt>かみ</rt></ruby>が<ruby>貼<rt>は</rt></ruby>ってありました。</p><details class="tr"><summary>中文</summary><p>我每天早上都從家附近的車站搭電車。上個月，那個車站的剪票口旁邊多了一個小小的書櫃。那是用木頭做的舊架子，高度大概到我的胸口。上面貼了一張紙，寫著「請自由帶回家」。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>最初<rt>さいしょ</rt></ruby>は、だれも本に<ruby>触<rt>さわ</rt></ruby>りませんでした。<ruby>急<rt>いそ</rt></ruby>いでいる人ばかりで、立ち<ruby>止<rt>ど</rt></ruby>まる時間がないのでしょう。でも<ruby>一週間<rt>いっしゅうかん</rt></ruby>ぐらいたつと、棚の本が少しずつ<ruby>変<rt>か</rt></ruby>わっていることに<ruby>気<rt>き</rt></ruby>づきました。<ruby>小説<rt>しょうせつ</rt></ruby>や<ruby>料理<rt>りょうり</rt></ruby>の本、子どもの<ruby>絵本<rt>えほん</rt></ruby>まで、いろいろな本が<ruby>並<rt>なら</rt></ruby>ぶようになったのです。</p><details class="tr"><summary>中文</summary><p>一開始，沒有人去碰那些書。來來往往的都是趕時間的人，大概是沒有停下腳步的時間吧。不過大約過了一個星期，我發現架上的書一點一點在變。小說、料理書，甚至兒童繪本，各式各樣的書開始排在架上了。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">ある日、私は<ruby>旅行<rt>りょこう</rt></ruby>の本を<ruby>一冊<rt>いっさつ</rt></ruby><ruby>借<rt>か</rt></ruby>りて帰りました。ページの<ruby>間<rt>あいだ</rt></ruby>には、前の持ち<ruby>主<rt>ぬし</rt></ruby>が書いた小さなメモがありました。「この町のパン<ruby>屋<rt>や</rt></ruby>さんは、朝<ruby>七時<rt>しちじ</rt></ruby>にあきます。おすすめはメロンパンです」。私は思わず<ruby>笑<rt>わら</rt></ruby>ってしまいました。</p><details class="tr"><summary>中文</summary><p>有一天，我借了一本旅遊書回家。書頁之間夾著前一位主人寫的小紙條：「這個鎮上的麵包店早上七點開門。推薦菠蘿麵包。」我忍不住笑了出來。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja"><ruby>三日後<rt>みっかご</rt></ruby>、私は読み<ruby>終<rt>お</rt></ruby>わった本を棚に<ruby>戻<rt>もど</rt></ruby>しました。そして、自分のメモを<ruby>一枚<rt>いちまい</rt></ruby>はさみました。「駅の<ruby>東口<rt>ひがしぐち</rt></ruby>の近くに、小さな<ruby>公園<rt>こうえん</rt></ruby>があります。<ruby>春<rt>はる</rt></ruby>は<ruby>桜<rt>さくら</rt></ruby>がきれいです」。だれが読むか分かりませんが、なんだかうれしい<ruby>気持<rt>きも</rt></ruby>ちになりました。</p><details class="tr"><summary>中文</summary><p>三天後，我把看完的書放回架上，還夾了一張自己寫的紙條：「車站東口附近有一座小公園。春天的櫻花很漂亮。」雖然不知道會是誰來讀，但心裡不知怎麼的暖暖的。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">今では、朝の駅で本棚の前に立つのが私の<ruby>楽<rt>たの</rt></ruby>しみです。知らない人と話さなくても、本とメモを<ruby>通<rt>とお</rt></ruby>して、<ruby>静<rt>しず</rt></ruby>かにつながっている気がします。今日はどんな本があるでしょうか。電車が来るまで、少しだけ見てみようと思います。</p><details class="tr"><summary>中文</summary><p>現在，早上站在車站的書櫃前，成了我的小樂趣。就算不和陌生人說話，也覺得透過書和紙條，大家靜靜地連在一起。今天會有什麼書呢？在電車來之前，我想稍微看一下。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">改札</td><td>かいさつ</td><td>剪票口、驗票閘門</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">棚</td><td>たな</td><td>架子、層架</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">立ち止まる</td><td>たちどまる</td><td>停下腳步</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">気づく</td><td>きづく</td><td>注意到、察覺</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">並ぶ</td><td>ならぶ</td><td>排列、排隊</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">思わず</td><td>おもわず</td><td>不由自主地、忍不住</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">つながる</td><td>つながる</td><td>相連、有所連結</td></tr></table>
+  <h3>文法：<span class="ja">〜ようになる</span></h3>
+  <div class="card"><p>表示變化的句型，意思是「變得會～」、「開始～」。接在動詞辭書形後面，表示原本不是這樣，後來狀態或習慣改變了；接可能形（例如「できる」「話せる」）時，表示「變得能夠做到～」。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja"><ruby>最近<rt>さいきん</rt></ruby>、毎朝<ruby>走<rt>はし</rt></ruby>るようになりました。</span><br><small>最近我開始每天早上跑步了。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>日本語<rt>にほんご</rt></ruby>で<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>ができるようになりました。</span><br><small>我已經能用日文進行簡單的對話了。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Bicycle&#x27;s Long Road to Becoming Simple</h2>
+  <p class="sub">腳踏車漫長的「變簡單」之路 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Today, a bicycle looks like the most natural thing in the world: two wheels, a frame, a chain, and a pair of pedals. But it took nearly seventy years of trial and error to reach that simple shape. Many early inventors were not trying to build a bicycle at all. They were trying to solve a practical problem, such as how to travel faster without a horse. Looking back, each strange experiment taught the next person something useful, and that slow chain of small lessons is what makes the story worth telling.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The story usually begins in 1817, when a German inventor named Karl von Drais built a wooden machine with two wheels in a line. It had no pedals. Riders sat on a small seat and pushed their feet against the ground, almost like a long, fast walk. People called it a running machine, and it became a fashionable toy for a short time. It was hard to ride on bumpy roads, though, and some towns even banned it from sidewalks. Still, the basic idea of balancing on two wheels had finally appeared.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Pedals came several decades later. In the 1860s, French workshops began selling machines with pedals attached directly to the front wheel. They were heavy, and the wooden wheels with iron rims made the ride so rough that people nicknamed them boneshakers. To go faster, makers kept enlarging the front wheel, because one turn of the pedals carried the rider farther. By the 1870s this led to the famous penny-farthing, with a giant front wheel and a tiny rear one. It looked impressive, but a fall from that height could be dangerous.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">The real breakthrough arrived in the 1880s. An English maker named John Kemp Starley introduced the Rover safety bicycle in 1885. Its two wheels were nearly the same size, and a chain connected the pedals to the rear wheel. Because the gearing did the work, the wheels no longer needed to be huge. The rider sat low, close to the ground, and could stop with both feet within reach. Suddenly cycling felt safe and sensible rather than daring. Many historians say the basic design of that machine is still the one we use today.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Another important step came in 1888, when a Scottish veterinarian named John Boyd Dunlop developed an air-filled rubber tire. The story goes that he wanted to make his young son&#x27;s tricycle more comfortable on rough ground. Air tires absorbed bumps far better than solid rubber, and they also reduced resistance, so riders moved faster with less effort. Racing cyclists quickly noticed the advantage, and soon almost every bicycle used pneumatic tires. It is a nice reminder that a big improvement can come from a small, personal problem.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">By the 1890s, the bicycle had left the world of wealthy hobbyists and entered everyday life. Workers rode to factories, doctors visited patients, and families explored the countryside on weekends. For many women, it was a new form of freedom, because they could travel alone without waiting for a carriage or a train. Some people complained that this was improper, but the habit spread anyway. Fashion also adapted, with shorter skirts and more practical clothing. A machine that began as a toy was quietly changing how ordinary people lived.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Taiwan has its own place in this story. Since the late twentieth century, the island has become one of the world&#x27;s leading centers for high-quality bicycle manufacturing, with well-known companies based in the Taichung area. Factories there have specialized in lightweight frames made of aluminum and carbon fiber, and many famous foreign brands rely on them. For visitors, cycling around the island has also become a popular way to see the coast and mountains. In that sense, the old machine is still finding new roads.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">Looking at this long road, one lesson stands out. The bicycle did not become great because someone had a perfect idea on the first day. It improved through many small changes: a seat, then pedals, then a chain, then an air-filled tire. Each version was a little better than the one before, and each inventor borrowed from earlier mistakes. The next time you ride one, notice how simple it feels. Behind that simplicity are generations of people who kept asking a modest question: how can this be a little easier?</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>trial and error</b></td><td>反覆試錯、摸索嘗試</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>She learned to bake bread through trial and error.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>fashionable</b></td><td>流行的、時髦的</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>Small cafes with plants became fashionable in the neighborhood.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>rough</b></td><td>粗糙的、顛簸的</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The boat ride was rough because of the strong wind.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>breakthrough</b></td><td>突破、重大進展</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The team finally made a breakthrough after months of testing.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>absorb</b></td><td>吸收、緩衝（衝擊）</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Good running shoes absorb some of the impact on your knees.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>resistance</b></td><td>阻力、抵抗</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Wind resistance makes it harder to cycle fast.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>rely on</b></td><td>依賴、仰賴</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Many small shops rely on local customers.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">這篇文章從 1817 年沒有踏板的「跑步機器」說起，一路談到踏板、大輪腳踏車、鏈條安全車與充氣輪胎，說明腳踏車是靠許多小改良才變成今天的樣子。後半段提到腳踏車如何改變一般人的生活，也介紹了台灣在自行車製造上的地位。結論是：看似簡單的東西，背後常是很多人一點一點讓它變得更容易。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

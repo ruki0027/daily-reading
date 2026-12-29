@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-23</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-23</h1>
+
+<section>
+  <h2 class="ja"><ruby>障子<rt>しょうじ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>光<rt>ひかり</rt></ruby></h2>
+  <p class="sub">穿過拉門紙的光 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">日本の家には、障子という<ruby>白<rt>しろ</rt></ruby>い<ruby>紙<rt>かみ</rt></ruby>を<ruby>貼<rt>は</rt></ruby>った<ruby>戸<rt>と</rt></ruby>があります。木の<ruby>枠<rt>わく</rt></ruby>に<ruby>和紙<rt>わし</rt></ruby>を貼ったもので、<ruby>部屋<rt>へや</rt></ruby>と部屋の<ruby>間<rt>あいだ</rt></ruby>や、<ruby>窓<rt>まど</rt></ruby>の<ruby>内側<rt>うちがわ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われています。<ruby>冬<rt>ふゆ</rt></ruby>の朝、この障子を<ruby>開<rt>あ</rt></ruby>けなくても、部屋はふんわりと<ruby>明<rt>あか</rt></ruby>るくなります。</p><details class="tr"><summary>中文</summary><p>日本的家裡有一種叫「障子」的門，是在木框上貼白色和紙做成的。它被用在房間與房間之間，或是窗戶的內側。冬天的早晨，就算不把這扇障子打開，房間也會變得柔和明亮。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>秘密<rt>ひみつ</rt></ruby>は和紙の<ruby>作<rt>つく</rt></ruby>りにあります。和紙は木の<ruby>皮<rt>かわ</rt></ruby>の<ruby>繊維<rt>せんい</rt></ruby>でできていて、<ruby>細<rt>ほそ</rt></ruby>い繊維がたくさん<ruby>絡<rt>から</rt></ruby>み<ruby>合<rt>あ</rt></ruby>っています。<ruby>太陽<rt>たいよう</rt></ruby>の光がそこを通るとき、光はあちこちに<ruby>散<rt>ち</rt></ruby>らばって、やわらかくなります。だから、<ruby>強<rt>つよ</rt></ruby>い日でも<ruby>眩<rt>まぶ</rt></ruby>しくありません。</p><details class="tr"><summary>中文</summary><p>祕密在於和紙的構造。和紙是用樹皮的纖維做成的，許多細細的纖維互相交纏。陽光穿過這裡時，光線會向四面八方散開，變得柔和。所以即使是強烈的日照也不會刺眼。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">障子には、光のほかにも<ruby>良<rt>よ</rt></ruby>いところがあります。紙の間には小さな<ruby>空気<rt>くうき</rt></ruby>の<ruby>層<rt>そう</rt></ruby>があるので、<ruby>冷<rt>つめ</rt></ruby>たい空気が入りにくくなります。また、<ruby>湿気<rt>しっけ</rt></ruby>が多いときは紙が<ruby>水分<rt>すいぶん</rt></ruby>を<ruby>吸<rt>す</rt></ruby>い、<ruby>乾燥<rt>かんそう</rt></ruby>しているときは水分を出すと言われています。<ruby>昔<rt>むかし</rt></ruby>の人は、<ruby>自然<rt>しぜん</rt></ruby>の<ruby>材料<rt>ざいりょう</rt></ruby>で<ruby>上手<rt>じょうず</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らしていたのです。</p><details class="tr"><summary>中文</summary><p>障子除了光線之外，還有其他優點。紙與紙之間有一層小小的空氣層，所以冷空氣不容易進來。另外，據說濕氣重的時候紙會吸收水分，乾燥的時候又會釋出水分。以前的人就是這樣用天然材料巧妙地生活。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">障子の紙は、<ruby>年末<rt>ねんまつ</rt></ruby>に<ruby>張<rt>は</rt></ruby>り<ruby>替<rt>か</rt></ruby>える家もあります。古い紙をはがして、新しい白い紙を貼ると、部屋が<ruby>一段<rt>いちだん</rt></ruby>と明るくなります。小さい子どもがいる家では、<ruby>指<rt>ゆび</rt></ruby>で<ruby>穴<rt>あな</rt></ruby>を開けてしまうこともあります。それも<ruby>家族<rt>かぞく</rt></ruby>の思い出になります。</p><details class="tr"><summary>中文</summary><p>有些人家會在年底更換障子的紙。撕掉舊紙、貼上新的白紙後，房間會變得更明亮。有小孩的家庭，有時小孩會用手指戳出洞來，這也會成為家人的回憶。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja"><ruby>最近<rt>さいきん</rt></ruby>は、<ruby>破<rt>やぶ</rt></ruby>れにくいプラスチックの紙を使った障子も<ruby>増<rt>ふ</rt></ruby>えています。でも、<ruby>本物<rt>ほんもの</rt></ruby>の和紙の光は、やはり<ruby>特別<rt>とくべつ</rt></ruby>です。外の木の<ruby>影<rt>かげ</rt></ruby>がゆっくり<ruby>揺<rt>ゆ</rt></ruby>れるのを、部屋の中から<ruby>静<rt>しず</rt></ruby>かに見ていると、<ruby>心<rt>こころ</rt></ruby>も<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いてきます。<ruby>皆<rt>みな</rt></ruby>さんの家の窓は、どんな光を入れていますか。</p><details class="tr"><summary>中文</summary><p>最近，使用不易破的塑膠紙做成的障子也變多了。不過真正和紙透出的光，果然還是很特別。從房間裡靜靜看著外面樹影慢慢搖晃，心情也會跟著平靜下來。大家家裡的窗戶，讓什麼樣的光進來呢？</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">障子</td><td>しょうじ</td><td>拉門紙窗（木框貼和紙的隔間門）</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">和紙</td><td>わし</td><td>和紙，日本傳統紙</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">繊維</td><td>せんい</td><td>纖維</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">眩しい</td><td>まぶしい</td><td>刺眼的</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">湿気</td><td>しっけ</td><td>濕氣</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">張り替える</td><td>はりかえる</td><td>重新貼上、換新</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">落ち着く</td><td>おちつく</td><td>冷靜下來、安定</td></tr></table>
+  <h3>文法：<span class="ja">〜ので（原因・理由）</span></h3>
+  <div class="card"><p>表示客觀的原因或理由，語氣比「から」柔和，常用於說明事實或禮貌的場合。前面接普通形，名詞和な形容詞則用「〜なので」。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">雨が<ruby>降<rt>ふ</rt></ruby>っているので、家にいます。</span><br><small>因為在下雨，所以待在家裡。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">今日は<ruby>日曜日<rt>にちようび</rt></ruby>なので、駅は静かです。</span><br><small>因為今天是星期日，所以車站很安靜。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Do Zebra Crossings Look Like That?</h2>
+  <p class="sub">斑馬線為什麼長那樣？ &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Most of us cross the street without thinking about the white stripes under our feet. Yet those stripes, known as a zebra crossing in many countries, are the result of decades of trial and error. The idea is simple: mark a place where drivers expect people to walk, and make it visible from far away.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The first marked crossings in Britain appeared in the 1930s, when cars were becoming common and accidents were rising. Early versions used metal studs or simple lines, but drivers often missed them. In 1951, a new design with bold black and white bands was introduced, and a newspaper reportedly joked that it looked like the animal. The name stuck, and it is still used today.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Why stripes, though? The answer lies in how our eyes work. High contrast patterns are easy for the brain to notice, especially against dark asphalt. A driver can spot white bars from a long distance, even in rain or at dusk. Plain white paint on grey road would blend in much more easily, particularly when the surface is wet.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">The direction of the stripes matters too. Most crossings use bars that run parallel to the traffic, so a driver sees a series of wide white bands approaching. This layout also leaves gaps where tires normally roll, which means the paint wears out more slowly. Cities save money because they do not need to repaint as often, and the markings stay grippy for walkers.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Not every country uses the same style. Some places prefer a ladder pattern, with two thick lines and bars between them. Others use two simple parallel lines, and in a few cities you will find colourful designs painted by local artists. Researchers have tested many of these, and the results are mixed: attractive crossings can attract attention, but too much decoration may confuse drivers.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Technology is changing the story as well. Some crossings now include lights built into the road, which flash when someone steps onto the stripes. Others use sensors that detect people waiting and warn approaching cars. These systems are expensive, so they appear mainly near schools and busy intersections, where the risk is highest.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Even so, the humble striped crossing remains one of the most successful pieces of street design ever made. It costs very little, needs no electricity, and works in almost any weather. It also teaches a social rule without a single word: here, people come first. That quiet message is perhaps why the design has barely changed in over seventy years.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">Next time you cross the road, take a moment to look down. Those stripes were chosen by engineers, tested by drivers, and refined by weather and time. They may look ordinary, but each bar is doing a small, useful job to keep everyone safe on the way home.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>trial and error</b></td><td>反覆試驗、摸索嘗試</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>She learned to bake bread through trial and error.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>high contrast</b></td><td>高對比的</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>The sign uses high contrast colours so it is easy to read.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>blend in</b></td><td>融入、不顯眼</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The grey cat blended in with the stone wall.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>parallel to</b></td><td>與……平行</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The railway runs parallel to the river.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>wear out</b></td><td>磨損、用壞</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>These shoes will wear out quickly if you run in them daily.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>grippy</b></td><td>抓地力好的、防滑的</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>The new tires feel much more grippy on wet roads.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>refine</b></td><td>改良、精進</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>The team continued to refine the design after each test.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>humble</b></td><td>不起眼的、樸素的</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>It was a humble tool, but it solved the problem.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">斑馬線源自英國 1930 年代，黑白粗條紋對比強烈，駕駛從遠處就能看見，也讓輪胎經過的地方留有空隙而較不易磨損。各國樣式不同，現在也出現嵌入燈光與感應器的新設計，但這個簡單的設計七十多年來幾乎沒變。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

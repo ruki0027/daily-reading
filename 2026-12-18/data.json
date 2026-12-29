@@ -1,0 +1,122 @@
+{
+ "ja": {
+  "title": "{庭|にわ}の{飛|と}び{石|いし}",
+  "title_zh": "庭院裡的踏腳石",
+  "paragraphs": [
+   "{日本|にほん}の{庭|にわ}を{歩|ある}くと、{地面|じめん}に{平|たい}らな{石|いし}が{並|なら}んでいるのをよく{見|み}ます。これは「{飛|と}び{石|いし}」と{呼|よ}ばれています。{靴|くつ}や{着物|きもの}が{汚|よご}れないように{置|お}かれた{石|いし}ですが、{役目|やくめ}はそれだけではありません。",
+   "{飛|と}び{石|いし}は、{茶道|さどう}と{一緒|いっしょ}に{広|ひろ}まったと{言|い}われています。お{客|きゃく}さんは{茶室|ちゃしつ}へ{行|い}く{前|まえ}に、{露地|ろじ}という{小|ちい}さな{庭|にわ}を{通|とお}ります。そこで{石|いし}を{一|ひと}つずつ{踏|ふ}みながら、{忙|いそが}しい{毎日|まいにち}のことを{少|すこ}しずつ{忘|わす}れていくのです。",
+   "おもしろいのは、{石|いし}の{並|なら}べ{方|かた}です。まっすぐではなく、{少|すこ}し{左|ひだり}や{右|みぎ}にずれていることが{多|おお}いです。{歩|ある}く{人|ひと}は{足元|あしもと}に{気|き}をつけるので、{自然|しぜん}にゆっくり{進|すす}むようになります。",
+   "ところどころに、ほかより{大|おお}きい{石|いし}が{置|お}いてあることもあります。そこは{立|た}ち{止|ど}まるための{場所|ばしょ}です。{顔|かお}を{上|あ}げると、きれいな{木|き}や{古|ふる}い{灯籠|とうろう}が{見|み}えるように{考|かんが}えられています。{石|いし}が「ここで{見|み}てください」と{静|しず}かに{教|おし}えてくれるわけです。",
+   "{私|わたし}たちはいつも、できるだけ{早|はや}く{目的地|もくてきち}に{着|つ}こうとします。でも、たまには{遠回|とおまわ}りをしたり、{途中|とちゅう}で{止|と}まったりするのもいいですね。{今度|こんど}{庭|にわ}に{行|い}ったら、{景色|けしき}だけでなく、{足|あし}の{下|した}の{石|いし}もよく{見|み}てみてください。"
+  ],
+  "translation": [
+   "走在日本的庭園裡，常常會看到地上排著一塊塊平坦的石頭，這叫做「飛石」，也就是踏腳石。它是為了不讓鞋子和和服弄髒而鋪設的，不過它的作用可不只如此。",
+   "據說飛石是隨著茶道一起普及開來的。客人前往茶室之前，會先穿過一座叫做「露地」的小庭院。在那裡一步一步踩著石頭，慢慢把忙碌的日常拋到腦後。",
+   "有趣的是石頭的排法。它們往往不是一直線，而是稍微往左或往右錯開。走路的人得留意腳下，自然而然就會放慢腳步。",
+   "有些地方還會放一塊比其他石頭更大的石頭，那是讓人停下腳步的位置。設計上讓你一抬頭，就能看到漂亮的樹木或古老的石燈籠。等於是石頭在悄悄告訴你「請在這裡欣賞」。",
+   "我們總是想盡快抵達目的地。不過偶爾繞個遠路、在途中停一停，也很不錯呢。下次去庭園的時候，除了風景，也請好好看看腳下的石頭吧 (´▽｀)"
+  ],
+  "vocab": [
+   {
+    "word": "地面",
+    "reading": "じめん",
+    "meaning": "地面"
+   },
+   {
+    "word": "役目",
+    "reading": "やくめ",
+    "meaning": "作用、任務"
+   },
+   {
+    "word": "広まる",
+    "reading": "ひろまる",
+    "meaning": "普及、傳開"
+   },
+   {
+    "word": "足元",
+    "reading": "あしもと",
+    "meaning": "腳下、腳邊"
+   },
+   {
+    "word": "立ち止まる",
+    "reading": "たちどまる",
+    "meaning": "停下腳步"
+   },
+   {
+    "word": "目的地",
+    "reading": "もくてきち",
+    "meaning": "目的地"
+   },
+   {
+    "word": "遠回り",
+    "reading": "とおまわり",
+    "meaning": "繞遠路"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ないように",
+   "explain": "接在動詞ない形後面，表示「為了不要～」「以免～」，用來說明做某件事的目的是避免某種狀況發生。",
+   "examples": [
+    {
+     "ja": "{忘|わす}れないように、メモをしておきます。",
+     "zh": "為了避免忘記，我先記下來。"
+    },
+    {
+     "ja": "{風邪|かぜ}をひかないように、{暖|あたた}かくして{寝|ね}てください。",
+     "zh": "睡覺時請注意保暖，以免感冒。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Lines in the Sand That Became the Barcode",
+  "title_zh": "沙灘上畫出的條紋，後來成了條碼",
+  "paragraphs": [
+   "Every day, millions of products slide past a small red light and make a cheerful beep. We rarely think about it, unless the machine refuses to cooperate and a tired cashier has to type in a long number by hand. Yet the humble barcode has a surprisingly human story. It involves an overheard conversation, a stubborn young inventor, a day at the beach, and a wait of more than twenty years before the world was finally ready for the idea. It is a good reminder that useful inventions do not always succeed right away.",
+   "The story begins in Philadelphia in the late 1940s. A graduate student named Bernard Silver reportedly overheard the head of a local food chain asking a university dean for help. The business owner wanted a system that could capture product information automatically at the checkout. Long lines and slow counting were costing stores time and money. The dean was not interested in the project, but Silver was curious. He mentioned it to his friend Joseph Woodland, who had a talent for solving practical problems and was not afraid of a strange challenge.",
+   "Woodland became so absorbed in the puzzle that he moved to his grandfather's apartment in Florida to think about it. As a Boy Scout, he had learned Morse code, and he suspected that some kind of code was the answer. One day, while sitting on the beach, he pushed his fingers into the sand and dragged them toward himself, leaving a set of lines. Suddenly he saw it. The dots and dashes of Morse code could be stretched downward into thin and thick stripes that a machine might be able to read.",
+   "Woodland and Silver filed a patent application in 1949, and it was granted in 1952. Interestingly, one of their designs did not look like the barcode we know today. It was shaped like a target, with circles inside circles, so that it could be read from any direction. The concept was clever, but the technology around it was not ready. Reading the pattern required a very bright light and bulky equipment, and computers were still enormous and expensive. For many years, the invention remained little more than an interesting document.",
+   "Things changed when lasers and smaller computers arrived. By the early 1970s, American grocery companies were eager to agree on a single standard that every manufacturer and store could use. Several firms proposed designs. The winner was the Universal Product Code, developed at IBM by a team that included George Laurer. Instead of circles, it used vertical bars, which were easier to print clearly. Circular symbols tended to smear during printing, and even a little extra ink could make them impossible for a scanner to understand.",
+   "On June 26, 1974, a supermarket in Troy, Ohio, scanned its first item with the new code. It was not anything dramatic, just a pack of chewing gum. The cashier passed it over the scanner, the price appeared, and a new era of shopping quietly began. Not everyone was thrilled. Some shoppers worried that stores would remove price tags and overcharge them, while some workers feared for their jobs. Over time, however, the speed and accuracy of scanning won most people over.",
+   "Today, barcodes and their square cousins, such as QR codes, appear on library books, hospital wristbands, train tickets, and restaurant tables. They help people track packages and check that patients receive the right medicine. The next time you hear that familiar beep, you might picture a young man on a beach, drawing lines with his fingers. A great idea does not always begin in a laboratory. Sometimes it begins when you step away, relax a little, and let your hands play with the problem. Just be patient if the world needs a while to catch up."
+  ],
+  "vocab": [
+   {
+    "term": "overhear",
+    "meaning": "無意中聽到",
+    "example": "I overheard two people talking about a new café nearby."
+   },
+   {
+    "term": "absorbed in",
+    "meaning": "全神貫注於",
+    "example": "She was so absorbed in her book that she missed her stop."
+   },
+   {
+    "term": "file a patent application",
+    "meaning": "提出專利申請",
+    "example": "The company filed a patent application for its new battery design."
+   },
+   {
+    "term": "bulky",
+    "meaning": "笨重的、龐大的",
+    "example": "The old camera was too bulky to carry on long trips."
+   },
+   {
+    "term": "be eager to",
+    "meaning": "渴望、急著想",
+    "example": "The new employees were eager to learn how the system worked."
+   },
+   {
+    "term": "win someone over",
+    "meaning": "贏得某人的支持、說服某人",
+    "example": "His honest explanation finally won the team over."
+   },
+   {
+    "term": "catch up",
+    "meaning": "趕上、跟上",
+    "example": "It took a few years for the law to catch up with the technology."
+   }
+  ],
+  "summary": "條碼的靈感來自摩斯密碼，發明者伍德蘭在沙灘上用手指畫線時，想到可以把點和線拉長成粗細不同的條紋。這個點子在 1952 年取得專利，卻因為技術還沒跟上，直到 1974 年才第一次在超市掃描商品。好點子有時候就是需要等一等時代 (｀∀´)"
+ }
+}

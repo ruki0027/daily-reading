@@ -1,0 +1,135 @@
+{
+ "ja": {
+  "title": "{図書館|としょかん}の{静|しず}かな{魔法|まほう}",
+  "title_zh": "圖書館的安靜魔法",
+  "paragraphs": [
+   "{私|わたし}は{毎週|まいしゅう}{土曜日|どようび}の{朝|あさ}、{近|ちか}くの{図書館|としょかん}へ{行|い}きます。{家|いえ}から{歩|ある}いて10{分|ぷん}ぐらいです。{入|はい}り{口|ぐち}のドアを{開|あ}けると、{空気|くうき}がすっと{静|しず}かになります。{外|そと}の{音|おと}が{遠|とお}くなって、{自分|じぶん}の{足音|あしおと}だけが{聞|き}こえます。この{瞬間|しゅんかん}が{好|す}きです。",
+   "{図書館|としょかん}には、いろいろな{人|ひと}がいます。{宿題|しゅくだい}をしている{学生|がくせい}、{新聞|しんぶん}を{読|よ}んでいるおじいさん、{絵本|えほん}を{選|えら}んでいる{親子|おやこ}。みんな{違|ちが}うことをしているのに、{不思議|ふしぎ}と{同|おな}じ{空気|くうき}の{中|なか}にいる{感|かん}じがします。{誰|だれ}も{話|はな}さないけれど、{一人|ひとり}ではないと{思|おも}えるのです。",
+   "{先月|せんげつ}、{初|はじ}めて{司書|ししょ}の{方|かた}に{本|ほん}を{探|さが}してもらいました。「{最近|さいきん}、{疲|つか}れていて、{軽|かる}く{読|よ}める{本|ほん}がいいです」と{言|い}うと、{小|ちい}さな{エッセイ集|しゅう}を{三冊|さんさつ}{持|も}ってきてくれました。{自分|じぶん}では{選|えら}ばない{本|ほん}でしたが、{読|よ}んでみると、とても{面白|おもしろ}かったです。",
+   "{借|か}りられる{本|ほん}は{一度|いちど}に{五冊|ごさつ}までで、{期間|きかん}は2{週間|しゅうかん}です。{最初|さいしょ}は「{二週間|にしゅうかん}で{読|よ}めるかな」と{心配|しんぱい}でしたが、{期限|きげん}があるので、{不思議|ふしぎ}と{毎晩|まいばん}{少|すこ}しずつ{読|よ}むようになりました。{買|か}った{本|ほん}は「いつか{読|よ}もう」と{思|おも}ってそのままにしてしまうことが{多|おお}いのに、{借|か}りた{本|ほん}は{必|かなら}ず{読|よ}みます。",
+   "{図書館|としょかん}の{良|よ}いところは、お{金|かね}がかからないことだけではありません。{本|ほん}を{返|かえ}すとき、{少|すこ}しさみしい{気持|きも}ちになります。でも、その{本|ほん}は{次|つぎ}の{誰|だれ}かの{手|て}に{渡|わた}ります。{自分|じぶん}が{読|よ}んだ{本|ほん}を、{知|し}らない{誰|だれ}かが{読|よ}む。そう{考|かんが}えると、{少|すこ}しうれしくなります。",
+   "{先週|せんしゅう}、{本|ほん}のページの{間|あいだ}に、{小|ちい}さなメモが{挟|はさ}まっていました。「この{本|ほん}、{最後|さいご}まで{読|よ}んでください。きっと{好|す}きになります」と{書|か}いてありました。{誰|だれ}が{書|か}いたのかはわかりません。でも、{私|わたし}はそのメモのおかげで、{最後|さいご}まで{楽|たの}しく{読|よ}むことができました。{今度|こんど}は{私|わたし}も、{誰|だれ}かのために{小|ちい}さなメモを{残|のこ}してみたいと{思|おも}っています。"
+  ],
+  "translation": [
+   "我每週六早上都會去附近的圖書館，從家裡走路大約 10 分鐘。一打開入口的門，空氣就一下子安靜下來。外面的聲音變得遙遠，只聽得到自己的腳步聲。我很喜歡這個瞬間。",
+   "圖書館裡有各式各樣的人：在寫作業的學生、在看報紙的老爺爺、在挑繪本的親子。大家做的事都不一樣，卻莫名有種待在同一片空氣裡的感覺。雖然沒有人說話，卻覺得自己並不孤單。",
+   "上個月，我第一次請圖書館員幫我找書。我說：「最近很累，想看輕鬆好讀的書。」他就拿了三本小小的散文集過來。那是我自己不會選的書，但讀了之後覺得非常有趣。",
+   "能借的書一次最多五本，期限是兩週。一開始我還擔心「兩週讀得完嗎」，但因為有期限，不知不覺就養成每晚讀一點的習慣。買來的書常常想著「改天再讀」就放著不管，借來的書卻一定會讀完。",
+   "圖書館的好處不只是不用花錢。還書的時候，會有一點點寂寞。不過那本書會transfer到下一個人的手上。自己讀過的書，被不認識的某個人讀著。這樣一想，就覺得有點開心。",
+   "上週，書頁之間夾著一張小紙條，上面寫著：「這本書請讀到最後，你一定會喜歡的。」我不知道是誰寫的，但多虧這張紙條，我開心地讀完了整本書。下次，我也想為某個人留下一張小紙條。"
+  ],
+  "vocab": [
+   {
+    "word": "静か",
+    "reading": "しずか",
+    "meaning": "安靜"
+   },
+   {
+    "word": "司書",
+    "reading": "ししょ",
+    "meaning": "圖書館員"
+   },
+   {
+    "word": "期限",
+    "reading": "きげん",
+    "meaning": "期限"
+   },
+   {
+    "word": "借りる",
+    "reading": "かりる",
+    "meaning": "借（入）"
+   },
+   {
+    "word": "返す",
+    "reading": "かえす",
+    "meaning": "歸還"
+   },
+   {
+    "word": "挟まる",
+    "reading": "はさまる",
+    "meaning": "夾在中間"
+   },
+   {
+    "word": "不思議",
+    "reading": "ふしぎ",
+    "meaning": "不可思議、莫名"
+   },
+   {
+    "word": "残す",
+    "reading": "のこす",
+    "meaning": "留下"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ようになる",
+   "explain": "表示變化，意思是「變得～」「開始會～」。前面接動詞辭書形（或可能形），表示習慣或能力的逐漸改變。",
+   "examples": [
+    {
+     "ja": "{毎晩|まいばん}、{本|ほん}を{読|よ}むようになりました。",
+     "zh": "我變得每天晚上都會讀書了。"
+    },
+    {
+     "ja": "{日本語|にほんご}で{電話|でんわ}ができるようになりました。",
+     "zh": "我變得會用日文講電話了。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "How Cities Learned to Sleep Better",
+  "title_zh": "城市如何學會睡得更好",
+  "paragraphs": [
+   "For most of human history, nights were dark. Once the sun went down, people relied on candles, fireplaces, or oil lamps, all of which were dim, expensive, and risky. Streets were mostly empty after dusk, and most people went to bed soon after dinner. Then, in the nineteenth century, gas lamps and later electric lights began to change how cities worked, and the night slowly became a place where people could work, shop, and play.",
+   "This was a big shift, but it came with a quiet cost. Our bodies run on an internal clock, often called the circadian rhythm, which uses light as its main signal. Bright light in the morning tells the brain it is time to be alert, while darkness in the evening encourages the body to produce melatonin, a hormone that helps us feel sleepy. When city lights, screens, and late-night work keep our evenings bright, that signal gets confused, and many people find it harder to fall asleep.",
+   "Researchers have studied this problem in several ways. In one well-known type of experiment, volunteers who went camping for a week, with no electric light at all, shifted their sleep schedules to match the sun. They tended to fall asleep earlier and wake up more naturally in the morning. Of course, most of us cannot move to a campsite, but the results suggest that light really does matter more than we often assume.",
+   "Some cities have started to respond in practical ways. Certain places now use warmer, dimmer street lamps in residential areas, because blue-rich white light is more likely to disturb sleep and also affects wildlife. Others have introduced rules that reduce unnecessary lighting on buildings after midnight. These changes are not dramatic, but they show that planners are beginning to treat the night as something worth protecting, rather than something to be filled with brightness.",
+   "Noise is another part of the story. Traffic, construction, and even air conditioners can break up sleep without fully waking us, and over time this can leave people tired and irritable. Some neighborhoods have tried planting trees, building low walls, or changing road surfaces to make streets quieter. Even small improvements, such as slower speed limits on residential roads, can make a noticeable difference for the people who live there.",
+   "What can an ordinary person do? Experts often recommend a few simple habits. Dim the lights in your home an hour or two before bed, and try to keep screens out of the bedroom. Open the curtains in the morning to get natural daylight, because that helps set your internal clock. If outside noise is a problem, a fan or soft background sound may help cover it, and a regular bedtime is usually more useful than any expensive gadget.",
+   "It is easy to think of sleep as something we do only for ourselves, but cities shape it more than we realize. The brightness of a street, the hum of a highway, and the layout of a neighborhood all affect how well people rest. When a community decides to make its nights calmer and darker, it is quietly investing in the health and mood of everyone who lives there.",
+   "None of this means we should give up modern life or go back to candles. Electric light has given us safety, convenience, and freedom. The goal is balance: using light when we need it, and letting the dark do its work when we do not. If cities and individuals can both learn that skill, then perhaps the next chapter in the story of the night will be a more restful one."
+  ],
+  "vocab": [
+   {
+    "term": "circadian rhythm",
+    "meaning": "晝夜節律、生理時鐘",
+    "example": "Traveling across time zones can upset your circadian rhythm."
+   },
+   {
+    "term": "dim",
+    "meaning": "昏暗的；調暗",
+    "example": "She dimmed the lights before starting the movie."
+   },
+   {
+    "term": "disturb",
+    "meaning": "干擾、打擾",
+    "example": "Loud music from next door disturbed my sleep."
+   },
+   {
+    "term": "residential",
+    "meaning": "住宅的",
+    "example": "The company built new offices near a residential area."
+   },
+   {
+    "term": "irritable",
+    "meaning": "易怒的、煩躁的",
+    "example": "I get irritable when I do not sleep enough."
+   },
+   {
+    "term": "noticeable",
+    "meaning": "明顯的",
+    "example": "There was a noticeable improvement after a week."
+   },
+   {
+    "term": "set your internal clock",
+    "meaning": "調整生理時鐘",
+    "example": "Morning sunlight helps set your internal clock."
+   },
+   {
+    "term": "strike a balance",
+    "meaning": "取得平衡",
+    "example": "It is hard to strike a balance between work and rest."
+   }
+  ],
+  "summary": "這篇文章談到城市的燈光、噪音與人類睡眠的關係。人工照明讓夜晚變得方便，卻可能擾亂我們的生理時鐘。有些城市已開始調整路燈與降低噪音，個人也能靠調暗燈光、早上曬太陽等小習慣睡得更好。"
+ }
+}

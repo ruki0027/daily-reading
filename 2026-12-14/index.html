@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-14</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-14</h1>
+
+<section>
+  <h2 class="ja"><ruby>傘<rt>かさ</rt></ruby>のある<ruby>玄関<rt>げんかん</rt></ruby></h2>
+  <p class="sub">玄關的雨傘 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">日本の家の玄関には、たいてい<ruby>傘立<rt>かさた</rt></ruby>てがあります。雨の日に<ruby>使<rt>つか</rt></ruby>った傘を、ここに立てておくためです。家の中に水を持ち<ruby>込<rt>こ</rt></ruby>まないように、<ruby>自然<rt>しぜん</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれた<ruby>工夫<rt>くふう</rt></ruby>だと思います。</p><details class="tr"><summary>中文</summary><p>日本的住家玄關通常都有傘架。這是為了讓下雨天用過的傘能立在這裡。我覺得這是為了不把水帶進屋內，自然而然誕生的小巧思。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">私の<ruby>祖母<rt>そぼ</rt></ruby>の家の玄関には、古い傘が<ruby>五本<rt>ごほん</rt></ruby>もありました。<ruby>黒<rt>くろ</rt></ruby>い傘、<ruby>赤<rt>あか</rt></ruby>い傘、小さい傘。<ruby>全部<rt>ぜんぶ</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>や<ruby>お客<rt>おきゃく</rt></ruby>さんが<ruby>忘<rt>わす</rt></ruby>れていったものだそうです。祖母は「雨の日に<ruby>困<rt>こま</rt></ruby>った人が使えばいいのよ」と<ruby>笑<rt>わら</rt></ruby>っていました。</p><details class="tr"><summary>中文</summary><p>我祖母家的玄關有多達五把舊傘。黑傘、紅傘、小傘。聽說全都是家人或客人忘記帶走的。祖母笑著說：「下雨天有困擾的人拿去用就好了呀。」</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">日本では、駅や店の前にも傘を<ruby>置<rt>お</rt></ruby>く<ruby>場所<rt>ばしょ</rt></ruby>があります。<ruby>最近<rt>さいきん</rt></ruby>は、傘に<ruby>鍵<rt>かぎ</rt></ruby>をかける傘立ても<ruby>増<rt>ふ</rt></ruby>えました。<ruby>便利<rt>べんり</rt></ruby>ですが、少しさびしい<ruby>気<rt>き</rt></ruby>もします。<ruby>昔<rt>むかし</rt></ruby>は、人を<ruby>信<rt>しん</rt></ruby>じる<ruby>気持<rt>きも</rt></ruby>ちがもっと多かったのかもしれません。</p><details class="tr"><summary>中文</summary><p>在日本，車站和店家門口也有放傘的地方。最近，能把傘鎖起來的傘架也變多了。雖然方便，卻也讓人覺得有點寂寞。或許以前相信別人的心情比現在多一些吧。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">傘を<ruby>閉<rt>と</rt></ruby>じるとき、水を<ruby>軽<rt>かる</rt></ruby>く<ruby>振<rt>ふ</rt></ruby>って<ruby>落<rt>お</rt></ruby>とすのも、日本らしい<ruby>習慣<rt>しゅうかん</rt></ruby>です。<ruby>ビニール<rt>びにーる</rt></ruby>の<ruby>袋<rt>ふくろ</rt></ruby>を出す店もあります。<ruby>他<rt>ほか</rt></ruby>の人の<ruby>迷惑<rt>めいわく</rt></ruby>にならないように、小さなことにも気を使うのです。</p><details class="tr"><summary>中文</summary><p>收傘的時候，輕輕甩掉水珠，也是很有日本特色的習慣。有些店還會準備塑膠傘套。為了不給別人添麻煩，連小事也會細心留意。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja"><ruby>先週<rt>せんしゅう</rt></ruby>、私は<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>帰<rt>かえ</rt></ruby>りに<ruby>急<rt>きゅう</rt></ruby>な雨に会いました。傘を持っていなかったので、<ruby>コンビニ<rt>こんびに</rt></ruby>で買いました。家に<ruby>着<rt>つ</rt></ruby>くと、玄関にはもう<ruby>三本<rt>さんぼん</rt></ruby>も傘があって、少しおかしくなりました。</p><details class="tr"><summary>中文</summary><p>上週我下班回家時遇到突然下雨。因為沒帶傘，就在便利商店買了一把。回到家一看，玄關已經有三把傘了，讓我覺得有點好笑。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja"><ruby>でも<rt>でも</rt></ruby>、傘が多い玄関は、<ruby>悪<rt>わる</rt></ruby>くありません。雨の日に<ruby>誰<rt>だれ</rt></ruby>かが来ても、<ruby>貸<rt>か</rt></ruby>してあげられるからです。小さな<ruby>親切<rt>しんせつ</rt></ruby>が、玄関の<ruby>隅<rt>すみ</rt></ruby>で<ruby>静<rt>しず</rt></ruby>かに待っているようです。</p><details class="tr"><summary>中文</summary><p>不過，傘很多的玄關也不壞。因為就算下雨天有人來訪，也能借給對方。小小的親切，彷彿正靜靜地在玄關的角落等待著。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">傘立て</td><td>かさたて</td><td>傘架</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">工夫</td><td>くふう</td><td>巧思、設法</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">忘れる</td><td>わすれる</td><td>忘記、遺忘</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">習慣</td><td>しゅうかん</td><td>習慣</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">迷惑</td><td>めいわく</td><td>麻煩、困擾</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">親切</td><td>しんせつ</td><td>親切</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">困る</td><td>こまる</td><td>困擾、為難</td></tr></table>
+  <h3>文法：<span class="ja">〜ように</span></h3>
+  <div class="card"><p>表示「為了不要～」「為了能夠～」的目的。前面接動詞辭書形或ない形，說明做某件事的目的。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">忘れないように、メモを書きます。</span><br><small>為了不忘記，我會寫筆記。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>皆<rt>みんな</rt></ruby>が聞こえるように、大きな<ruby>声<rt>こえ</rt></ruby>で話しました。</span><br><small>為了讓大家都聽得到，我大聲說話。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Small Science of a Good Habit</h2>
+  <p class="sub">好習慣背後的小小科學 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Most of us have tried to build a new habit and failed. We buy the running shoes, set the alarm, and promise ourselves that this time will be different. By the second week, the shoes are collecting dust and the alarm has become something we silence without thinking. It is easy to blame a lack of willpower, but researchers who study behavior suggest the real problem is usually the design of the plan, not the character of the person.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">One of the most useful ideas comes from a simple trick called an implementation intention. Instead of saying, &quot;I will exercise more,&quot; you say, &quot;After I pour my morning coffee, I will do ten squats.&quot; The vague goal becomes a specific cue and a specific action. Studies have repeatedly found that people who make plans in this &quot;if this happens, then I will do that&quot; format are more likely to follow through than people who only set a general goal.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Size matters as well. Many people begin with huge ambitions, such as writing for an hour every day or running five kilometers before breakfast. The trouble is that a big task needs a lot of energy to start, and on a tired Tuesday evening that energy simply is not available. A better approach is to make the first step almost embarrassingly small. Writing one sentence or putting on your running shoes still counts, and it keeps the chain unbroken.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">There is also the matter of timing. A habit that is attached to something you already do every day tends to survive longer than one that floats freely in your schedule. Brushing your teeth, boarding a train, and making tea are all reliable anchors. When the old routine happens, it quietly reminds you of the new one, so you do not need to rely on memory or motivation alone.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Your surroundings play a bigger role than most people expect. If the guitar sits in a closet, you will rarely practice. If it stands in the corner of the living room, you might pick it up while waiting for the kettle to boil. Likewise, if you want to eat fewer sweets, keeping them on a high shelf in the back of the kitchen adds just enough friction to make you pause. Small changes in the environment often beat heroic acts of self-control.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">People also tend to be too harsh on themselves after a slip. Missing one day feels like proof that the whole project has failed, so they quit completely. Research on habit formation suggests that a single missed day has almost no effect on the long-term result. What matters is returning the next day. A useful rule is never to miss twice in a row, which keeps the standard realistic and forgiving.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Finally, it helps to enjoy at least part of the process. If a habit feels like punishment, your brain will look for any excuse to avoid it. Listening to a favorite podcast during a walk, or rewarding yourself with a nice cup of tea after studying, makes the routine more attractive. Over time, the activity itself may become the reward, and you will no longer need a trick to keep going.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">So the next time a new habit slips away, try not to feel defeated. Ask yourself whether the plan was specific, small, attached to something familiar, and supported by your environment. Change one of those things and try again. Good habits are rarely built by heroes. They are usually built by ordinary people who made the first step easy enough to take on a bad day.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>willpower</b></td><td>意志力</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>Willpower alone is rarely enough to change a long-term habit.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>follow through</b></td><td>貫徹到底、確實執行</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>She always follows through on her promises.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>cue</b></td><td>提示、觸發訊號</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The smell of coffee is a cue for me to start working.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>anchor</b></td><td>錨點、固定的依附點</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>Dinner time is a good anchor for a new evening routine.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>friction</b></td><td>阻力、不便之處</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Removing friction makes it easier to start a new task.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>slip</b></td><td>失誤、偷懶一次</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>One slip does not ruin your whole progress.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>give up on</b></td><td>放棄</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Don&#x27;t give up on your goal just because of one bad day.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">想養成新習慣卻失敗，問題常出在計畫設計，而不是意志力不夠。把目標變得具體、很小，並綁在日常已有的行為上，再配合環境安排，會更容易成功。偶爾失誤不用太自責，隔天回到軌道上就好 (｀∀´)。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

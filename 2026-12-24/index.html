@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-24</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-24</h1>
+
+<section>
+  <h2 class="ja"><ruby>雪<rt>ゆき</rt></ruby>の<ruby>結晶<rt>けっしょう</rt></ruby>を見る人</h2>
+  <p class="sub">觀察雪的結晶的人 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>冬<rt>ふゆ</rt></ruby>になると、雪が<ruby>降<rt>ふ</rt></ruby>る<ruby>地方<rt>ちほう</rt></ruby>では、<ruby>空<rt>そら</rt></ruby>から小さな<ruby>白<rt>しろ</rt></ruby>い花が<ruby>落<rt>お</rt></ruby>ちてくるように見えることがあります。<ruby>実<rt>じつ</rt></ruby>は、その一つ一つが<ruby>氷<rt>こおり</rt></ruby>の結晶で、とても<ruby>美<rt>うつく</rt></ruby>しい<ruby>形<rt>かたち</rt></ruby>をしています。今日は、雪の結晶を<ruby>研究<rt>けんきゅう</rt></ruby>した日本の<ruby>科学者<rt>かがくしゃ</rt></ruby>の話をしましょう。</p><details class="tr"><summary>中文</summary><p>到了冬天，在會下雪的地方，有時看起來就像天空落下小小的白花。其實每一片都是冰的結晶，形狀非常美麗。今天來聊聊研究雪的結晶的一位日本科學家吧。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">{その人の名前は、<ruby>中谷宇吉郎<rt>なかやうきちろう</rt></ruby>といいます。<ruby>中谷<rt>なかや</rt></ruby>さんは<ruby>1900<rt>せんきゅうひゃく</rt></ruby>年に<ruby>石川県<rt>いしかわけん</rt></ruby>で<ruby>生<rt>う</rt></ruby>まれ、<ruby>大学<rt>だいがく</rt></ruby>で<ruby>物理<rt>ぶつり</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しました。<ruby>その後<rt>そのご</rt></ruby>、<ruby>北海道<rt>ほっかいどう</rt></ruby>の大学で先生になりました。北海道は冬に雪がたくさん降るので、雪の研究にはぴったりの<ruby>場所<rt>ばしょ</rt></ruby>でした。</p><details class="tr"><summary>中文</summary><p>那個人的名字叫中谷宇吉郎。中谷先生 1900 年出生於石川縣，在大學學物理。之後他到北海道的大學當了老師。北海道冬天下很多雪，對研究雪來說是再適合不過的地方。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">中谷さんは、<ruby>寒<rt>さむ</rt></ruby>い<ruby>部屋<rt>へや</rt></ruby>で降ってくる雪を<ruby>黒<rt>くろ</rt></ruby>い<ruby>布<rt>ぬの</rt></ruby>の上に<ruby>受<rt>う</rt></ruby>けて、<ruby>顕微鏡<rt>けんびきょう</rt></ruby>で何<ruby>度<rt>ど</rt></ruby>も<ruby>観察<rt>かんさつ</rt></ruby>しました。手で<ruby>触<rt>さわ</rt></ruby>ると{すぐ}<ruby>溶<rt>と</rt></ruby>けてしまうので、{とても}<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>でした。{そして、千<ruby>枚<rt>まい</rt></ruby>をこえる<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>りました。</p><details class="tr"><summary>中文</summary><p>中谷先生在寒冷的房間裡，用黑布接住落下的雪，用顯微鏡反覆觀察。用手一碰雪就會馬上融化，所以必須非常小心。他就這樣拍下了超過一千張的照片。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">観察を<ruby>続<rt>つづ</rt></ruby>けると、雪の形は天気によって<ruby>変<rt>か</rt></ruby>わることが分かりました。<ruby>気温<rt>きおん</rt></ruby>や<ruby>空気<rt>くうき</rt></ruby>の中の水の<ruby>量<rt>りょう</rt></ruby>によって、<ruby>針<rt>はり</rt></ruby>のような形になったり、花のような形になったりします。中谷さんは、雪の形を見れば、空の上の<ruby>様子<rt>ようす</rt></ruby>が分かると<ruby>考<rt>かんが</rt></ruby>えました。</p><details class="tr"><summary>中文</summary><p>持續觀察後，他發現雪的形狀會隨天氣而改變。依氣溫和空氣中水分的多寡，會變成針一樣的形狀，也會變成花一樣的形狀。中谷先生認為，只要看雪的形狀，就能知道天空上方的狀況。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">{その考えを<ruby>表<rt>あらわ</rt></ruby>す<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>言葉<rt>ことば</rt></ruby>があります。「雪は<ruby>天<rt>てん</rt></ruby>から<ruby>送<rt>おく</rt></ruby>られた<ruby>手紙<rt>てがみ</rt></ruby>である」。雪の結晶は、空の上で何があったかを<ruby>教<rt>おし</rt></ruby>えてくれる手紙のようなものだ、という<ruby>意味<rt>いみ</rt></ruby>です。</p><details class="tr"><summary>中文</summary><p>有一句表達這個想法的名言：「雪是從天上寄來的信」。意思是雪的結晶就像一封信，告訴我們天空上發生了什麼事。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja">中谷さんは後に、<ruby>世界<rt>せかい</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて人の手で雪の結晶を<ruby>作<rt>つく</rt></ruby>ることにも<ruby>成功<rt>せいこう</rt></ruby>しました。今では、雪の研究は天気の<ruby>予想<rt>よそう</rt></ruby>にも<ruby>役<rt>やく</rt></ruby>に立っています。<ruby>今度<rt>こんど</rt></ruby>雪を見たら、<ruby>手袋<rt>てぶくろ</rt></ruby>の上に落ちた小さな結晶を、ゆっくり見てみてください。</p><details class="tr"><summary>中文</summary><p>中谷先生後來還成為世界上第一個用人工方式製造出雪的結晶的人。現在，雪的研究也對天氣預報有所幫助。下次看到雪的時候，請慢慢地看看落在手套上的小小結晶吧。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">結晶</td><td>けっしょう</td><td>結晶</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">観察</td><td>かんさつ</td><td>觀察</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">顕微鏡</td><td>けんびきょう</td><td>顯微鏡</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">溶ける</td><td>とける</td><td>融化</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">気温</td><td>きおん</td><td>氣溫</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">様子</td><td>ようす</td><td>樣子、狀況</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">成功</td><td>せいこう</td><td>成功</td></tr></table>
+  <h3>文法：<span class="ja">〜ば、〜</span></h3>
+  <div class="card"><p>表示條件，「如果做了～，就會～」。動詞改成「え段」再加「ば」，常用來表示只要滿足這個條件，後面的結果就會成立。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">雪の形を見れば、天気が分かります。</span><br><small>只要看雪的形狀，就能知道天氣。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">毎日<ruby>練習<rt>れんしゅう</rt></ruby>すれば、<ruby>上手<rt>じょうず</rt></ruby>になります。</span><br><small>只要每天練習，就會變厲害。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Hidden Life of a Street Lamp</h2>
+  <p class="sub">路燈不為人知的一生 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Most of us walk past street lamps every day without giving them a second thought. They switch on when the sun goes down, they switch off when the sun comes up, and that is about all we expect from them. But behind that simple routine lies a surprisingly interesting history of engineering, safety, and even public health.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">Before electricity, cities relied on oil lamps and later gas lamps. In many European cities during the nineteenth century, a worker known as a lamplighter would walk the streets at dusk with a long pole, lighting each lamp by hand. At dawn, the same person would return to put them out. It was a steady job, and in some towns the lamplighter was also a kind of informal watchman who knew everyone on the route.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Electric street lighting began to spread in the late 1800s. Early electric lamps used a bright arc between two carbon rods, which was powerful but noisy and needed constant maintenance. Soon, the incandescent bulb offered a softer and more reliable option. Over the next century, cities moved through several technologies, including mercury vapor, sodium vapor, and finally the light-emitting diode, or LED, which is now the standard in most places.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">Modern lamps do not rely on a person to turn them on. Many contain a small light sensor, sometimes called a photocell, that measures how bright it is outside. When the daylight drops below a certain level, the sensor tells the lamp to switch on. Some cities now go further, using networks that let engineers dim lamps late at night or report a broken bulb automatically, which saves both energy and repair time.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">The color of the light matters more than most people realize. Older sodium lamps gave off a strong orange glow, which was efficient but made it hard to tell colors apart. Newer LED lamps can produce a whiter light that makes faces and signs easier to see. However, very cold, bluish light can be uncomfortable and may disturb the sleep of people living nearby, so many cities now choose warmer tones for residential streets.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Street lamps also affect nature. Insects are drawn to bright lights and circle them until they are exhausted, and migrating birds can become confused by glowing cities. Astronomers, too, have long complained that too much light scattered into the sky makes it harder to see the stars. As a result, some towns have started using shielded lamps that point their light downward instead of in all directions.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Designers therefore face a difficult balance. A good street lamp must help people feel safe, support drivers and cyclists, use as little electricity as possible, and still leave the night sky as dark as it can be. There is no perfect answer, and every neighborhood has slightly different needs.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">So the next time you walk home after dark, take a moment to look up at the lamp above you. That quiet pole carries more than a bulb. It carries a long story of invention and compromise, and it is still being rewritten as cities learn how to share the night with both people and wildlife.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>routine</b></td><td>例行公事、固定流程</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>Her morning routine includes a short walk and a cup of tea.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>at dusk</b></td><td>在黃昏時</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>The birds become noisy at dusk.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>rely on</b></td><td>依賴、仰賴</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Many small shops rely on local customers.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>reliable</b></td><td>可靠的</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>This old bicycle is cheap but very reliable.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>drawn to</b></td><td>被吸引</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Children are often drawn to bright colors.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>scattered</b></td><td>散開的、分散的</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Scattered clouds covered the sky all afternoon.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>strike a balance</b></td><td>取得平衡</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>It is hard to strike a balance between work and rest.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">這篇文章介紹路燈從油燈、瓦斯燈到 LED 的發展，以及現代路燈如何用感光器自動開關。同時也談到燈光顏色與光害對睡眠、昆蟲、鳥類和星空的影響，說明設計者必須在安全、節能與保護夜空之間取得平衡。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>
