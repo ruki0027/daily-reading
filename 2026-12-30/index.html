@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-30</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-30</h1>
+
+<section>
+  <h2 class="ja"><ruby>炭<rt>すみ</rt></ruby>の火を見る夜</h2>
+  <p class="sub">看著炭火的夜晚 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>冬<rt>ふゆ</rt></ruby>の夜、<ruby>祖父<rt>そふ</rt></ruby>の家に行くと、<ruby>居間<rt>いま</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん中に<ruby>火鉢<rt>ひばち</rt></ruby>が<ruby>置<rt>お</rt></ruby>いてありました。火鉢とは、<ruby>灰<rt>はい</rt></ruby>を入れた<ruby>丸<rt>まる</rt></ruby>い入れ<ruby>物<rt>もの</rt></ruby>で、中で炭を<ruby>燃<rt>も</rt></ruby>やして<ruby>部屋<rt>へや</rt></ruby>を<ruby>暖<rt>あたた</rt></ruby>める<ruby>道具<rt>どうぐ</rt></ruby>です。今はエアコンやストーブが多いので、火鉢を<ruby>使<rt>つか</rt></ruby>う家はとても少なくなりました。</p><details class="tr"><summary>中文</summary><p>冬天的夜晚，我去爺爺家，客廳正中間擺著一個火缽。火缽是一種裝了灰的圓形容器，在裡面燒炭來讓房間變暖的工具。現在大家多半用冷氣或暖爐，使用火缽的人家變得非常少了。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">祖父は小さな<ruby>火箸<rt>ひばし</rt></ruby>で、<ruby>赤<rt>あか</rt></ruby>くなった炭をゆっくり<ruby>動<rt>うご</rt></ruby>かしていました。炭の火は、<ruby>炎<rt>ほのお</rt></ruby>があまり見えません。でも、<ruby>近<rt>ちか</rt></ruby>くに<ruby>座<rt>すわ</rt></ruby>ると、<ruby>顔<rt>かお</rt></ruby>や手がじんわり<ruby>温<rt>あたた</rt></ruby>かくなります。私は<ruby>寒<rt>さむ</rt></ruby>い外から<ruby>帰<rt>かえ</rt></ruby>ってきたばかりで、<ruby>冷<rt>つめ</rt></ruby>たい手を火の上にかざしました。</p><details class="tr"><summary>中文</summary><p>爺爺用一把小火箸，慢慢地撥動燒得發紅的炭。炭火幾乎看不到火焰，但只要坐在旁邊，臉和手就會漸漸暖和起來。我剛從寒冷的外面回來，就把冰冷的手伸到火的上方取暖。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">「炭は<ruby>静<rt>しず</rt></ruby>かに燃えるから、話をするのにいいんだよ」と、祖父は言いました。<ruby>確<rt>たし</rt></ruby>かに、部屋の中は静かで、聞こえるのは<ruby>時々<rt>ときどき</rt></ruby>「パチッ」と<ruby>鳴<rt>な</rt></ruby>る小さな<ruby>音<rt>おと</rt></ruby>だけです。私たちは<ruby>テレビ<rt>てれび</rt></ruby>もつけず、お<ruby>茶<rt>ちゃ</rt></ruby>を飲みながら、<ruby>昔<rt>むかし</rt></ruby>の話をしました。</p><details class="tr"><summary>中文</summary><p>爺爺說：「炭燒得很安靜，所以很適合聊天喔。」的確，房間裡很安靜，聽得到的只有偶爾「啪」的一聲小小聲響。我們連電視都沒開，一邊喝茶，一邊聊著以前的事。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">火鉢の上には小さな<ruby>網<rt>あみ</rt></ruby>が置いてあって、<ruby>祖母<rt>そぼ</rt></ruby>がその上で<ruby>餅<rt>もち</rt></ruby>を<ruby>焼<rt>や</rt></ruby>いてくれました。餅はだんだんふくらんで、<ruby>甘<rt>あま</rt></ruby>い<ruby>香<rt>かお</rt></ruby>りがしてきます。焼けたら<ruby>醤油<rt>しょうゆ</rt></ruby>をつけて、<ruby>海苔<rt>のり</rt></ruby>で<ruby>巻<rt>ま</rt></ruby>いて食べます。<ruby>熱<rt>あつ</rt></ruby>くて口の中が少しびっくりしましたが、とてもおいしかったです。</p><details class="tr"><summary>中文</summary><p>火缽上放著一個小網子，奶奶就在上面幫我們烤年糕。年糕慢慢膨脹起來，飄出甜甜的香味。烤好後沾一點醬油，再用海苔捲起來吃。很燙，嘴巴裡嚇了一跳，但是非常好吃。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">ただ、炭を使うときは<ruby>気<rt>き</rt></ruby>をつけなければいけません。炭が燃えると、目に見えない<ruby>ガス<rt>がす</rt></ruby>が出ます。ですから、祖父は時々<ruby>窓<rt>まど</rt></ruby>を少し<ruby>開<rt>あ</rt></ruby>けて、<ruby>空気<rt>くうき</rt></ruby>を入れかえていました。寒い<ruby>風<rt>かぜ</rt></ruby>が入ってくると、私は「寒い！」と言いましたが、<ruby>安全<rt>あんぜん</rt></ruby>のためには<ruby>大切<rt>たいせつ</rt></ruby>なことです。</p><details class="tr"><summary>中文</summary><p>不過，使用炭的時候一定要小心。炭燃燒時會產生看不見的氣體。所以爺爺常常把窗戶開一點點，讓空氣流通。冷風吹進來時，我說了「好冷！」，但這是為了安全很重要的事。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja">夜が<ruby>深<rt>ふか</rt></ruby>くなると、炭の赤い<ruby>色<rt>いろ</rt></ruby>はだんだん小さくなり、灰の中に<ruby>隠<rt>かく</rt></ruby>れていきました。祖父は灰をそっとかけて、火を静かに休ませます。<ruby>便利<rt>べんり</rt></ruby>な物はたくさんありますが、ゆっくり時間を<ruby>過<rt>す</rt></ruby>ごすには、こんな夜も<ruby>いい<rt>いい</rt></ruby>なと思いました。</p><details class="tr"><summary>中文</summary><p>夜越來越深，炭的紅色漸漸變小，躲進灰裡。爺爺輕輕地蓋上灰，讓火安靜地休息。雖然便利的東西很多，但我覺得想悠閒度過時間的話，這樣的夜晚也很不錯。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">火鉢</td><td>ひばち</td><td>火缽（放炭取暖的容器）</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">炭</td><td>すみ</td><td>木炭</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">温かい</td><td>あたたかい</td><td>溫暖的</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">香り</td><td>かおり</td><td>香味</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">空気</td><td>くうき</td><td>空氣</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">入れかえる</td><td>いれかえる</td><td>更換、使（空氣）流通</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">隠れる</td><td>かくれる</td><td>躲藏、隱藏</td></tr><tr><td><button class="play" data-src="audio/ja_v7.mp3">▶</button></td><td class="ja">安全</td><td>あんぜん</td><td>安全</td></tr></table>
+  <h3>文法：<span class="ja">〜なければいけません</span></h3>
+  <div class="card"><p>表示「必須～、不得不～」。把動詞的ない形去掉「い」，加上「なければいけません」。口語中也常說「〜なきゃ」或「〜なくてはいけない」。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">炭を使うときは、気をつけなければいけません。</span><br><small>使用炭的時候，必須小心。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">明日は<ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きなければいけません。</span><br><small>明天必須早起。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Do We Love the Smell of Rain?</h2>
+  <p class="sub">為什麼我們喜歡下雨的味道？ &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">Almost everyone knows the feeling. After a long dry spell, the first drops of rain hit the pavement, and suddenly the air smells rich, earthy, and strangely comforting. People often say they love this smell, even if they cannot explain why. It turns out that the answer involves soil, bacteria, plants, and a surprising amount of human history. The scent even has its own name, and scientists have been studying it for decades.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">The name is petrichor, a word created in 1964 by two Australian researchers, Isabel Joy Bear and Richard Thomas. They combined two Greek words: petra, meaning stone, and ichor, the fluid that flowed in the veins of the gods in Greek myths. They had noticed that certain dry rocks and clay released an oily substance into the air when it rained. In other words, the smell is not just water. It is a mixture of chemicals that had been waiting quietly for the right moment.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Part of that mixture comes from plants. During dry weather, many plants produce oils that collect in soil and on rocks. When rain finally arrives, these oils are pushed into the air along with the moisture. Another important part comes from tiny bacteria that live in the ground. These microbes make a compound called geosmin, which has a distinctive earthy smell. Geosmin is released when raindrops land on soft soil and create very small bubbles.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">Those bubbles were studied closely by researchers at the Massachusetts Institute of Technology in 2015. Using high-speed cameras, they filmed raindrops falling on many kinds of surfaces. They found that when a drop hits porous ground, it traps small pockets of air. These pockets rise like bubbles in a soda and burst at the surface, sending a fine mist of scent and even tiny particles into the air. The effect is strongest during light or moderate rain, which explains why a gentle shower smells better than a storm.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">What is more interesting is how sensitive people are to geosmin. Humans can detect it at extremely low levels, sometimes at only a few parts per trillion. That is far more sensitive than a shark&#x27;s famous nose is to blood, according to a popular comparison. Scientists are not completely sure why we are so good at noticing it, but one popular idea is that our ancestors survived better when they could sense where water might be found.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">This idea fits well with the way many people feel about the smell. For farmers, the scent of rain has long meant that crops would grow and that the coming months would be easier. In some regions, perfume makers even tried to capture it. In India, a traditional perfume called mitti attar is made by collecting the aroma of baked clay and distilling it. It is described as the smell of the first monsoon rain, and people have worn it for generations.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Of course, not everyone feels the same way. Some people find the smell of wet soil unpleasant, and geosmin can also make drinking water taste muddy. Water companies must keep a close watch on it, because even tiny amounts can change how a glass of water tastes. So the same chemical that makes a walk after rain feel magical can also be a small headache in a treatment plant. It all depends on where you meet it.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">Perhaps that is why the smell of rain feels so personal. It reminds some people of childhood summers, and others of a favorite garden or a quiet afternoon at home. Science can explain the molecules, the bubbles, and the bacteria, but it cannot fully explain the memories attached to them. Next time you step outside after a shower, take a slow breath. You are smelling a small piece of chemistry, history, and, perhaps, a little bit of your own story.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>petrichor</b></td><td>雨後泥土的氣味</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>The petrichor after the storm made everyone step outside.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>dry spell</b></td><td>一段乾旱期、久未下雨</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>After a long dry spell, the garden finally got some water.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>earthy</b></td><td>泥土味的、樸實的</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The soup has a deep, earthy flavor.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>distinctive</b></td><td>獨特的、有特色的</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>She has a distinctive laugh that is easy to recognize.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>porous</b></td><td>多孔的、可滲透的</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Sponges are porous, so they soak up water quickly.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>sensitive to</b></td><td>對……敏感</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>Many people are sensitive to strong smells.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>keep a close watch on</b></td><td>密切注意</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Doctors keep a close watch on patients after surgery.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>attached to</b></td><td>與……相連、對……有感情</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>He is deeply attached to his old bicycle.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">雨後的獨特氣味叫做 petrichor，來自植物油脂以及土壤細菌釋放的 geosmin。人類對這種味道特別敏感，可能與祖先尋找水源有關。這股氣味能勾起個人的回憶，也讓人覺得很療癒。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>
