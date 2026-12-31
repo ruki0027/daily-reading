@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2026-12-31</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2026-12-31</h1>
+
+<section>
+  <h2 class="ja"><ruby>大晦日<rt>おおみそか</rt></ruby>の夜</h2>
+  <p class="sub">除夕之夜 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>十二月<rt>じゅうにがつ</rt></ruby><ruby>三十一日<rt>さんじゅういちにち</rt></ruby>は、日本では大晦日と<ruby>呼<rt>よ</rt></ruby>ばれています。この日は<ruby>一年<rt>いちねん</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>の日で、多くの家で<ruby>特別<rt>とくべつ</rt></ruby>な夜を<ruby>過<rt>す</rt></ruby>ごします。朝から<ruby>家族<rt>かぞく</rt></ruby>みんなで<ruby>大掃除<rt>おおそうじ</rt></ruby>をして、家の中をきれいにする人も多いです。新しい年を<ruby>気持<rt>きも</rt></ruby>ちよく<ruby>迎<rt>むか</rt></ruby>えるための<ruby>準備<rt>じゅんび</rt></ruby>です。</p><details class="tr"><summary>中文</summary><p>十二月三十一日在日本稱為「大晦日」。這天是一年的最後一天，很多家庭會度過特別的夜晚。許多人從早上起就全家一起大掃除，把家裡打掃乾淨。這是為了舒舒服服地迎接新的一年所做的準備。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>夕方<rt>ゆうがた</rt></ruby>になると、<ruby>台所<rt>だいどころ</rt></ruby>からいい<ruby>匂<rt>にお</rt></ruby>いがしてきます。大晦日の夜には、<ruby>年越<rt>としこ</rt></ruby>しそばを食べる<ruby>習慣<rt>しゅうかん</rt></ruby>があります。そばは<ruby>細<rt>ほそ</rt></ruby>くて長いので、「<ruby>長生<rt>ながい</rt></ruby>きできますように」という<ruby>願<rt>ねが</rt></ruby>いがこめられています。また、そばは<ruby>切<rt>き</rt></ruby>れやすいことから、「一年の<ruby>苦労<rt>くろう</rt></ruby>を切って<ruby>忘<rt>わす</rt></ruby>れる」という<ruby>意味<rt>いみ</rt></ruby>もあると言われています。</p><details class="tr"><summary>中文</summary><p>到了傍晚，廚房傳來陣陣香味。大晦日的夜晚有吃「跨年蕎麥麵」的習慣。蕎麥麵又細又長，所以蘊含著「希望能長命百歲」的願望。另外，也有人說因為蕎麥麵很容易斷，所以還有「切斷一年的辛勞並把它忘掉」的意思。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">夜になると、家族はテレビの前に<ruby>集<rt>あつ</rt></ruby>まります。<ruby>毎年<rt>まいとし</rt></ruby>、大晦日には<ruby>歌<rt>うた</rt></ruby>の<ruby>番組<rt>ばんぐみ</rt></ruby>が<ruby>放送<rt>ほうそう</rt></ruby>されて、長い<ruby>間<rt>あいだ</rt></ruby>、たくさんの人が見てきました。家族でお<ruby>茶<rt>ちゃ</rt></ruby>を飲みながら、<ruby>今年<rt>ことし</rt></ruby>あったことを話す時間は、とても<ruby>楽<rt>たの</rt></ruby>しいものです。<ruby>眠<rt>ねむ</rt></ruby>くなっても、<ruby>夜中<rt>よなか</rt></ruby>まで<ruby>起<rt>お</rt></ruby>きている子どももいます。</p><details class="tr"><summary>中文</summary><p>到了晚上，家人會聚集在電視機前。每年大晦日都會播出歌唱節目，長久以來有很多人收看。一家人一邊喝茶，一邊聊今年發生的事，是非常開心的時光。有些小孩即使想睡了，也會撐著熬夜到半夜。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">夜の十二時が<ruby>近<rt>ちか</rt></ruby>づくと、町のお<ruby>寺<rt>てら</rt></ruby>から大きな<ruby>鐘<rt>かね</rt></ruby>の<ruby>音<rt>おと</rt></ruby>が聞こえてきます。これを<ruby>除夜<rt>じょや</rt></ruby>の鐘と言います。鐘は<ruby>全部<rt>ぜんぶ</rt></ruby>で108<ruby>回<rt>かい</rt></ruby><ruby>鳴<rt>な</rt></ruby>らされます。人には108の<ruby>煩悩<rt>ぼんのう</rt></ruby>があると<ruby>考<rt>かんが</rt></ruby>えられていて、鐘の音を聞くと、その<ruby>心<rt>こころ</rt></ruby>の<ruby>迷<rt>まよ</rt></ruby>いが少しずつなくなると言われています。</p><details class="tr"><summary>中文</summary><p>晚上十二點接近時，城裡寺廟會傳來響亮的鐘聲。這稱為「除夜鐘」。鐘一共會敲 108 下。人們認為人有 108 種煩惱，據說聽著鐘聲，心中的迷惘就會一點一點消失。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja"><ruby>寒<rt>さむ</rt></ruby>い夜でも、鐘の音を聞きに<ruby>お寺<rt>おてら</rt></ruby>へ行く人がいます。<ruby>白<rt>しろ</rt></ruby>い<ruby>息<rt>いき</rt></ruby>を<ruby>吐<rt>は</rt></ruby>きながら、<ruby>静<rt>しず</rt></ruby>かに<ruby>順番<rt>じゅんばん</rt></ruby>を待ちます。そして、<ruby>日付<rt>ひづけ</rt></ruby>が<ruby>変<rt>か</rt></ruby>わると、新しい年が<ruby>始<rt>はじ</rt></ruby>まります。<ruby>周<rt>まわ</rt></ruby>りの人と「あけましておめでとうございます」と言い<ruby>合<rt>あ</rt></ruby>う<ruby>瞬間<rt>しゅんかん</rt></ruby>は、<ruby>何度<rt>なんど</rt></ruby><ruby>経験<rt>けいけん</rt></ruby>しても特別です。</p><details class="tr"><summary>中文</summary><p>即使是寒冷的夜晚，也有人特地去寺廟聽鐘聲。他們呼著白色的霧氣，安靜地排隊等待。然後，日期一換，新的一年就開始了。和身邊的人互相說「新年快樂」的那一瞬間，不管經歷幾次都很特別。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja">一年の<ruby>終<rt>お</rt></ruby>わりは、少し<ruby>寂<rt>さび</rt></ruby>しくて、でも少しわくわくする時間です。今年できたことを思い出して、<ruby>来年<rt>らいねん</rt></ruby>はどんなことをしようかと考えます。<ruby>皆<rt>みな</rt></ruby>さんも、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>温<rt>あたた</rt></ruby>かい飲み<ruby>物<rt>もの</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>して、ゆっくり一年を<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>ってみてはいかがでしょうか。</p><details class="tr"><summary>中文</summary><p>一年的結尾，是有一點寂寞、卻又有一點興奮的時刻。回想今年做到的事，思考明年要做些什麼。各位今晚要不要也準備一杯溫暖的飲料，慢慢回顧這一年呢 (｀∀´)</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">大晦日</td><td>おおみそか</td><td>除夕（12 月 31 日）</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">大掃除</td><td>おおそうじ</td><td>大掃除</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">習慣</td><td>しゅうかん</td><td>習慣</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">願い</td><td>ねがい</td><td>願望</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">鐘</td><td>かね</td><td>鐘</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">迎える</td><td>むかえる</td><td>迎接</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">振り返る</td><td>ふりかえる</td><td>回顧、回頭看</td></tr><tr><td><button class="play" data-src="audio/ja_v7.mp3">▶</button></td><td class="ja">瞬間</td><td>しゅんかん</td><td>瞬間</td></tr></table>
+  <h3>文法：<span class="ja">〜と言われている</span></h3>
+  <div class="card"><p>表示「據說～」「一般認為～」，用來陳述社會上普遍的說法或傳聞，語氣客觀。前面接普通形。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">そばは長生きにつながると言われています。</span><br><small>據說吃蕎麥麵能帶來長壽。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">この寺の鐘は古くて<ruby>有名<rt>ゆうめい</rt></ruby>だと言われている。</span><br><small>一般認為這間寺廟的鐘既古老又有名。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why the Last Day of the Year Feels So Strange</h2>
+  <p class="sub">為什麼一年的最後一天感覺特別奇妙 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">There is something unusual about December 31st. Nothing about the day itself is different from any other: the sun rises and sets at the usual times, the clocks tick at the same speed, and the world keeps turning exactly as it did yesterday. And yet, almost everyone feels it. The day seems to carry a weight that ordinary days do not, a quiet sense that something is ending and something else is about to begin.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">Part of the reason is that humans love boundaries. We divide time into hours, weeks, months, and years, even though nature gives us only a few real markers, such as day and night or the cycle of the seasons. The calendar year is a convenient invention, but over centuries it has become deeply emotional. Because we have agreed to treat midnight on January 1st as a fresh start, our minds begin to treat it that way too.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Psychologists have a name for this idea: the fresh start effect. Researchers have found that people are more likely to pursue goals right after a meaningful date, such as a birthday, a new month, or the first day of a year. These moments act like a bookmark in the story of our lives. They let us look back at the past without too much guilt and look ahead with a bit more hope than usual.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">This is also why so many people make resolutions. Going to the gym, saving money, learning a language, or reading more books are some of the most common ones. Sadly, studies suggest that a large number of resolutions are quietly dropped within a few weeks. But that does not make the habit foolish. The act of imagining a better version of ourselves has value, even if the plan changes along the way.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Different cultures mark the moment in very different ways. In some places, people gather in crowded squares to watch fireworks. In others, they share a special meal, ring bells, or simply stay home with family and a warm drink. Some people eat twelve grapes at midnight, while others clean their houses from top to bottom so that the new year can arrive in a tidy space. The details change, but the feeling behind them is surprisingly similar.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Another reason the day feels strange is that it invites us to look back. We scroll through old photos, remember small events we had almost forgotten, and notice how much has changed since last winter. Some memories make us smile, and others make us a little sad. This mixture of gratitude and nostalgia is perhaps the most human part of the whole experience, and it is why many people feel emotional even when nothing special is happening.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">If you find the day overwhelming, there is a simple trick that many people enjoy. Instead of writing a long list of resolutions, try writing down three small things you are proud of from this year, and one small thing you hope to try next year. It takes only a few minutes, but it shifts your attention from pressure to progress. A modest list is easier to keep, and it reminds you that growth is usually made of small steps.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">In the end, December 31st is only a date, but dates matter when we give them meaning. Tonight, whether you are at a party, watching the clock alone, or already asleep, you are taking part in a shared human habit of pausing, reflecting, and hoping. That pause is worth enjoying. Take a deep breath, thank the year for what it taught you, and walk into the next one with curiosity instead of fear.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>boundary</b></td><td>界線、分界</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>Humans love boundaries, so we divide time into years and months.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>fresh start effect</b></td><td>新起點效應（在有意義的日期後更願意展開新目標）</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>The fresh start effect makes January feel like a perfect time to begin again.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>resolution</b></td><td>新年新希望、決心</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Her resolution this year is to read one book every month.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>nostalgia</b></td><td>懷舊之情</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>Old photos filled him with a gentle sense of nostalgia.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>overwhelming</b></td><td>令人難以招架的、壓力很大的</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>The amount of work felt overwhelming at first.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>modest</b></td><td>適度的、不誇大的</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>He set a modest goal of walking ten minutes a day.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>reflect on</b></td><td>回顧、反思</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>At the end of the year, she likes to reflect on what she has learned.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>tidy</b></td><td>整潔的</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>They cleaned the house so it would be tidy for the new year.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">12 月 31 日其實和平常的日子沒有什麼不同，但人類喜歡劃分界線，所以會對這一天特別有感。心理學上的「新起點效應」讓我們更願意回顧過去、展望未來。與其訂一大堆新年計畫，不如寫下三件今年引以為傲的小事和一件明年想嘗試的事，輕鬆迎接新的一年。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>
