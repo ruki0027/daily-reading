@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2027-01-01</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2027-01-01</h1>
+
+<section>
+  <h2 class="ja"><ruby>枯山水<rt>かれさんすい</rt></ruby>を見る朝</h2>
+  <p class="sub">觀賞枯山水的早晨 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja"><ruby>先週<rt>せんしゅう</rt></ruby>、私は<ruby>京都<rt>きょうと</rt></ruby>の小さなお<ruby>寺<rt>てら</rt></ruby>を<ruby>訪<rt>たず</rt></ruby>ねました。朝の8時で、<ruby>観光客<rt>かんこうきゃく</rt></ruby>はまだ少なく、<ruby>空気<rt>くうき</rt></ruby>は<ruby>冷<rt>つめ</rt></ruby>たくて<ruby>静<rt>しず</rt></ruby>かでした。</p><details class="tr"><summary>中文</summary><p>上週，我拜訪了京都一間小小的寺廟。早上八點，觀光客還很少，空氣又冷又安靜。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja">お寺の<ruby>縁側<rt>えんがわ</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>ると、目の前に<ruby>白<rt>しろ</rt></ruby>い<ruby>砂<rt>すな</rt></ruby>の<ruby>庭<rt>にわ</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっていました。これが枯山水です。水を<ruby>使<rt>つか</rt></ruby>わないで、<ruby>石<rt>いし</rt></ruby>と砂だけで川や<ruby>海<rt>うみ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す庭のことです。</p><details class="tr"><summary>中文</summary><p>坐在寺廟的緣廊上，眼前展開一片白砂的庭院。這就是枯山水，不使用水，只用石頭和砂來表現河川與大海的庭園。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja">砂の上には、<ruby>細<rt>ほそ</rt></ruby>い<ruby>線<rt>せん</rt></ruby>がきれいに<ruby>引<rt>ひ</rt></ruby>かれていました。毎朝、お<ruby>坊<rt>ぼう</rt></ruby>さんが<ruby>竹<rt>たけ</rt></ruby>の<ruby>道具<rt>どうぐ</rt></ruby>で線を引くそうです。私は「<ruby>大変<rt>たいへん</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>ですね」と言いました。すると、お坊さんは<ruby>笑<rt>わら</rt></ruby>って「毎日<ruby>同<rt>おな</rt></ruby>じ<ruby>形<rt>かたち</rt></ruby>にならないのが<ruby>面白<rt>おもしろ</rt></ruby>いんですよ」と<ruby>答<rt>こた</rt></ruby>えました。</p><details class="tr"><summary>中文</summary><p>砂上漂亮地畫著細細的線條。聽說每天早上，僧人都會用竹製的工具來畫這些線。我說：「這工作很辛苦呢。」僧人笑著回答：「每天都不會畫成一樣的形狀，這才有趣呀。」</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">庭の石は、山や<ruby>島<rt>しま</rt></ruby>のように見えます。見る<ruby>場所<rt>ばしょ</rt></ruby>を少し<ruby>変<rt>か</rt></ruby>えると、石の<ruby>数<rt>かず</rt></ruby>や大きさの<ruby>感<rt>かん</rt></ruby>じも変わります。私は<ruby>十分<rt>じゅっぷん</rt></ruby>ぐらい、ただ庭を見ていました。何も<ruby>考<rt>かんが</rt></ruby>えない時間は、<ruby>久<rt>ひさ</rt></ruby>しぶりでした。</p><details class="tr"><summary>中文</summary><p>庭院裡的石頭看起來像山，也像島。只要稍微換個觀賞的位置，石頭的數量和大小給人的感覺也會改變。我就這樣靜靜看了大約十分鐘的庭院。什麼都不想的時間，已經是很久沒有過了。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja">日が高くなると、<ruby>光<rt>ひかり</rt></ruby>が砂の線に<ruby>影<rt>かげ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りました。朝とは<ruby>違<rt>ちが</rt></ruby>う庭を見ているようでした。お坊さんは「庭は<ruby>一日<rt>いちにち</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>にも変わります。天気や<ruby>季節<rt>きせつ</rt></ruby>でも変わります」と<ruby>教<rt>おし</rt></ruby>えてくれました。</p><details class="tr"><summary>中文</summary><p>太陽升高後，光線在砂的線條上投下了影子，彷彿在看一座和早上不同的庭院。僧人告訴我：「庭院一天之中也會改變，天氣和季節也會讓它改變。」</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja"><ruby>帰<rt>かえ</rt></ruby>り道、私は<ruby>急<rt>いそ</rt></ruby>がないで、ゆっくり<ruby>歩<rt>ある</rt></ruby>きました。<ruby>忙<rt>いそが</rt></ruby>しい毎日でも、<ruby>時々<rt>ときどき</rt></ruby>立ち<ruby>止<rt>ど</rt></ruby>まって静かなものを見ると、<ruby>心<rt>こころ</rt></ruby>が<ruby>軽<rt>かる</rt></ruby>くなります。あの日から、私は前より<ruby>周<rt>まわ</rt></ruby>りをよく見るようになりました。</p><details class="tr"><summary>中文</summary><p>回程的路上，我不趕時間，慢慢地走。即使每天很忙，偶爾停下腳步看看安靜的事物，心情就會變輕鬆。從那天起，我變得比以前更會留意周遭了。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">縁側</td><td>えんがわ</td><td>緣廊（日式房屋外側的木板走廊）</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">砂</td><td>すな</td><td>砂子</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">表す</td><td>あらわす</td><td>表現、表示</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">坊さん</td><td>ぼうさん</td><td>僧人、和尚</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">影</td><td>かげ</td><td>影子</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">立ち止まる</td><td>たちどまる</td><td>停下腳步</td></tr></table>
+  <h3>文法：<span class="ja">〜ようになる</span></h3>
+  <div class="card"><p>表示狀態、習慣或能力「變得～」「開始會～」，強調從以前不是這樣，到現在變成這樣的變化。動詞用普通形（辭書形或ない形）接續。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">毎日<ruby>練習<rt>れんしゅう</rt></ruby>して、<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>電話<rt>でんわ</rt></ruby>ができるようになりました。</span><br><small>每天練習之後，變得能用日文講電話了。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja"><ruby>最近<rt>さいきん</rt></ruby>、<ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きるようになりました。</span><br><small>最近變得會早起了。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>The Hard Part of Naming Things</h2>
+  <p class="sub">命名這件事為什麼這麼難 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">There is an old joke among programmers that there are only two hard problems in computer science: cache invalidation and naming things. People usually laugh at the joke, then go back to work and name a variable data2. It sounds trivial, but naming is one of the few tasks every programmer does dozens of times a day, and the results stay in a project for years. A good name quietly explains what something does. A bad name forces every future reader to stop, guess, and sometimes guess wrong. The cost is small each time, but it adds up.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">Why is it so difficult? Part of the reason is that a name is a tiny summary, and writing a good summary requires understanding the thing clearly. When a function is hard to name, the problem is often not the vocabulary. It is that the function does three different jobs, and no single word can describe all of them. In this sense, a struggle with naming can be a useful warning sign. It tells you that the design may be muddy and that the code could be split into smaller, clearer pieces before anyone else has to read it.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">Another difficulty is that names live in other people&#x27;s heads. When you write a name, you know the context, so temp or handler feels perfectly clear. Six months later, you become one of those other people, and the context is gone. Experienced developers often try to read their own code as a stranger would. They ask whether someone who joined the team yesterday could guess what a name means without opening three other files. If the answer is no, the name probably needs more work, even if it feels obvious right now.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">There are a few habits that help. First, prefer specific words over vague ones: invoiceTotal says much more than value. Second, match the length of a name to the size of its scope. A loop counter that lasts three lines can be just i, while a setting used across the whole program deserves a longer, more careful name. Third, stay consistent. If you call something a customer in one place and a client in another, readers will wonder whether they are different things, and they may waste an afternoon finding out.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Teams also need a shared language. In many projects, the same word slowly acquires a particular meaning, such as an order being something a customer has actually paid for, not merely something placed in a shopping cart. When everyone uses the word the same way, conversations become shorter and bugs become easier to describe. When people use it differently, meetings fill with confusion that looks like disagreement. Some teams keep a small glossary for exactly this reason, and they treat it less like paperwork and more like a map that new members can follow.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Renaming is another skill worth practicing. Many people avoid changing a name because it feels risky or unimportant, but modern tools can rename things safely across thousands of files in seconds. A good habit is to rename as soon as you understand something better. The first name you choose is only a guess, made when you knew the least about the problem. Treating names as drafts, rather than final decisions, removes a lot of pressure and keeps the code honest as the project grows and changes over time.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">Naming matters outside of programming too. Think about the files on your computer called final_v2_really_final, or the folders labeled misc. We all create small piles of confusion for our future selves. Spending ten extra seconds on a clear name is one of the cheapest kindnesses you can offer. It helps the person who will look at your work next month, and that person is very often you. Perhaps that is why the old joke survives: everyone recognizes the problem, and everyone is still learning how to solve it a little better.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>trivial</b></td><td>微不足道的、瑣碎的</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>The fix looked trivial, but it took all afternoon.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>add up</b></td><td>累積起來、加總</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>Small delays add up when you do them every day.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>warning sign</b></td><td>警訊、預警跡象</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>Constant confusion in meetings is a warning sign.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>muddy</b></td><td>混亂不清的、模糊的</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>The plan was muddy, so nobody knew who should do what.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>scope</b></td><td>範圍、作用域</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>Keep the scope of this project small at first.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>acquire</b></td><td>逐漸獲得、養成</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>The old shop acquired a strange reputation over the years.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>glossary</b></td><td>詞彙表、術語表</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>The team keeps a glossary so new members learn the terms quickly.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">這篇文章談到程式設計師常說命名是最難的事之一，因為名字是對事物的微型摘要，需要先把事情想清楚。好的命名要具體、長度配合使用範圍、前後一致，團隊也需要共用的詞彙，並且把名字當成可以隨時修改的草稿。其實這些道理在日常整理檔案時也一樣適用，多花十秒取個清楚的名字，最後受惠的往往就是未來的自己。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>

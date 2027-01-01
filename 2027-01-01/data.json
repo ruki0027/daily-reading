@@ -1,0 +1,119 @@
+{
+ "ja": {
+  "title": "{枯山水|かれさんすい}を{見|み}る{朝|あさ}",
+  "title_zh": "觀賞枯山水的早晨",
+  "paragraphs": [
+   "{先週|せんしゅう}、{私|わたし}は{京都|きょうと}の{小|ちい}さなお{寺|てら}を{訪|たず}ねました。{朝|あさ}の8{時|じ}で、{観光客|かんこうきゃく}はまだ{少|すく}なく、{空気|くうき}は{冷|つめ}たくて{静|しず}かでした。",
+   "お{寺|てら}の{縁側|えんがわ}に{座|すわ}ると、{目|め}の{前|まえ}に{白|しろ}い{砂|すな}の{庭|にわ}が{広|ひろ}がっていました。これが{枯山水|かれさんすい}です。{水|みず}を{使|つか}わないで、{石|いし}と{砂|すな}だけで{川|かわ}や{海|うみ}を{表|あらわ}す{庭|にわ}のことです。",
+   "{砂|すな}の{上|うえ}には、{細|ほそ}い{線|せん}がきれいに{引|ひ}かれていました。{毎朝|まいあさ}、お{坊|ぼう}さんが{竹|たけ}の{道具|どうぐ}で{線|せん}を{引|ひ}くそうです。{私|わたし}は「{大変|たいへん}な{仕事|しごと}ですね」と{言|い}いました。すると、お{坊|ぼう}さんは{笑|わら}って「{毎日|まいにち}{同|おな}じ{形|かたち}にならないのが{面白|おもしろ}いんですよ」と{答|こた}えました。",
+   "{庭|にわ}の{石|いし}は、{山|やま}や{島|しま}のように{見|み}えます。{見|み}る{場所|ばしょ}を{少|すこ}し{変|か}えると、{石|いし}の{数|かず}や{大|おお}きさの{感|かん}じも{変|か}わります。{私|わたし}は{十分|じゅっぷん}ぐらい、ただ{庭|にわ}を{見|み}ていました。{何|なに}も{考|かんが}えない{時間|じかん}は、{久|ひさ}しぶりでした。",
+   "{日|ひ}が{高|たか}くなると、{光|ひかり}が{砂|すな}の{線|せん}に{影|かげ}を{作|つく}りました。{朝|あさ}とは{違|ちが}う{庭|にわ}を{見|み}ているようでした。お{坊|ぼう}さんは「{庭|にわ}は{一日|いちにち}の{間|あいだ}にも{変|か}わります。{天気|てんき}や{季節|きせつ}でも{変|か}わります」と{教|おし}えてくれました。",
+   "{帰|かえ}り{道|みち}、{私|わたし}は{急|いそ}がないで、ゆっくり{歩|ある}きました。{忙|いそが}しい{毎日|まいにち}でも、{時々|ときどき}{立|た}ち{止|ど}まって{静|しず}かなものを{見|み}ると、{心|こころ}が{軽|かる}くなります。あの{日|ひ}から、{私|わたし}は{前|まえ}より{周|まわ}りをよく{見|み}るようになりました。"
+  ],
+  "translation": [
+   "上週，我拜訪了京都一間小小的寺廟。早上八點，觀光客還很少，空氣又冷又安靜。",
+   "坐在寺廟的緣廊上，眼前展開一片白砂的庭院。這就是枯山水，不使用水，只用石頭和砂來表現河川與大海的庭園。",
+   "砂上漂亮地畫著細細的線條。聽說每天早上，僧人都會用竹製的工具來畫這些線。我說：「這工作很辛苦呢。」僧人笑著回答：「每天都不會畫成一樣的形狀，這才有趣呀。」",
+   "庭院裡的石頭看起來像山，也像島。只要稍微換個觀賞的位置，石頭的數量和大小給人的感覺也會改變。我就這樣靜靜看了大約十分鐘的庭院。什麼都不想的時間，已經是很久沒有過了。",
+   "太陽升高後，光線在砂的線條上投下了影子，彷彿在看一座和早上不同的庭院。僧人告訴我：「庭院一天之中也會改變，天氣和季節也會讓它改變。」",
+   "回程的路上，我不趕時間，慢慢地走。即使每天很忙，偶爾停下腳步看看安靜的事物，心情就會變輕鬆。從那天起，我變得比以前更會留意周遭了。"
+  ],
+  "vocab": [
+   {
+    "word": "縁側",
+    "reading": "えんがわ",
+    "meaning": "緣廊（日式房屋外側的木板走廊）"
+   },
+   {
+    "word": "砂",
+    "reading": "すな",
+    "meaning": "砂子"
+   },
+   {
+    "word": "表す",
+    "reading": "あらわす",
+    "meaning": "表現、表示"
+   },
+   {
+    "word": "坊さん",
+    "reading": "ぼうさん",
+    "meaning": "僧人、和尚"
+   },
+   {
+    "word": "影",
+    "reading": "かげ",
+    "meaning": "影子"
+   },
+   {
+    "word": "立ち止まる",
+    "reading": "たちどまる",
+    "meaning": "停下腳步"
+   }
+  ],
+  "grammar": {
+   "pattern": "〜ようになる",
+   "explain": "表示狀態、習慣或能力「變得～」「開始會～」，強調從以前不是這樣，到現在變成這樣的變化。動詞用普通形（辭書形或ない形）接續。",
+   "examples": [
+    {
+     "ja": "{毎日|まいにち}{練習|れんしゅう}して、{日本語|にほんご}で{電話|でんわ}ができるようになりました。",
+     "zh": "每天練習之後，變得能用日文講電話了。"
+    },
+    {
+     "ja": "{最近|さいきん}、{早|はや}く{起|お}きるようになりました。",
+     "zh": "最近變得會早起了。"
+    }
+   ]
+  }
+ },
+ "en": {
+  "title": "The Hard Part of Naming Things",
+  "title_zh": "命名這件事為什麼這麼難",
+  "paragraphs": [
+   "There is an old joke among programmers that there are only two hard problems in computer science: cache invalidation and naming things. People usually laugh at the joke, then go back to work and name a variable data2. It sounds trivial, but naming is one of the few tasks every programmer does dozens of times a day, and the results stay in a project for years. A good name quietly explains what something does. A bad name forces every future reader to stop, guess, and sometimes guess wrong. The cost is small each time, but it adds up.",
+   "Why is it so difficult? Part of the reason is that a name is a tiny summary, and writing a good summary requires understanding the thing clearly. When a function is hard to name, the problem is often not the vocabulary. It is that the function does three different jobs, and no single word can describe all of them. In this sense, a struggle with naming can be a useful warning sign. It tells you that the design may be muddy and that the code could be split into smaller, clearer pieces before anyone else has to read it.",
+   "Another difficulty is that names live in other people's heads. When you write a name, you know the context, so temp or handler feels perfectly clear. Six months later, you become one of those other people, and the context is gone. Experienced developers often try to read their own code as a stranger would. They ask whether someone who joined the team yesterday could guess what a name means without opening three other files. If the answer is no, the name probably needs more work, even if it feels obvious right now.",
+   "There are a few habits that help. First, prefer specific words over vague ones: invoiceTotal says much more than value. Second, match the length of a name to the size of its scope. A loop counter that lasts three lines can be just i, while a setting used across the whole program deserves a longer, more careful name. Third, stay consistent. If you call something a customer in one place and a client in another, readers will wonder whether they are different things, and they may waste an afternoon finding out.",
+   "Teams also need a shared language. In many projects, the same word slowly acquires a particular meaning, such as an order being something a customer has actually paid for, not merely something placed in a shopping cart. When everyone uses the word the same way, conversations become shorter and bugs become easier to describe. When people use it differently, meetings fill with confusion that looks like disagreement. Some teams keep a small glossary for exactly this reason, and they treat it less like paperwork and more like a map that new members can follow.",
+   "Renaming is another skill worth practicing. Many people avoid changing a name because it feels risky or unimportant, but modern tools can rename things safely across thousands of files in seconds. A good habit is to rename as soon as you understand something better. The first name you choose is only a guess, made when you knew the least about the problem. Treating names as drafts, rather than final decisions, removes a lot of pressure and keeps the code honest as the project grows and changes over time.",
+   "Naming matters outside of programming too. Think about the files on your computer called final_v2_really_final, or the folders labeled misc. We all create small piles of confusion for our future selves. Spending ten extra seconds on a clear name is one of the cheapest kindnesses you can offer. It helps the person who will look at your work next month, and that person is very often you. Perhaps that is why the old joke survives: everyone recognizes the problem, and everyone is still learning how to solve it a little better."
+  ],
+  "vocab": [
+   {
+    "term": "trivial",
+    "meaning": "微不足道的、瑣碎的",
+    "example": "The fix looked trivial, but it took all afternoon."
+   },
+   {
+    "term": "add up",
+    "meaning": "累積起來、加總",
+    "example": "Small delays add up when you do them every day."
+   },
+   {
+    "term": "warning sign",
+    "meaning": "警訊、預警跡象",
+    "example": "Constant confusion in meetings is a warning sign."
+   },
+   {
+    "term": "muddy",
+    "meaning": "混亂不清的、模糊的",
+    "example": "The plan was muddy, so nobody knew who should do what."
+   },
+   {
+    "term": "scope",
+    "meaning": "範圍、作用域",
+    "example": "Keep the scope of this project small at first."
+   },
+   {
+    "term": "acquire",
+    "meaning": "逐漸獲得、養成",
+    "example": "The old shop acquired a strange reputation over the years."
+   },
+   {
+    "term": "glossary",
+    "meaning": "詞彙表、術語表",
+    "example": "The team keeps a glossary so new members learn the terms quickly."
+   }
+  ],
+  "summary": "這篇文章談到程式設計師常說命名是最難的事之一，因為名字是對事物的微型摘要，需要先把事情想清楚。好的命名要具體、長度配合使用範圍、前後一致，團隊也需要共用的詞彙，並且把名字當成可以隨時修改的草稿。其實這些道理在日常整理檔案時也一樣適用，多花十秒取個清楚的名字，最後受惠的往往就是未來的自己。"
+ }
+}
