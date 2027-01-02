@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日聽讀 2027-01-02</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#222; --muted:#777; --card:#fff; --line:#e6e1d8; --accent:#b4532a; --hl:#fff3d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --fg:#e8e6e3; --muted:#9a968f; --card:#252528; --line:#38383c; --accent:#e58a5c; --hl:#3a3222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:10px 18px; justify-content:center; }
+  .bar label { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar button { font:inherit; font-size:14px; }
+  h1 { font-size: 15px; color: var(--muted); font-weight: normal; margin: 22px 0 0; }
+  h2 { margin: 30px 0 2px; font-size: 24px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; color: var(--accent); }
+  section { border-top: 2px solid var(--line); margin-top: 26px; }
+  .para { display:flex; gap:10px; align-items:flex-start; flex-wrap: wrap; padding:6px 8px; border-radius:8px; }
+  .para .text { flex: 1 1 0; margin: 0; min-width: 0; }
+  .para .tr { flex-basis: 100%; margin-left: 42px; color: var(--muted); font-size: 15px; }
+  .para .tr summary { cursor: pointer; font-size: 13px; }
+  .para .tr p { margin: 4px 0 0; }
+  .para.playing { background: var(--hl); }
+  .ja { font-family: "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  rt { font-size: 0.6em; color: var(--muted); }
+  body.hide-rt rt { visibility: hidden; }
+  body.hide-text .text { filter: blur(6px); cursor: pointer; transition: filter .2s; }
+  body.hide-text .text.peek { filter: none; }
+  button.play { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+                background: var(--card); color: var(--accent); cursor: pointer; font-size: 13px; line-height: 1; }
+  button.play:hover, button.play.on { background: var(--accent); color: #fff; }
+  .all { border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 16px;
+         padding: 3px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  td:first-child { width: 40px; }
+  ul.ex { list-style: none; padding: 0; } ul.ex li { margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .tip { font-size: 13px; color: var(--muted); text-align: center; margin-top: 40px; }
+  /* 選字翻譯泡泡 */
+  #bubble { position: absolute; z-index: 20; display: none; max-width: 360px; background: var(--card); color: var(--fg);
+            border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 10px 12px; font-size: 15px; }
+  #bubble .src { color: var(--muted); font-size: 13px; margin-bottom: 4px; max-height: 3.2em; overflow: hidden; }
+  #bubble .out { line-height: 1.6; }
+  #bubble .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #bubble a, #tpanel a { color: var(--accent); }
+  /* 翻譯方塊 */
+  #tfab { position: fixed; right: 18px; bottom: 18px; z-index: 15; border: none; border-radius: 24px; padding: 10px 16px;
+          background: var(--accent); color: #fff; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #tpanel { position: fixed; right: 18px; bottom: 70px; z-index: 15; width: min(420px, calc(100vw - 36px)); display: none;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 12px; }
+  #tpanel.open { display: block; }
+  #tpanel .head { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+  #tpanel select, #tpanel button { font: inherit; font-size: 14px; }
+  #tpanel textarea { width: 100%; height: 90px; resize: vertical; font: inherit; font-size: 15px; padding: 8px;
+                     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  #tout { min-height: 60px; padding: 8px; border-radius: 8px; background: var(--bg); margin-top: 8px; white-space: pre-wrap; line-height: 1.6; }
+  #tpanel .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .mini { border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>速度 <select id="rate">
+    <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+  <label><input type="checkbox" id="hideText"> 先只聽（模糊原文）</label>
+  <label><input type="checkbox" id="hideRt"> 隱藏假名</label>
+  <label><input type="checkbox" id="loop"> 單段重複</label>
+  <button id="stop">■ 停止</button>
+</div>
+<main>
+<h1>每日聽讀 · 2027-01-02</h1>
+
+<section>
+  <h2 class="ja"><ruby>雪<rt>ゆき</rt></ruby>の朝の駅そば<ruby>屋<rt>や</rt></ruby></h2>
+  <p class="sub">雪の朝的車站蕎麥麵店 &nbsp; <button class="all" data-group="ja">▶ 全篇連播</button></p>
+  <div data-group="ja"><div class="para" data-src="audio/ja_p0.mp3"><button class="play" data-src="audio/ja_p0.mp3">▶</button><p class="text ja">私が毎朝<ruby>通<rt>かよ</rt></ruby>っている駅の<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに、小さな立ち食いのそば屋があります。<ruby>席<rt>せき</rt></ruby>は八つしかなくて、朝は<ruby>急<rt>いそ</rt></ruby>いでいる人たちで<ruby>いつも<rt>いつも</rt></ruby>いっぱいです。でも、雪が<ruby>降<rt>ふ</rt></ruby>った朝だけは、少し<ruby>様子<rt>ようす</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。</p><details class="tr"><summary>中文</summary><p>我每天早上都會經過的車站剪票口附近，有一家小小的站著吃的蕎麥麵店。只有八個座位，早上總是擠滿趕時間的人。不過只有下雪的早晨，氣氛會有點不一樣。</p></details></div><div class="para" data-src="audio/ja_p1.mp3"><button class="play" data-src="audio/ja_p1.mp3">▶</button><p class="text ja"><ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>今年<rt>ことし</rt></ruby><ruby>初<rt>はじ</rt></ruby>めての雪が降りました。電車が<ruby>遅<rt>おく</rt></ruby>れて、駅には<ruby>困<rt>こま</rt></ruby>った<ruby>顔<rt>かお</rt></ruby>の人がたくさんいました。私も<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>をして、<ruby>次<rt>つぎ</rt></ruby>の電車を待つことにしました。<ruby>寒<rt>さむ</rt></ruby>くて<ruby>指<rt>ゆび</rt></ruby>が<ruby>冷<rt>つめ</rt></ruby>たくなったので、何か<ruby>温<rt>あたた</rt></ruby>かいものが食べたくなりました。</p><details class="tr"><summary>中文</summary><p>上週下了今年的第一場雪。電車誤點，車站裡有很多一臉困擾的人。我也聯絡了公司，決定等下一班電車。因為太冷手指都凍僵了，我很想吃點熱的東西。</p></details></div><div class="para" data-src="audio/ja_p2.mp3"><button class="play" data-src="audio/ja_p2.mp3">▶</button><p class="text ja"><ruby>そば<rt>そば</rt></ruby>屋に入ると、店の中は<ruby>湯気<rt>ゆげ</rt></ruby>でいっぱいでした。<ruby>店主<rt>てんしゅ</rt></ruby>の<ruby>おじさん<rt>おじさん</rt></ruby>は、いつも<ruby>無口<rt>むくち</rt></ruby>な人です。でも<ruby>その<rt>その</rt></ruby>日は、{「今日は<ruby>大変<rt>たいへん</rt></ruby>ですね。<ruby>ゆっくり<rt>ゆっくり</rt></ruby>食べてください」|「きょうはたいへんですね。ゆっくりたべてください」}と<ruby>声<rt>こえ</rt></ruby>をかけてくれました。私は少し<ruby>驚<rt>おどろ</rt></ruby>きました。</p><details class="tr"><summary>中文</summary><p>走進蕎麥麵店，店裡滿是蒸氣。老闆平常是個沉默寡言的人，但那天他對我說：「今天很辛苦吧，慢慢吃。」我有點驚訝。</p></details></div><div class="para" data-src="audio/ja_p3.mp3"><button class="play" data-src="audio/ja_p3.mp3">▶</button><p class="text ja">私は<ruby>かけそば<rt>かけそば</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>みました。出てきた<ruby>どんぶり<rt>どんぶり</rt></ruby>は<ruby>熱<rt>あつ</rt></ruby>くて、<ruby>両手<rt>りょうて</rt></ruby>で持つと手が温かくなりました。<ruby>だし<rt>だし</rt></ruby>の<ruby>香<rt>かお</rt></ruby>りが<ruby>広<rt>ひろ</rt></ruby>がって、<ruby>一口<rt>ひとくち</rt></ruby>飲むと、<ruby>体<rt>からだ</rt></ruby>の中から温まるのが分かりました。いつもは<ruby>三分<rt>さんぷん</rt></ruby>で食べ<ruby>終<rt>お</rt></ruby>わるのに、その朝はゆっくり<ruby>味<rt>あじ</rt></ruby>わいました。</p><details class="tr"><summary>中文</summary><p>我點了一碗清湯蕎麥麵。端上來的碗很燙，用雙手捧著，手就暖了起來。高湯的香氣散開，喝下第一口，就感覺到身體從裡面暖起來。平常三分鐘就吃完，那天早上我慢慢地品嚐。</p></details></div><div class="para" data-src="audio/ja_p4.mp3"><button class="play" data-src="audio/ja_p4.mp3">▶</button><p class="text ja"><ruby>隣<rt>となり</rt></ruby>にいた<ruby>年配<rt>ねんぱい</rt></ruby>の<ruby>女性<rt>じょせい</rt></ruby>が、{「雪の日は、<ruby>ここ<rt>ここ</rt></ruby>のそばが<ruby>一番<rt>いちばん</rt></ruby>おいしいのよ」|「ゆきのひは、ここのそばがいちばんおいしいのよ」}と<ruby>笑<rt>わら</rt></ruby>って言いました。<ruby>三十年<rt>さんじゅうねん</rt></ruby>も<ruby>この<rt>この</rt></ruby>駅を<ruby>使<rt>つか</rt></ruby>っているそうです。雪の朝は、<ruby>みんな<rt>みんな</rt></ruby><ruby>同<rt>おな</rt></ruby>じように困っているので、<ruby>なぜか<rt>なぜか</rt></ruby>話しやすくなるのかもしれません。</p><details class="tr"><summary>中文</summary><p>旁邊的年長女性笑著說：「下雪天，這裡的蕎麥麵最好吃了喔。」她說已經用這個車站三十年了。下雪的早晨，大家都一樣傷腦筋，也許因此不知為何變得比較好開口聊天。</p></details></div><div class="para" data-src="audio/ja_p5.mp3"><button class="play" data-src="audio/ja_p5.mp3">▶</button><p class="text ja">食べ終わる<ruby>頃<rt>ころ</rt></ruby>、電車が<ruby>動<rt>うご</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めたという<ruby>放送<rt>ほうそう</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れました。私は<ruby>お金<rt>おかね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>って、<ruby>「ごちそうさまでした」<rt>「ごちそうさまでした」</rt></ruby>と言いました。店主さんは小さくうなずいて、{「<ruby>気<rt>き</rt></ruby>をつけて」|「きをつけて」}と言ってくれました。急ぐ日が多い毎日ですが、<ruby>たまには<rt>たまには</rt></ruby><ruby>止<rt>と</rt></ruby>まって温かいものを食べる時間も<ruby>大切<rt>たいせつ</rt></ruby>だと思いました。</p><details class="tr"><summary>中文</summary><p>吃完的時候，廣播說電車開始行駛了。我付了錢說「謝謝招待」，老闆輕輕點頭說：「路上小心。」雖然每天多半都在趕時間，但我覺得偶爾停下來吃點熱的東西，也是很重要的。</p></details></div></div>
+  <h3>重點單字</h3>
+  <table><tr><td><button class="play" data-src="audio/ja_v0.mp3">▶</button></td><td class="ja">改札</td><td>かいさつ</td><td>剪票口</td></tr><tr><td><button class="play" data-src="audio/ja_v1.mp3">▶</button></td><td class="ja">湯気</td><td>ゆげ</td><td>蒸氣、熱氣</td></tr><tr><td><button class="play" data-src="audio/ja_v2.mp3">▶</button></td><td class="ja">無口</td><td>むくち</td><td>沉默寡言</td></tr><tr><td><button class="play" data-src="audio/ja_v3.mp3">▶</button></td><td class="ja">味わう</td><td>あじわう</td><td>品嚐、細細體會</td></tr><tr><td><button class="play" data-src="audio/ja_v4.mp3">▶</button></td><td class="ja">年配</td><td>ねんぱい</td><td>年長（的人）</td></tr><tr><td><button class="play" data-src="audio/ja_v5.mp3">▶</button></td><td class="ja">様子</td><td>ようす</td><td>樣子、情況</td></tr><tr><td><button class="play" data-src="audio/ja_v6.mp3">▶</button></td><td class="ja">頼む</td><td>たのむ</td><td>點（餐）、拜託</td></tr></table>
+  <h3>文法：<span class="ja">〜かもしれません</span></h3>
+  <div class="card"><p>表示「也許～」「說不定～」，用來說明不太確定的推測。接在動詞普通形、い形容詞、名詞等後面。</p><ul class="ex"><li><button class="play" data-src="audio/ja_g0.mp3">▶</button> <span class="ja">明日は雪が降るかもしれません。</span><br><small>明天說不定會下雪。</small></li><li><button class="play" data-src="audio/ja_g1.mp3">▶</button> <span class="ja">電車が遅れるかもしれないので、<ruby>早<rt>はや</rt></ruby>めに出ましょう。</span><br><small>電車可能會誤點，我們早點出門吧。</small></li></ul></div>
+</section>
+
+<section>
+  <h2>Why Hot Soup Feels Like a Hug</h2>
+  <p class="sub">為什麼熱湯像一個擁抱 &nbsp; <button class="all" data-group="en">▶ Play all</button></p>
+  <div data-group="en"><div class="para" data-src="audio/en_p0.mp3"><button class="play" data-src="audio/en_p0.mp3">▶</button><p class="text">There is a particular kind of relief that comes from holding a hot bowl of soup on a cold day. Most of us have felt it: you come in from the wind, your fingers are stiff, and someone hands you a warm bowl. Within a minute, your shoulders drop and your whole body seems to exhale. It feels almost like being hugged, and it turns out that this comparison is not just poetic. Scientists have actually studied the link between physical warmth and emotional comfort.</p></div><div class="para" data-src="audio/en_p1.mp3"><button class="play" data-src="audio/en_p1.mp3">▶</button><p class="text">One well-known line of research comes from psychology. In a 2008 study, participants who briefly held a cup of hot coffee later rated a stranger as having a warmer personality than those who held iced coffee. Researchers suggested that our brains connect physical warmth with social warmth from a very early age. As babies, we are held close, fed warm milk, and kept snug by the people who care for us. Those early experiences may leave a lasting mental link between temperature and feeling safe.</p></div><div class="para" data-src="audio/en_p2.mp3"><button class="play" data-src="audio/en_p2.mp3">▶</button><p class="text">There is also a simple biological explanation. When you are cold, your body works hard to keep its core temperature steady. Your blood vessels narrow, your muscles may shiver, and you feel tense without realizing it. A hot drink or meal gives your body a little help, so it can relax. Warm food does not raise your overall body temperature by very much, but the sensation in your mouth and hands sends a strong signal that things are okay now.</p></div><div class="para" data-src="audio/en_p3.mp3"><button class="play" data-src="audio/en_p3.mp3">▶</button><p class="text">Then there is the matter of smell. Steam carries the aroma of broth, herbs, and vegetables straight to your nose, and smell is closely tied to memory. A bowl of chicken soup might remind you of a parent caring for you when you were sick, or of a restaurant you visited on a memorable trip. These memories arrive before you have time to think about them, and they tend to bring a quiet, pleasant mood along with them.</p></div><div class="para" data-src="audio/en_p4.mp3"><button class="play" data-src="audio/en_p4.mp3">▶</button><p class="text">Eating soup is also a naturally slow activity. You cannot rush a bowl that is too hot to swallow, so you are forced to pause between spoonfuls. In a busy week, that small pause can be surprisingly valuable. Some people use it as a tiny break from their phones, while others simply enjoy watching the steam rise. Either way, the act of waiting becomes part of the comfort rather than an annoyance.</p></div><div class="para" data-src="audio/en_p5.mp3"><button class="play" data-src="audio/en_p5.mp3">▶</button><p class="text">Many cultures have their own version of the comforting soup. Japan has miso soup and ramen, Taiwan has beef noodle soup and ginger duck stew, Italy has minestrone, and Poland has its much-loved żurek. The ingredients differ, but the role is strangely similar: these are the dishes people make for family, for friends who are sick, or for themselves on a tough day. Cooking soup is often an act of care, and receiving it feels like being cared for.</p></div><div class="para" data-src="audio/en_p6.mp3"><button class="play" data-src="audio/en_p6.mp3">▶</button><p class="text">If you want to make the most of this effect, try a few small habits. Use a bowl you like, and hold it with both hands for a moment before eating. Sit down instead of eating on your feet, and leave your phone out of reach for the first few minutes. Add something fresh at the end, such as chopped green onions or a squeeze of lemon, to make the flavors brighter. None of this is complicated, but together these little steps can turn an ordinary meal into a moment of real rest.</p></div><div class="para" data-src="audio/en_p7.mp3"><button class="play" data-src="audio/en_p7.mp3">▶</button><p class="text">So the next time a cold wind catches you off guard, do not underestimate a simple bowl of soup. It warms your hands, calms your body, stirs up good memories, and gives you permission to slow down for a while. That is quite a lot to ask from something made of water, vegetables, and a little patience. Perhaps that is why so many of us say, without thinking, that a good soup feels like a hug.</p></div></div>
+  <h3>Vocabulary</h3>
+  <table><tr><td><button class="play" data-src="audio/en_v0.mp3">▶</button></td><td><b>relief</b></td><td>放鬆、鬆一口氣的感覺</td><td><button class="play" data-src="audio/en_x0.mp3">▶</button> <i>She felt a great sense of relief when the test was over.</i></td></tr><tr><td><button class="play" data-src="audio/en_v1.mp3">▶</button></td><td><b>participant</b></td><td>參與者、受試者</td><td><button class="play" data-src="audio/en_x1.mp3">▶</button> <i>Each participant was asked to fill out a short survey.</i></td></tr><tr><td><button class="play" data-src="audio/en_v2.mp3">▶</button></td><td><b>snug</b></td><td>溫暖舒適的、緊貼的</td><td><button class="play" data-src="audio/en_x2.mp3">▶</button> <i>The kids stayed snug under the blankets all morning.</i></td></tr><tr><td><button class="play" data-src="audio/en_v3.mp3">▶</button></td><td><b>steady</b></td><td>穩定的、平穩的</td><td><button class="play" data-src="audio/en_x3.mp3">▶</button> <i>He kept a steady pace throughout the long hike.</i></td></tr><tr><td><button class="play" data-src="audio/en_v4.mp3">▶</button></td><td><b>aroma</b></td><td>香氣、香味</td><td><button class="play" data-src="audio/en_x4.mp3">▶</button> <i>The aroma of fresh bread filled the whole kitchen.</i></td></tr><tr><td><button class="play" data-src="audio/en_v5.mp3">▶</button></td><td><b>catch someone off guard</b></td><td>讓某人措手不及</td><td><button class="play" data-src="audio/en_x5.mp3">▶</button> <i>The sudden rain caught us off guard on the way home.</i></td></tr><tr><td><button class="play" data-src="audio/en_v6.mp3">▶</button></td><td><b>underestimate</b></td><td>低估</td><td><button class="play" data-src="audio/en_x6.mp3">▶</button> <i>Never underestimate the value of a good night&#x27;s sleep.</i></td></tr><tr><td><button class="play" data-src="audio/en_v7.mp3">▶</button></td><td><b>make the most of</b></td><td>充分利用</td><td><button class="play" data-src="audio/en_x7.mp3">▶</button> <i>Let&#x27;s make the most of the weekend and go for a walk.</i></td></tr></table>
+  <h3>中文摘要</h3>
+  <div class="card">熱湯讓人覺得像被擁抱，部分原因是心理學研究發現身體的溫暖會連結到情感上的溫暖，也因為熱食能幫身體放鬆、香氣會喚起回憶。喝湯時不得不放慢速度，這段小小的停頓也成了休息的一部分。各國都有自己的療癒湯品，煮湯與喝湯都像是一種被關心的表現。</div>
+</section>
+
+<p class="tip">建議：先勾「先只聽」聽一遍 → 點文字對照 → 0.85× 跟讀 → 1× 再聽一次 (｀∀´)<br>看不懂的地方：直接選取文字會跳出翻譯；右下角「譯」可以自己輸入</p>
+</main>
+<div id="bubble"><div class="src"></div><div class="out">…</div>
+  <div class="row"><button class="mini" id="bSay">▶ 念</button><button class="mini" id="bToBox">放進翻譯方塊</button>
+  <a id="bLink" target="_blank" rel="noopener">Google 翻譯 ↗</a></div></div>
+<button id="tfab">翻譯</button>
+<div id="tpanel">
+  <div class="head">
+    <select id="tsl"><option value="auto">自動偵測</option><option value="ja">日文</option><option value="en">英文</option><option value="zh-TW">中文</option></select>
+    <button class="mini" id="tswap">⇄</button>
+    <select id="ttl"><option value="zh-TW" selected>繁體中文</option><option value="ja">日文</option><option value="en">英文</option></select>
+    <span style="flex:1"></span><button class="mini" id="tclose">✕</button>
+  </div>
+  <textarea id="tin" placeholder="貼上或輸入文字，或在文章裡選取文字…"></textarea>
+  <div id="tout"></div>
+  <div class="row"><span><button class="mini" id="tsayIn">▶ 原文</button> <button class="mini" id="tsayOut">▶ 譯文</button></span>
+    <a id="tlink" target="_blank" rel="noopener">在 Google 翻譯開啟 ↗</a></div>
+</div>
+<script>
+const audio = new Audio();
+let queue = [], curBtn = null;
+const $ = id => document.getElementById(id);
+const rate = () => parseFloat($('rate').value);
+
+function mark(src) {
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  document.querySelectorAll('button.play.on').forEach(e => e.classList.remove('on'));
+  if (!src) return;
+  document.querySelectorAll(`[data-src="${src}"]`).forEach(e => {
+    e.classList.add(e.classList.contains('para') ? 'playing' : 'on');
+    if (e.classList.contains('para')) e.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function play(src) {
+  audio.src = src; audio.playbackRate = rate(); audio.preservesPitch = true;
+  audio.play(); mark(src);
+}
+function stop() { audio.pause(); queue = []; mark(null); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (b) {
+    if (audio.src.endsWith(b.dataset.src) && !audio.paused) { stop(); return; }
+    queue = []; play(b.dataset.src); return;
+  }
+  const all = e.target.closest('button.all');
+  if (all) {
+    queue = [...document.querySelectorAll(`div[data-group="${all.dataset.group}"] .para`)].map(p => p.dataset.src);
+    play(queue.shift()); return;
+  }
+  const t = e.target.closest('.text');
+  if (t && document.body.classList.contains('hide-text')) t.classList.toggle('peek');
+});
+audio.addEventListener('ended', () => {
+  if ($('loop').checked && !queue.length) { setTimeout(() => audio.play(), 600); return; }
+  if (queue.length) setTimeout(() => play(queue.shift()), 500); else mark(null);
+});
+$('rate').onchange = () => { audio.playbackRate = rate(); };
+$('stop').onclick = stop;
+$('hideText').onchange = e => document.body.classList.toggle('hide-text', e.target.checked);
+$('hideRt').onchange = e => document.body.classList.toggle('hide-rt', e.target.checked);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+
+// ---------- 翻譯（Google 翻譯免費端點；需要網路） ----------
+const LANG_VOICE = { ja: 'ja-JP', en: 'en-US', 'zh-TW': 'zh-TW' };
+const gtUrl = (q, sl, tl) => `https://translate.google.com/?sl=${sl}&tl=${tl}&text=${encodeURIComponent(q)}&op=translate`;
+async function translate(q, sl = 'auto', tl = 'zh-TW') {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return { text: d[0].map(x => x[0]).join(''), src: d[2] };
+}
+function guessLang(t) { return /[\u3040-\u30ff]/.test(t) ? 'ja' : /[A-Za-z]/.test(t) ? 'en' : 'zh-TW'; }
+function speak(text, lang) {  // 瀏覽器內建語音（Windows 的 Microsoft 語音），不另外產生音檔
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LANG_VOICE[lang] || lang; u.rate = rate();
+  const v = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang));
+  u.voice = v.find(v => /Natural|Online/.test(v.name)) || v[0] || null;
+  speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
+
+// 選字泡泡
+const bubble = $('bubble'); let bText = '', bLang = 'auto', bSeq = 0;
+function hideBubble() { bubble.style.display = 'none'; }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#bubble, #tpanel, #tfab, .bar, button')) return;
+  setTimeout(async () => {
+    const sel = window.getSelection();
+    // 選到假名注音時 rt 也會被複製進來，先拿掉
+    let t = '';
+    if (sel.rangeCount) {
+      const frag = sel.getRangeAt(0).cloneContents();
+      frag.querySelectorAll('rt').forEach(n => n.remove());
+      t = frag.textContent.replace(/\s+/g, ' ').trim();
+    }
+    if (!t || t.length > 1500) { hideBubble(); return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bText = t; bLang = guessLang(t);
+    bubble.querySelector('.src').textContent = t;
+    bubble.querySelector('.out').textContent = '翻譯中…';
+    $('bLink').href = gtUrl(t, 'auto', 'zh-TW');
+    bubble.style.display = 'block';
+    const w = bubble.offsetWidth;
+    bubble.style.left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + innerWidth - w - 8)) + 'px';
+    bubble.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+    const my = ++bSeq;
+    try {
+      const r = await translate(t, 'auto', bLang === 'zh-TW' ? 'ja' : 'zh-TW');
+      if (my === bSeq) bubble.querySelector('.out').textContent = r.text;
+    } catch (err) {
+      if (my === bSeq) bubble.querySelector('.out').textContent = '翻譯失敗（沒網路？）→ 點右邊連結用 Google 翻譯';
+    }
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#bubble')) hideBubble(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); $('tpanel').classList.remove('open'); } });
+$('bSay').onclick = () => speak(bText, bLang);
+$('bToBox').onclick = () => { $('tin').value = bText; $('tpanel').classList.add('open'); hideBubble(); runBox(); };
+
+// 翻譯方塊
+let tTimer = null, tSeq = 0;
+async function runBox() {
+  const q = $('tin').value.trim(), sl = $('tsl').value, tl = $('ttl').value;
+  $('tlink').href = gtUrl(q, sl, tl);
+  if (!q) { $('tout').textContent = ''; return; }
+  const my = ++tSeq; $('tout').textContent = '翻譯中…';
+  try { const r = await translate(q, sl, tl); if (my === tSeq) $('tout').textContent = r.text; }
+  catch (err) { if (my === tSeq) $('tout').textContent = '翻譯失敗（沒網路？）→ 用下面的 Google 翻譯連結'; }
+}
+$('tin').addEventListener('input', () => { clearTimeout(tTimer); tTimer = setTimeout(runBox, 500); });
+$('tsl').onchange = $('ttl').onchange = runBox;
+$('tswap').onclick = () => {
+  const sl = $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value;
+  $('tsl').value = $('ttl').value; $('ttl').value = sl;
+  if ($('tout').textContent && !/^翻譯/.test($('tout').textContent)) $('tin').value = $('tout').textContent;
+  runBox();
+};
+$('tfab').onclick = () => { $('tpanel').classList.toggle('open'); if ($('tpanel').classList.contains('open')) $('tin').focus(); };
+$('tclose').onclick = () => $('tpanel').classList.remove('open');
+$('tsayIn').onclick = () => speak($('tin').value, $('tsl').value === 'auto' ? guessLang($('tin').value) : $('tsl').value);
+$('tsayOut').onclick = () => speak($('tout').textContent, $('ttl').value);
+</script>
+</body>
+</html>
